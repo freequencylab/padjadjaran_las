@@ -116,18 +116,30 @@
     box-shadow: 0 8px 24px rgba(15, 23, 42, .05);
   }
   #testimonials .testimonial-empty p { color: #475569; font-size: 17px; line-height: 1.6; margin: 0; }
-  #testimonials .testimonial--maps { margin-top: 14px; text-align: center; }
+  #testimonials .testimonial--maps {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 14px; text-align: center;
+  }
   #testimonials .testimonial--maps a {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     padding: 10px 20px; font-size: 13px; font-weight: 600; line-height: 1.2;
     color: #1e293b; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 999px;
     box-shadow: 0 4px 12px rgba(15, 23, 42, .05);
-    transition: border-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+    transition: border-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease, background-color .25s ease;
   }
   #testimonials .testimonial--maps a:hover,
   #testimonials .testimonial--maps a:focus {
     color: #b45309; border-color: #f59e0b;
     transform: translateY(-2px); box-shadow: 0 10px 20px rgba(15, 23, 42, .1);
+  }
+  #testimonials .testimonial--maps a.testimonial--review-btn {
+    color: #0f172a; font-weight: 700; background: #f59e0b; border-color: #f59e0b;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, .3);
+  }
+  #testimonials .testimonial--maps a.testimonial--review-btn:hover,
+  #testimonials .testimonial--maps a.testimonial--review-btn:focus {
+    color: #0f172a; background: #fbbf24; border-color: #fbbf24;
+    box-shadow: 0 10px 22px rgba(245, 158, 11, .4);
   }
 
   /* Peta Bersih Tanpa Overlay */
@@ -162,6 +174,8 @@
     #testimonials .testimonial--avatar { font-size: 19px; }
     #testimonials .testimonial--body { padding-left: 82px; }
     #testimonials .testimonial--content p { font-size: 17px; line-height: 1.6; }
+    #testimonials .testimonial--maps { flex-direction: column; align-items: stretch; gap: 10px; }
+    #testimonials .testimonial--maps a { width: 100%; max-width: 280px; margin-left: auto; margin-right: auto; }
   }
 </style>
 
@@ -570,6 +584,7 @@
         <!-- .row end -->
         <div class="testimonial--maps">
             <a href="https://maps.app.goo.gl/1cmTtxft2r9Gb7xP7" target="_blank" rel="noopener noreferrer"><i class="fa fa-map-marker" aria-hidden="true"></i> Lihat di Google Maps</a>
+            <a class="testimonial--review-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSddMOLS3BZ3lzWQeKNjYdtt_RhQZTlH1Wsd2x0YSST3uaMK3A/viewform?usp=dialog" target="_blank" rel="noopener noreferrer"><i class="fa fa-star" aria-hidden="true"></i> Tulis Ulasan</a>
         </div>
     </div>
     <!-- .container end -->
