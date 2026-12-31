@@ -139,24 +139,38 @@
   }
   #hero .btn--hero:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
 
+  .hero--mobile-banner { display: none; }
+
   @media only screen and (max-width: 767px) {
     #hero,
     #hero.bg-section {
-      min-height: 460px;
+      min-height: auto !important;
+      padding-top: 100px;
       background-color: #1e2530 !important;
-      background-size: contain !important;
-      background-position: center bottom !important;
-      background-repeat: no-repeat !important;
+      background-image: none !important;
+      background-size: auto !important;
+      background-position: initial !important;
+      background-repeat: repeat !important;
     }
-    #hero .bg-section {
-      background-color: #1e2530 !important;
-      background-size: contain !important;
-      background-position: center bottom !important;
-      background-repeat: no-repeat !important;
+    #hero .bg-section { display: none !important; }
+    #hero.bg-overlay:before {
+      content: none !important;
+      display: none !important;
+      background: transparent !important;
     }
-    #hero .bg-section img {
-      object-fit: contain !important;
-      object-position: center bottom !important;
+    .hero--mobile-banner {
+      display: block;
+      width: 100%;
+      background-color: #1e2530;
+    }
+    .hero--mobile-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #hero .hero--content {
+      padding-top: 32px;
+      padding-bottom: 40px;
     }
   }
 
@@ -372,6 +386,9 @@
 <section id="hero" class="section hero hero-12 text-center bg-overlay bg-overlay-dark bg-parallax fullscreen">
     <div class="bg-section">
         <img src="assets/images/hero-las.png" alt="Bengkel las dan konstruksi Padjadjaran Las" />
+    </div>
+    <div class="hero--mobile-banner">
+        <img src="assets/images/hero-las.png" alt="Mural Padjadjaran Las" />
     </div>
     <div class="pos-vertical-center">
         <div class="container">
