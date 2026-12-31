@@ -36,6 +36,111 @@
     .logo-mark { width: 30px; height: 32px; flex-basis: 30px; }
     .logo-mark img { height: 32px; }
   }
+
+  /* ===== Penyegaran Visual: Kontras, Hero, CTA, Testimoni, Peta ===== */
+  .heading .heading--title { font-weight: 700; color: #0f172a; letter-spacing: -.4px; }
+  .heading .heading--desc,
+  .heading .heading--subtitle { color: #475569; }
+
+  /* Hero Section */
+  #hero.bg-overlay:before { background-color: rgba(15, 23, 42, 0.68); }
+  #hero .hero--headline { font-weight: 700; letter-spacing: -1px; text-shadow: 0 6px 28px rgba(0, 0, 0, .5); }
+  #hero .hero--bio { color: rgba(255, 255, 255, .94); font-size: 18px; line-height: 1.65; max-width: 780px; margin-left: auto; margin-right: auto; margin-bottom: 40px; text-shadow: 0 2px 12px rgba(0, 0, 0, .45); }
+  #hero .btn--hero {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    width: auto; height: auto; min-height: 58px; padding: 14px 36px;
+    font-size: 15px; font-weight: 700; line-height: 1.2; letter-spacing: .2px; text-transform: none;
+    color: #0f172a; background-color: #f5b014; border: 2px solid #f5b014;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+    transition: transform .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  #hero .btn--hero i { font-size: 19px; }
+  #hero .btn--hero:hover,
+  #hero .btn--hero:focus {
+    color: #0f172a; background-color: #ffffff; border-color: #ffffff;
+    transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0, 0, 0, .42);
+  }
+  #hero .btn--hero:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+
+  /* Kartu Layanan */
+  #feature .feature-panel { padding: 32px 22px 28px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 6px 20px rgba(15, 23, 42, .05); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  #feature .feature-panel:hover { transform: translateY(-5px); border-color: #f5b014; box-shadow: 0 18px 36px rgba(15, 23, 42, .12); }
+  #feature .feature-panel .feature--icon { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin: 0 auto 24px; border-radius: 50%; background: #fff7e0; }
+  #feature .feature-panel .feature--icon i:before { font-size: 34px; }
+  #feature .feature-panel .feature--content h3 { font-weight: 600; line-height: 1.3; color: #0f172a; text-transform: none; }
+  #feature .feature-panel .feature--content p { color: #475569; line-height: 1.65; }
+
+  /* Banner CTA Kuning */
+  #cta2.cta-1 { padding: 64px 0; background: linear-gradient(135deg, #f5b014 0%, #f59e0b 55%, #d97706 100%) !important; }
+  #cta2.cta-1 h3 { color: #1e293b; font-size: 30px; font-weight: 700; line-height: 1.3; margin-bottom: 0; text-shadow: none; }
+  #cta2 .btn--cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    width: auto; height: auto; min-height: 58px; padding: 15px 34px;
+    font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: .2px; text-transform: none;
+    color: #ffffff; background-color: #1e293b; border: 2px solid #1e293b; border-radius: 12px;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, .28);
+    transition: transform .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  #cta2 .btn--cta i { font-size: 19px; }
+  #cta2 .btn--cta:hover,
+  #cta2 .btn--cta:focus {
+    color: #1e293b; background-color: #ffffff; border-color: #ffffff;
+    transform: translateY(-2px); box-shadow: 0 16px 32px rgba(15, 23, 42, .35);
+  }
+  #cta2 .btn--cta:focus-visible { outline: 3px solid #1e293b; outline-offset: 3px; }
+  @media only screen and (min-width: 992px) {
+    #cta2 .col-md-12 { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    #cta2 .pull-left { float: none !important; flex: 1 1 auto; max-width: 760px; }
+    #cta2 .pull-right { float: none !important; flex: 0 0 auto; }
+  }
+
+  /* Testimoni & Avatar Inisial */
+  #testimonials .testimonial-panel { margin-bottom: 24px; padding: 32px 30px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, .05); }
+  #testimonials .testimonial--meta-img { top: 32px; left: 30px; width: 70px; height: 70px; }
+  #testimonials .testimonial--avatar {
+    display: flex; align-items: center; justify-content: center;
+    background: #f59e0b; color: #ffffff; border: 3px solid #ffffff; border-radius: 50%;
+    font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .5px; line-height: 1;
+    box-shadow: 0 8px 18px rgba(245, 158, 11, .3);
+  }
+  #testimonials .testimonial--avatar-dark { background: #1e293b; box-shadow: 0 8px 18px rgba(30, 41, 59, .3); }
+  #testimonials .testimonial--content p { color: #475569; font-size: 18px; line-height: 1.65; margin-bottom: 20px; }
+  #testimonials .testimonial--meta h4 { color: #0f172a; font-size: 15px; font-weight: 700; }
+  #testimonials .testimonial--meta h4 small { color: #64748b; font-size: 13px; font-weight: 500; }
+
+  /* Peta Bersih Tanpa Overlay */
+  #map { position: relative; background: #ffffff; padding-top: 0; padding-bottom: 0; }
+  #map:before,
+  #map:after,
+  #map .container-fluid:before,
+  #map .container-fluid:after { content: none !important; display: none !important; background: transparent !important; }
+  #map .container-fluid,
+  #map .row,
+  #map [class*="col-"] { background: transparent !important; }
+  #map iframe { display: block; width: 100%; border: 0; filter: none; opacity: 1; background: #ffffff; }
+
+  @media only screen and (max-width: 991px) {
+    #cta2.cta-1 { padding: 52px 0; }
+    #cta2.cta-1 h3 { font-size: 26px; line-height: 1.35; }
+    #cta2 .btn--cta { margin-top: 22px; }
+  }
+  @media only screen and (min-width: 768px) and (max-width: 991px) {
+    #testimonials .testimonial-panel { padding: 26px 20px; }
+    #testimonials .testimonial--meta-img { top: 26px; left: 20px; width: 60px; height: 60px; }
+    #testimonials .testimonial--avatar { font-size: 19px; }
+    #testimonials .testimonial--body { padding-left: 82px; }
+    #testimonials .testimonial--content p { font-size: 17px; line-height: 1.6; }
+  }
+  @media only screen and (max-width: 767px) {
+    #hero .hero--headline { letter-spacing: -.5px; }
+    #hero .hero--bio { font-size: 15px; line-height: 1.6; margin-bottom: 30px; padding: 0 6px; }
+    #hero .btn--hero { min-height: 54px; padding: 13px 26px; font-size: 14px; }
+    #testimonials .testimonial-panel { padding: 26px 20px; }
+    #testimonials .testimonial--meta-img { top: 26px; left: 20px; width: 60px; height: 60px; }
+    #testimonials .testimonial--avatar { font-size: 19px; }
+    #testimonials .testimonial--body { padding-left: 82px; }
+    #testimonials .testimonial--content p { font-size: 17px; line-height: 1.6; }
+  }
 </style>
 
 <!-- HTML5 shim, for IE6-8 support of HTML5 elements. All other JS at the end of file. -->
@@ -108,7 +213,7 @@
                     <div class="hero--content">
                         <h1 class="hero--headline">Solusi Las &amp; Konstruksi Profesional di Sleman</h1>
                         <p class="hero--bio">Padjadjaran Las melayani pembuatan kanopi, pagar, teralis, railing tangga, hingga konstruksi baja dan service las dengan hasil yang rapi, kuat, dan tepat waktu.</p>
-                        <a href="https://wa.me/628175463906?text=Halo%20Padjadjaran%20Las,%20saya%20ingin%20konsultasi%20jasa%20las." target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--rounded">Konsultasi via WhatsApp</a>
+                        <a href="https://wa.me/628175463906?text=Halo%20Padjadjaran%20Las,%20saya%20ingin%20konsultasi%20jasa%20las." target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--rounded btn--hero"><i class="fa fa-whatsapp" aria-hidden="true"></i> Konsultasi via WhatsApp</a>
                     </div>
                 </div>
                 <!-- .col-md-10 end -->
@@ -401,7 +506,7 @@
  
 <!-- cta2 
 ============================================= -->
-<section id="cta2" class="section cta cta-2 bg-theme">
+<section id="cta2" class="section cta cta-1 cta-2 bg-theme">
     <div class="container">
         <div class="row">
             <div class="col-xs-12 col-sm-12 col-md-12">
@@ -409,7 +514,7 @@
                     <h3>Wujudkan Kanopi, Pagar, dan Konstruksi Baja yang Kokoh dan Rapi</h3>
                 </div>
                 <div class="pull-right text-right">
-                    <a class="btn btn--white btn--bordered btn--rounded" href="https://wa.me/628175463906?text=Halo%20Padjadjaran%20Las,%20saya%20ingin%20konsultasi%20jasa%20las." target="_blank" rel="noopener noreferrer">Konsultasi Gratis</a>
+                    <a class="btn btn--white btn--bordered btn--rounded btn--cta" href="https://wa.me/628175463906?text=Halo%20Padjadjaran%20Las,%20saya%20ingin%20konsultasi%20jasa%20las." target="_blank" rel="noopener noreferrer"><i class="fa fa-whatsapp" aria-hidden="true"></i> Konsultasi Gratis</a>
                 </div>
             </div>
             <!-- .col-md-8 end -->
@@ -437,9 +542,7 @@
             <!-- Testimonial #1 -->
             <div class="col-xs-12 col-sm-6 col-md-6">
                 <div class="testimonial-panel">
-                    <div class="testimonial--meta-img">
-                        <img src="assets/images/testimonials/1.jpg" alt="Foto pelanggan Budi Santoso">
-                    </div>
+                    <div class="testimonial--meta-img testimonial--avatar" aria-hidden="true">BS</div>
                     <div class="testimonial--body">
                         <div class="testimonial--content">
                             <p>“Hasil kanopinya rapi dan rangkanya kokoh. Pengerjaan selesai tepat waktu, komunikasi dengan tim juga sangat mudah dan menyenangkan.”</p>
@@ -454,15 +557,13 @@
             <!-- Testimonial #2 -->    
             <div class="col-xs-12 col-sm-6 col-md-6">
                 <div class="testimonial-panel">
-                    <div class="testimonial--meta-img">
-                        <img src="assets/images/testimonials/4.jpg" alt="Foto pelanggan Siti Rahmawati">
-                    </div>
+                    <div class="testimonial--meta-img testimonial--avatar testimonial--avatar-dark" aria-hidden="true">AR</div>
                     <div class="testimonial--body">
                         <div class="testimonial--content">
                             <p>“Pagar dan teralis jendela rumah kami dikerjakan dengan detail dan finishing yang bagus. Hasilnya sesuai harapan dan harganya masuk akal.”</p>
                         </div>
                         <div class="testimonial--meta">
-                            <h4>Siti Rahmawati <small>— Sendangadi, Sleman</small></h4>
+                            <h4>Agus Riyanto <small>— Sendangadi, Sleman</small></h4>
                          </div>
                     </div>
                 </div>
