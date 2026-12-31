@@ -104,9 +104,31 @@
     box-shadow: 0 8px 18px rgba(245, 158, 11, .3);
   }
   #testimonials .testimonial--avatar-dark { background: #1e293b; box-shadow: 0 8px 18px rgba(30, 41, 59, .3); }
-  #testimonials .testimonial--content p { color: #475569; font-size: 18px; line-height: 1.65; margin-bottom: 20px; }
-  #testimonials .testimonial--meta h4 { color: #0f172a; font-size: 15px; font-weight: 700; }
+  #testimonials .testimonial--rating { margin-bottom: 12px; color: #f59e0b; font-size: 17px; line-height: 1; letter-spacing: 2px; }
+  #testimonials .testimonial--rating .star--empty { color: #cbd5e1; }
+  #testimonials .testimonial--content p { color: #475569; font-size: 18px; line-height: 1.65; margin-bottom: 20px; white-space: pre-line; }
+  #testimonials .testimonial--meta h4 { color: #0f172a; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
   #testimonials .testimonial--meta h4 small { color: #64748b; font-size: 13px; font-weight: 500; }
+  #testimonials .testimonial--detail { color: #64748b; font-size: 13px; font-weight: 500; line-height: 1.5; margin: 0; }
+  #testimonials .testimonial-empty {
+    padding: 38px 28px; text-align: center;
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .05);
+  }
+  #testimonials .testimonial-empty p { color: #475569; font-size: 17px; line-height: 1.6; margin: 0; }
+  #testimonials .testimonial--maps { margin-top: 14px; text-align: center; }
+  #testimonials .testimonial--maps a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 20px; font-size: 13px; font-weight: 600; line-height: 1.2;
+    color: #1e293b; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, .05);
+    transition: border-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  #testimonials .testimonial--maps a:hover,
+  #testimonials .testimonial--maps a:focus {
+    color: #b45309; border-color: #f59e0b;
+    transform: translateY(-2px); box-shadow: 0 10px 20px rgba(15, 23, 42, .1);
+  }
 
   /* Peta Bersih Tanpa Overlay */
   #map { position: relative; background: #ffffff; padding-top: 0; padding-bottom: 0; }
@@ -538,39 +560,17 @@
             <!-- .col-md-6 end -->
         </div>
         <!-- .row end -->
-        <div class="row">
-            <!-- Testimonial #1 -->
-            <div class="col-xs-12 col-sm-6 col-md-6">
-                <div class="testimonial-panel">
-                    <div class="testimonial--meta-img testimonial--avatar" aria-hidden="true">BS</div>
-                    <div class="testimonial--body">
-                        <div class="testimonial--content">
-                            <p>“Hasil kanopinya rapi dan rangkanya kokoh. Pengerjaan selesai tepat waktu, komunikasi dengan tim juga sangat mudah dan menyenangkan.”</p>
-                        </div>
-                        <div class="testimonial--meta">
-                            <h4>Budi Santoso <small>— Mlati, Sleman</small></h4>
-                         </div>
-                    </div>
+        <div class="row" id="testimonials-list" aria-live="polite">
+            <div class="col-xs-12">
+                <div class="testimonial-empty">
+                    <p>Memuat ulasan pelanggan...</p>
                 </div>
             </div>
-            <!-- .col-md-6 end -->
-            <!-- Testimonial #2 -->    
-            <div class="col-xs-12 col-sm-6 col-md-6">
-                <div class="testimonial-panel">
-                    <div class="testimonial--meta-img testimonial--avatar testimonial--avatar-dark" aria-hidden="true">AR</div>
-                    <div class="testimonial--body">
-                        <div class="testimonial--content">
-                            <p>“Pagar dan teralis jendela rumah kami dikerjakan dengan detail dan finishing yang bagus. Hasilnya sesuai harapan dan harganya masuk akal.”</p>
-                        </div>
-                        <div class="testimonial--meta">
-                            <h4>Agus Riyanto <small>— Sendangadi, Sleman</small></h4>
-                         </div>
-                    </div>
-                </div>
-            </div>
-            <!-- .col-md-6 end -->
-         </div>
+        </div>
         <!-- .row end -->
+        <div class="testimonial--maps">
+            <a href="https://maps.app.goo.gl/1cmTtxft2r9Gb7xP7" target="_blank" rel="noopener noreferrer"><i class="fa fa-map-marker" aria-hidden="true"></i> Lihat di Google Maps</a>
+        </div>
     </div>
     <!-- .container end -->
 </section>
@@ -671,6 +671,301 @@
 <script src="assets/js/jquery-2.2.4.min.js"></script>
 <script src="assets/js/plugins.js"></script>
 <script src="assets/js/functions.js"></script>
+
+<!-- Testimoni Live dari Google Sheets CSV
+============================================= -->
+<script>
+(function () {
+    'use strict';
+
+    var CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR-knOxssp0LDvcHxEk7BF9W0b2IRuOXBCIouFdwfEqR-gZ9W4RZpA9jFE0s7IZsnMt4o8Ku9mydyV-/pub?gid=372625778&single=true&output=csv';
+    var FALLBACK_MESSAGE = 'Jadilah pelanggan pertama yang membagikan ulasan Anda.';
+    var listEl = document.getElementById('testimonials-list');
+
+    if (!listEl) {
+        return;
+    }
+
+    function parseCSV(text) {
+        var rows = [];
+        var row = [];
+        var field = '';
+        var inQuotes = false;
+        var i;
+        var ch;
+        var next;
+
+        if (text.charCodeAt(0) === 0xFEFF) {
+            text = text.slice(1);
+        }
+
+        for (i = 0; i < text.length; i++) {
+            ch = text.charAt(i);
+            if (inQuotes) {
+                if (ch === '"') {
+                    next = text.charAt(i + 1);
+                    if (next === '"') {
+                        field += '"';
+                        i++;
+                    } else {
+                        inQuotes = false;
+                    }
+                } else {
+                    field += ch;
+                }
+            } else if (ch === '"' && field.trim() === '') {
+                field = '';
+                inQuotes = true;
+            } else if (ch === ',') {
+                row.push(field);
+                field = '';
+            } else if (ch === '\r' || ch === '\n') {
+                if (ch === '\r' && text.charAt(i + 1) === '\n') {
+                    i++;
+                }
+                row.push(field);
+                field = '';
+                if (row.some(function (value) { return value.trim() !== ''; })) {
+                    rows.push(row);
+                }
+                row = [];
+            } else {
+                field += ch;
+            }
+        }
+
+        if (field !== '' || row.length > 0) {
+            row.push(field);
+            if (row.some(function (value) { return value.trim() !== ''; })) {
+                rows.push(row);
+            }
+        }
+
+        return rows;
+    }
+
+    function getVisibleTestimonials(csvText) {
+        var rows = parseCSV(csvText);
+        var header;
+        var indexes;
+        var result = [];
+
+        if (rows.length < 2) {
+            return result;
+        }
+
+        header = rows[0].map(function (cell) {
+            return cell.trim().toLowerCase();
+        });
+
+        indexes = {
+            nama: header.indexOf('nama'),
+            lokasi: header.indexOf('lokasi'),
+            jenis_pekerjaan: header.indexOf('jenis_pekerjaan'),
+            ulasan: header.indexOf('ulasan'),
+            rating: header.indexOf('rating'),
+            tampil: header.indexOf('tampil')
+        };
+
+        if (indexes.tampil === -1) {
+            return result;
+        }
+
+        rows.slice(1).forEach(function (cells) {
+            var value = function (index) {
+                return index >= 0 && index < cells.length ? cells[index].trim() : '';
+            };
+            var tampil = value(indexes.tampil);
+
+            if (tampil.toUpperCase() !== 'YA') {
+                return;
+            }
+
+            result.push({
+                nama: value(indexes.nama),
+                lokasi: value(indexes.lokasi),
+                jenis_pekerjaan: value(indexes.jenis_pekerjaan),
+                ulasan: value(indexes.ulasan),
+                rating: value(indexes.rating)
+            });
+        });
+
+        return result;
+    }
+
+    function getInitials(name) {
+        var cleaned = name.trim();
+        var words;
+        var initials;
+
+        if (!cleaned) {
+            return 'PL';
+        }
+
+        words = cleaned.split(/\s+/);
+        if (words.length === 1) {
+            initials = words[0].slice(0, 2);
+        } else {
+            initials = words[0].charAt(0) + words[1].charAt(0);
+        }
+
+        return initials.toUpperCase();
+    }
+
+    function clampRating(rawRating) {
+        var rating = parseInt(rawRating, 10);
+        if (isNaN(rating)) {
+            return 5;
+        }
+        if (rating < 1) {
+            return 1;
+        }
+        if (rating > 5) {
+            return 5;
+        }
+        return rating;
+    }
+
+    function clearList() {
+        while (listEl.firstChild) {
+            listEl.removeChild(listEl.firstChild);
+        }
+    }
+
+    function renderEmpty() {
+        var col = document.createElement('div');
+        var box = document.createElement('div');
+        var message = document.createElement('p');
+
+        col.className = 'col-xs-12';
+        box.className = 'testimonial-empty';
+        message.textContent = FALLBACK_MESSAGE;
+        box.appendChild(message);
+        col.appendChild(box);
+
+        clearList();
+        listEl.appendChild(col);
+    }
+
+    function buildRating(rating) {
+        var ratingEl = document.createElement('div');
+        var i;
+        var star;
+
+        ratingEl.className = 'testimonial--rating';
+        ratingEl.setAttribute('role', 'img');
+        ratingEl.setAttribute('aria-label', 'Rating ' + rating + ' dari 5 bintang');
+
+        for (i = 1; i <= 5; i++) {
+            star = document.createElement('span');
+            if (i <= rating) {
+                star.className = 'star star--filled';
+                star.textContent = '★';
+            } else {
+                star.className = 'star star--empty';
+                star.textContent = '☆';
+            }
+            ratingEl.appendChild(star);
+        }
+
+        return ratingEl;
+    }
+
+    function renderTestimonials(items) {
+        var fragment = document.createDocumentFragment();
+
+        clearList();
+
+        items.forEach(function (item, index) {
+            var col = document.createElement('div');
+            var panel = document.createElement('div');
+            var avatar = document.createElement('div');
+            var body = document.createElement('div');
+            var content = document.createElement('div');
+            var review = document.createElement('p');
+            var meta = document.createElement('div');
+            var nameEl = document.createElement('h4');
+            var details = [];
+            var detailEl;
+
+            col.className = 'col-xs-12 col-sm-6 col-md-6';
+            panel.className = 'testimonial-panel';
+            avatar.className = 'testimonial--meta-img testimonial--avatar' + (index % 2 === 1 ? ' testimonial--avatar-dark' : '');
+            avatar.setAttribute('aria-hidden', 'true');
+            avatar.textContent = getInitials(item.nama);
+            body.className = 'testimonial--body';
+            content.className = 'testimonial--content';
+            meta.className = 'testimonial--meta';
+
+            content.appendChild(buildRating(clampRating(item.rating)));
+
+            review.textContent = item.ulasan;
+            content.appendChild(review);
+
+            nameEl.textContent = item.nama || 'Pelanggan';
+            meta.appendChild(nameEl);
+
+            if (item.jenis_pekerjaan) {
+                details.push(item.jenis_pekerjaan);
+            }
+            if (item.lokasi) {
+                details.push(item.lokasi);
+            }
+            if (details.length > 0) {
+                detailEl = document.createElement('p');
+                detailEl.className = 'testimonial--detail';
+                detailEl.textContent = details.join(' · ');
+                meta.appendChild(detailEl);
+            }
+
+            body.appendChild(content);
+            body.appendChild(meta);
+            panel.appendChild(avatar);
+            panel.appendChild(body);
+            col.appendChild(panel);
+            fragment.appendChild(col);
+        });
+
+        listEl.appendChild(fragment);
+    }
+
+    function loadTestimonials() {
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
+        var options = { cache: 'no-store' };
+
+        if (controller) {
+            options.signal = controller.signal;
+        }
+
+        fetch(CSV_URL, options)
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error('Gagal memuat data ulasan');
+                }
+                return response.text();
+            })
+            .then(function (csvText) {
+                var items = getVisibleTestimonials(csvText);
+                if (items.length === 0) {
+                    renderEmpty();
+                    return;
+                }
+                renderTestimonials(items);
+            })
+            .catch(function () {
+                renderEmpty();
+            })
+            .then(function () {
+                if (timeoutId) {
+                    clearTimeout(timeoutId);
+                }
+            });
+    }
+
+    loadTestimonials();
+})();
+</script>
 </body>
 
 </html>
