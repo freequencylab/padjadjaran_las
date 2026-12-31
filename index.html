@@ -215,6 +215,24 @@
     box-shadow: 0 10px 22px rgba(245, 158, 11, .4);
   }
 
+  /* Tombol Instagram Portofolio */
+  #portfolio .portfolio--instagram { display: flex; justify-content: center; margin-top: 18px; }
+  #portfolio .portfolio--instagram a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 13px 28px; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+    line-height: 1.35; text-align: center; color: #1e293b;
+    background: #ffffff; border: 2px solid #1e293b; border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .06);
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  #portfolio .portfolio--instagram a i { font-size: 18px; line-height: 1; }
+  #portfolio .portfolio--instagram a:hover,
+  #portfolio .portfolio--instagram a:focus {
+    color: #0f172a; background: #f59e0b; border-color: #f59e0b;
+    transform: translateY(-2px); box-shadow: 0 12px 24px rgba(245, 158, 11, .3);
+  }
+  #portfolio .portfolio--instagram a:focus-visible { outline: 3px solid #1e293b; outline-offset: 3px; }
+
   /* Peta Bersih Tanpa Overlay */
   #map { position: relative; background: #ffffff; padding-top: 0; padding-bottom: 0; }
   #map:before,
@@ -249,6 +267,7 @@
     #testimonials .testimonial--content p { font-size: 17px; line-height: 1.6; }
     #testimonials .testimonial--maps { flex-direction: column; align-items: stretch; gap: 10px; }
     #testimonials .testimonial--maps a { width: 100%; max-width: 280px; margin-left: auto; margin-right: auto; }
+    #portfolio .portfolio--instagram a { width: 100%; max-width: 360px; padding: 12px 18px; font-size: 13px; }
   }
 </style>
 
@@ -539,6 +558,9 @@
              <!-- .portfolio-item end -->
         </div>
         <!-- .row end -->
+        <div class="portfolio--instagram">
+            <a href="https://www.instagram.com/padjadjaran_las/" target="_blank" rel="noopener noreferrer"><i class="fa fa-instagram" aria-hidden="true"></i> Lihat Karya Lainnya di Instagram @padjadjaran_las</a>
+        </div>
     </div>
     <!-- .container end -->
 </section>
@@ -689,6 +711,7 @@
                         <h4>Alamat</h4>
                         <p>Jl. Kabupaten No.96, Duwet, Sendangadi,<br>Kec. Mlati, Kabupaten Sleman,<br>Daerah Istimewa Yogyakarta 55285</p>
                         <p><a href="https://maps.app.goo.gl/1cmTtxft2r9Gb7xP7" target="_blank" rel="noopener noreferrer">Lihat di Google Maps</a></p>
+                        <p><a href="https://www.instagram.com/padjadjaran_las/" target="_blank" rel="noopener noreferrer"><i class="fa fa-instagram" aria-hidden="true"></i> @padjadjaran_las</a></p>
                     </div>
                     <!-- .widget-info-box end -->
                 </div>
@@ -738,6 +761,9 @@
                          </a>
                         <a class="maps" href="https://maps.app.goo.gl/1cmTtxft2r9Gb7xP7" target="_blank" rel="noopener noreferrer" aria-label="Lihat di Google Maps">
                             <i class="fa fa-map-marker"></i>
+                        </a>
+                        <a class="instagram" href="https://www.instagram.com/padjadjaran_las/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @padjadjaran_las" title="@padjadjaran_las">
+                            <i class="fa fa-instagram" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
