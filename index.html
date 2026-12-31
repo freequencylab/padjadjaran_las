@@ -238,6 +238,17 @@
   }
   #portfolio .portfolio--instagram a:focus-visible { outline: 3px solid #1e293b; outline-offset: 3px; }
 
+  /* Footer Info Kontak */
+  #footer9 .widget--boxes { display: flex; flex-wrap: wrap; }
+  #footer9 .widget--boxes:before,
+  #footer9 .widget--boxes:after { content: none !important; display: none !important; }
+  #footer9 .widget--boxes > [class*="col-"] { display: flex; }
+  #footer9 .widget--info-box { width: 100%; height: 100%; padding: 0 12px; }
+  #footer9 .widget--info-box i { font-size: 55px; line-height: 1; margin-bottom: 30px; }
+  #footer9 .widget--info-box h4 { margin-top: 0; margin-bottom: 16px; line-height: 1.2; }
+  #footer9 .widget--info-box p { margin-bottom: 8px; line-height: 1.7; }
+  #footer9 .widget--info-box p:last-child { margin-bottom: 0; }
+
   /* Peta Bersih Tanpa Overlay */
   #map { position: relative; background: #ffffff; padding-top: 0; padding-bottom: 0; }
   #map:before,
@@ -710,37 +721,45 @@
     <div class="footer-widget">
         <div class="container">
             <div class="row widget--boxes text-center">
-                <div class="col-xs-12 col-sm-4 col-md-4">
+                <div class="col-xs-12 col-sm-6 col-md-3">
                     <div class="widget--info-box">
-                        <i class="ti-home"></i>
+                        <i class="ti-home" aria-hidden="true"></i>
                         <h4>Alamat</h4>
                         <p>Jl. Kabupaten No.96, Duwet, Sendangadi,<br>Kec. Mlati, Kabupaten Sleman,<br>Daerah Istimewa Yogyakarta 55285</p>
                         <p><a href="https://maps.app.goo.gl/1cmTtxft2r9Gb7xP7" target="_blank" rel="noopener noreferrer">Lihat di Google Maps</a></p>
-                        <p><a href="https://www.instagram.com/padjadjaran_las/" target="_blank" rel="noopener noreferrer"><i class="fa fa-instagram" aria-hidden="true"></i> @padjadjaran_las</a></p>
                     </div>
                     <!-- .widget-info-box end -->
                 </div>
-                <!-- .col-md-4 end -->
-                <div class="col-xs-12 col-sm-4 col-md-4">
+                <!-- .col-md-3 end -->
+                <div class="col-xs-12 col-sm-6 col-md-3">
                     <div class="widget--info-box">
-                        <i class="ti-mobile"></i>
+                        <i class="ti-mobile" aria-hidden="true"></i>
                         <h4>Telepon / WhatsApp</h4>
-                        <p><a href="https://wa.me/628175463906?text=Halo%20Padjadjaran%20Las,%20saya%20ingin%20konsultasi%20jasa%20las." target="_blank" rel="noopener noreferrer">0817-5463-906</a></p>
                         <p><a href="https://wa.me/628175463906?text=Halo%20Padjadjaran%20Las,%20saya%20ingin%20konsultasi%20jasa%20las." target="_blank" rel="noopener noreferrer">Konsultasi via WhatsApp</a></p>
+                        <p><a href="tel:+628175463906">Telepon Sekarang</a></p>
                     </div>
                     <!-- .widget-info-box end -->
                 </div>
-                <!-- .col-md-4 end -->
-                <div class="col-xs-12 col-sm-4 col-md-4">
+                <!-- .col-md-3 end -->
+                <div class="col-xs-12 col-sm-6 col-md-3">
                     <div class="widget--info-box">
-                        <i class="ti-time"></i>
+                        <i class="ti-time" aria-hidden="true"></i>
                         <h4>Jam Buka</h4>
                         <p>Senin - Minggu</p>
                         <p>08.00 - 17.00 WIB</p>
                     </div>
                     <!-- .widget-info-box end -->
                 </div>
-                <!-- .col-md-4 end -->
+                <!-- .col-md-3 end -->
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="widget--info-box">
+                        <i class="fa fa-instagram" aria-hidden="true"></i>
+                        <h4>Instagram</h4>
+                        <p><a href="https://www.instagram.com/padjadjaran_las/" target="_blank" rel="noopener noreferrer">@padjadjaran_las</a></p>
+                    </div>
+                    <!-- .widget-info-box end -->
+                </div>
+                <!-- .col-md-3 end -->
             </div>
             <!-- .row end -->
         </div>
