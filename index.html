@@ -31,6 +31,79 @@
   .logo-text { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.1; letter-spacing: .4px; color: #ffffff; text-transform: uppercase; white-space: nowrap; }
   .logo-text span { color: #f5af00; }
   .header-fixed .navbar.affix .logo-text { color: #333333; }
+
+  /* Navbar Spacing & Vertical Alignment */
+  .header .navbar {
+    display: flex;
+    align-items: center;
+    min-height: 100px;
+    height: auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  .header .navbar.affix {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .header .navbar > .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header .navbar .logo { line-height: 1.2; }
+  .header .navbar-header { display: flex; align-items: center; }
+  .header .navbar-toggle { margin-top: 0; margin-bottom: 0; }
+  .header .navbar > .container:before,
+  .header .navbar > .container:after,
+  .header .navbar-header:before,
+  .header .navbar-header:after,
+  .header .navbar-collapse:before,
+  .header .navbar-collapse:after,
+  .header .navbar-nav:before,
+  .header .navbar-nav:after { content: none !important; display: none !important; }
+
+  @media only screen and (min-width: 992px) {
+    .header .navbar > .container { flex-wrap: nowrap; }
+    .header .navbar-collapse {
+      display: flex !important;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 0 0 auto;
+    }
+    .header .navbar-nav {
+      display: flex;
+      align-items: center;
+      float: none;
+      margin: 0;
+    }
+    .header .navbar-nav > li { float: none; }
+    .header .navbar-nav > li:last-child { margin-right: 0; }
+    .header .navbar-nav > li > a {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.4;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  @media only screen and (max-width: 991px) {
+    .header .navbar,
+    .header .navbar.affix {
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+    .header .navbar > .container {
+      width: 100%;
+      flex: 1 1 100%;
+    }
+    .header .navbar-header {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
   @media only screen and (max-width: 767px) {
     .logo-text { font-size: 17px; }
     .logo-mark { width: 30px; height: 32px; flex-basis: 30px; }
