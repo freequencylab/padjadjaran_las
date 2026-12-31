@@ -342,6 +342,27 @@
     #feature .layanan-dinamis--heading h3 { font-size: 21px; }
     .layanan-dinamis-grid { grid-template-columns: 1fr; gap: 16px; }
   }
+
+  /* Progress Kualitas Interaktif */
+  .skills .skills-progress-card { padding: 26px; background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%); border: 1px solid #e2e8f0; border-radius: 20px; box-shadow: 0 12px 34px rgba(15, 23, 42, .06); }
+  .skills .skills-progress-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 26px; }
+  .skills .skills-progress-grid .progressbar { width: 100%; margin-bottom: 0; }
+  .skills .skills-progress-grid .progress-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin-bottom: 12px; line-height: 1.25; }
+  .skills .skills-progress-grid .progress-label { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+  .skills .skills-progress-grid .progress-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 32px; width: 32px; height: 32px; color: #d97706; background: #fff7e0; border: 1px solid #fde68a; border-radius: 10px; }
+  .skills .skills-progress-grid .progress-icon svg { display: block; width: 17px; height: 17px; }
+  .skills .skills-progress-grid .progress-title .title { color: #1e293b; font-family: 'Poppins', sans-serif; font-size: 12.5px; font-weight: 600; line-height: 1.35; letter-spacing: 0; text-transform: none; }
+  .skills .skills-progress-grid .progress-title .value { float: none; min-width: 44px; color: #0f172a; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; line-height: 1.2; letter-spacing: 0; text-align: right; text-transform: none; font-variant-numeric: tabular-nums; }
+  .skills .skills-progress-grid .progress { height: 10px; margin-bottom: 0; overflow: hidden; background-color: #eef2f7; border-radius: 999px; box-shadow: inset 0 1px 2px rgba(15, 23, 42, .07); }
+  .skills .skills-progress-grid .skills-progress-bar { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 55%, #fcd34d 100%); box-shadow: 0 2px 8px rgba(245, 158, 11, .35); transition: width 1.5s cubic-bezier(.22, .61, .36, 1); }
+  .skills .skills-progress-grid:not(.is-ready) .skills-progress-bar { transition: none; }
+  @media only screen and (max-width: 767px) {
+    .skills .skills-progress-card { padding: 20px 18px; border-radius: 17px; }
+    .skills .skills-progress-grid { grid-template-columns: 1fr; gap: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skills .skills-progress-grid .skills-progress-bar { transition: none; }
+  }
 </style>
 
 <!-- HTML5 shim, for IE6-8 support of HTML5 elements. All other JS at the end of file. -->
@@ -664,53 +685,73 @@
             </div>
             <!-- .col-md-6 end -->
             <div class="col-xs-12 col-sm-6 col-md-6 col-md-offset-1">
- 				<!-- Progressbar #1 -->
-				<div class="progressbar">
-					<div class="progress-title">
-						<span class="title">Kualitas Pengelasan</span>
-						<span class="value">95%</span>
-					</div>
-					<div class="progress">
-						<div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
-						</div>
-					</div>
-				</div><!-- .progressbar end -->
-				
-				<!-- Progressbar #2 -->
-				<div class="progressbar">
-					<div class="progress-title">
-						<span class="title">Ketepatan Waktu</span>
-						<span class="value">90%</span>
-					</div>
-					<div class="progress">
-						<div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
-						</div>
-					</div>
-				</div><!-- .progressbar end -->
-				
-				<!-- Progressbar #3 -->
-				<div class="progressbar">
-					<div class="progress-title">
-						<span class="title">Kerapian Finishing</span>
-						<span class="value">95%</span>
-					</div>
-					<div class="progress">
-						<div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
-						</div>
-					</div>
-				</div><!-- .progressbar end -->				
-				
-				<!-- Progressbar #4 -->
-				<div class="progressbar">
-					<div class="progress-title">
-						<span class="title">Kepuasan Pelanggan</span>
-						<span class="value">95%</span>
-					</div>
-					<div class="progress">
-						<div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
-						</div>
-					</div>
-				</div><!-- .progressbar end -->
+                <div class="skills-progress-card">
+                    <div id="skills-progress-grid" class="skills-progress-grid">
+                        <!-- Progressbar #1 -->
+                        <div class="progressbar" data-stat="stat_kualitas" data-target="95">
+                            <div class="progress-title">
+                                <span class="progress-label">
+                                    <span class="progress-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l7 3v5c0 4.5-2.9 8.2-7 10-4.1-1.8-7-5.5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+                                    </span>
+                                    <span class="title">Kualitas Pengelasan</span>
+                                </span>
+                                <span class="value">95%</span>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Kualitas Pengelasan" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skills-progress-bar" style="width:95%"></div>
+                            </div>
+                        </div><!-- .progressbar end -->
+
+                        <!-- Progressbar #2 -->
+                        <div class="progressbar" data-stat="stat_waktu" data-target="90">
+                            <div class="progress-title">
+                                <span class="progress-label">
+                                    <span class="progress-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                    </span>
+                                    <span class="title">Ketepatan Waktu</span>
+                                </span>
+                                <span class="value">90%</span>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Ketepatan Waktu" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skills-progress-bar" style="width:90%"></div>
+                            </div>
+                        </div><!-- .progressbar end -->
+
+                        <!-- Progressbar #3 -->
+                        <div class="progressbar" data-stat="stat_finishing" data-target="95">
+                            <div class="progress-title">
+                                <span class="progress-label">
+                                    <span class="progress-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+                                    </span>
+                                    <span class="title">Kerapian Finishing</span>
+                                </span>
+                                <span class="value">95%</span>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Kerapian Finishing" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skills-progress-bar" style="width:95%"></div>
+                            </div>
+                        </div><!-- .progressbar end -->
+
+                        <!-- Progressbar #4 -->
+                        <div class="progressbar" data-stat="stat_kepuasan" data-target="95">
+                            <div class="progress-title">
+                                <span class="progress-label">
+                                    <span class="progress-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><path d="M9 9.5h.01"/><path d="M15 9.5h.01"/></svg>
+                                    </span>
+                                    <span class="title">Kepuasan Pelanggan</span>
+                                </span>
+                                <span class="value">95%</span>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Kepuasan Pelanggan" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skills-progress-bar" style="width:95%"></div>
+                            </div>
+                        </div><!-- .progressbar end -->
+                    </div>
+                </div>
             </div>
             <!-- .col-md-6 end -->
         </div>
@@ -1183,6 +1224,7 @@
     'use strict';
 
     var API_URL = 'https://script.google.com/macros/s/AKfycbwlPYN34y-EkSqN6Agk0E_bZBYWA10rnsjms4MT9PuoqnCwgV20-PLHUY-2it4jFhLP/exec';
+    var progressByKey = {};
 
     function textValue(value) {
         if (value === null || value === undefined) {
@@ -1228,11 +1270,23 @@
             data.pengaturan_umum, root.pengaturan_umum,
             data, root
         ];
-        var settings = { jam_buka: '', whatsapp: '', alamat: '' };
+        var settings = {
+            jam_buka: '',
+            whatsapp: '',
+            alamat: '',
+            stat_kualitas: '',
+            stat_waktu: '',
+            stat_finishing: '',
+            stat_kepuasan: ''
+        };
         var settingsKeys = {
             jam_buka: ['jam_buka', 'jamBuka', 'jam_operasional'],
             whatsapp: ['whatsapp', 'wa', 'nomor_whatsapp', 'no_wa'],
-            alamat: ['alamat', 'address']
+            alamat: ['alamat', 'address'],
+            stat_kualitas: ['stat_kualitas', 'statKualitas'],
+            stat_waktu: ['stat_waktu', 'statWaktu'],
+            stat_finishing: ['stat_finishing', 'statFinishing'],
+            stat_kepuasan: ['stat_kepuasan', 'statKepuasan']
         };
         var field;
         var i;
@@ -1524,6 +1578,230 @@
         section.hidden = false;
     }
 
+    /* ===== Progress Kualitas Interaktif ===== */
+    function parseStatValue(raw) {
+        var text;
+        var num;
+
+        if (raw === null || raw === undefined) {
+            return null;
+        }
+        text = String(raw).replace(/%/g, '').trim().replace(',', '.');
+        if (!text) {
+            return null;
+        }
+        num = Number(text);
+        if (!isFinite(num) || num < 0 || num > 100) {
+            return null;
+        }
+        return Math.round(num);
+    }
+
+    function animateProgressItem(item, fromCurrent) {
+        var state = item && item._progressState;
+        var valueEl;
+        var bar;
+        var progress;
+        var target;
+        var reducedMotion;
+        var startValue;
+        var startTime = null;
+        var duration = 1500;
+
+        if (!state) {
+            return;
+        }
+
+        target = state.target;
+        valueEl = item.querySelector('.value');
+        bar = item.querySelector('.skills-progress-bar');
+        progress = item.querySelector('.progress');
+        reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (state.rafId) {
+            cancelAnimationFrame(state.rafId);
+            state.rafId = null;
+        }
+
+        if (progress) {
+            progress.setAttribute('aria-valuenow', String(target));
+        }
+
+        if (reducedMotion) {
+            state.current = target;
+            state.animated = true;
+            if (valueEl) {
+                valueEl.textContent = target + '%';
+            }
+            if (bar) {
+                bar.style.width = target + '%';
+            }
+            return;
+        }
+
+        startValue = fromCurrent && typeof state.current === 'number' ? Math.round(state.current) : 0;
+        state.current = startValue;
+
+        if (valueEl) {
+            valueEl.textContent = startValue + '%';
+        }
+        if (bar) {
+            bar.style.width = startValue + '%';
+        }
+
+        requestAnimationFrame(function () {
+            if (bar) {
+                bar.style.width = target + '%';
+            }
+        });
+
+        function step(timestamp) {
+            var elapsed;
+            var ratio;
+            var eased;
+            var value;
+
+            if (startTime === null) {
+                startTime = timestamp;
+            }
+            elapsed = timestamp - startTime;
+            ratio = Math.min(elapsed / duration, 1);
+            eased = 1 - Math.pow(1 - ratio, 3);
+            value = Math.round(startValue + (target - startValue) * eased);
+            state.current = value;
+
+            if (valueEl) {
+                valueEl.textContent = value + '%';
+            }
+
+            if (ratio < 1) {
+                state.rafId = requestAnimationFrame(step);
+            } else {
+                state.current = target;
+                if (valueEl) {
+                    valueEl.textContent = target + '%';
+                }
+                if (bar) {
+                    bar.style.width = target + '%';
+                }
+                state.rafId = null;
+                state.animated = true;
+            }
+        }
+
+        state.rafId = requestAnimationFrame(step);
+    }
+
+    function updateProgressStat(key, raw) {
+        var item = progressByKey[key];
+        var value = parseStatValue(raw);
+        var state;
+        var progress;
+
+        if (!item || value === null) {
+            return;
+        }
+        state = item._progressState;
+        if (!state) {
+            return;
+        }
+
+        state.target = value;
+        progress = item.querySelector('.progress');
+        if (progress) {
+            progress.setAttribute('aria-valuenow', String(value));
+        }
+
+        if (state.visible || state.animated) {
+            animateProgressItem(item, true);
+        }
+    }
+
+    function initSkillsProgress() {
+        var grid = document.getElementById('skills-progress-grid');
+        var items;
+        var observer;
+        var i;
+        var item;
+        var key;
+        var target;
+        var valueEl;
+        var bar;
+        var progress;
+
+        if (!grid) {
+            return;
+        }
+
+        items = grid.querySelectorAll('.progressbar');
+        if (!items.length) {
+            return;
+        }
+
+        for (i = 0; i < items.length; i++) {
+            item = items[i];
+            key = item.getAttribute('data-stat') || '';
+            target = parseStatValue(item.getAttribute('data-target'));
+            if (target === null) {
+                target = 95;
+            }
+            valueEl = item.querySelector('.value');
+            bar = item.querySelector('.skills-progress-bar');
+            progress = item.querySelector('.progress');
+
+            item.setAttribute('data-target', String(target));
+            if (valueEl) {
+                valueEl.textContent = '0%';
+            }
+            if (bar) {
+                bar.style.width = '0%';
+            }
+            if (progress) {
+                progress.setAttribute('aria-valuenow', String(target));
+            }
+
+            item._progressState = {
+                target: target,
+                current: 0,
+                visible: false,
+                animated: false,
+                rafId: null
+            };
+
+            if (key) {
+                progressByKey[key] = item;
+            }
+        }
+
+        grid.classList.add('is-ready');
+
+        if (typeof IntersectionObserver !== 'function') {
+            for (i = 0; i < items.length; i++) {
+                items[i]._progressState.visible = true;
+                animateProgressItem(items[i], false);
+            }
+            return;
+        }
+
+        observer = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+                var targetItem = entry.target;
+                var itemState = targetItem._progressState;
+
+                if (!entry.isIntersecting || !itemState || itemState.visible) {
+                    return;
+                }
+                itemState.visible = true;
+                animateProgressItem(targetItem, false);
+                obs.unobserve(targetItem);
+            });
+        }, { threshold: 0.3, rootMargin: '0px 0px -5% 0px' });
+
+        for (i = 0; i < items.length; i++) {
+            observer.observe(items[i]);
+        }
+    }
+
     function applyDynamicData(json) {
         var extracted = extractDynamicData(json);
         var alamatEl;
@@ -1539,6 +1817,18 @@
             if (alamatEl) {
                 setMultilineParagraph(alamatEl, extracted.settings.alamat);
             }
+        }
+        if (extracted.settings.stat_kualitas !== '') {
+            updateProgressStat('stat_kualitas', extracted.settings.stat_kualitas);
+        }
+        if (extracted.settings.stat_waktu !== '') {
+            updateProgressStat('stat_waktu', extracted.settings.stat_waktu);
+        }
+        if (extracted.settings.stat_finishing !== '') {
+            updateProgressStat('stat_finishing', extracted.settings.stat_finishing);
+        }
+        if (extracted.settings.stat_kepuasan !== '') {
+            updateProgressStat('stat_kepuasan', extracted.settings.stat_kepuasan);
         }
 
         renderLayanan(extracted.layanan);
@@ -1586,10 +1876,15 @@
             });
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', loadDynamicData);
-    } else {
+    function initDynamicFeatures() {
+        initSkillsProgress();
         loadDynamicData();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initDynamicFeatures);
+    } else {
+        initDynamicFeatures();
     }
 })();
 </script>
