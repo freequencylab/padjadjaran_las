@@ -682,6 +682,17 @@
   const TOKEN_KEY = 'padjadjaran_las_admin_token';
   const REQUEST_TIMEOUT = 25000;
 
+  // Nilai bawaan yang tampil di index.html (fallback bila key kosong/tidak ada di data.settings)
+  const DEFAULT_SETTINGS = {
+    jam_buka: 'Senin - Minggu\n08.00 - 17.00 WIB',
+    whatsapp: '628175463906',
+    alamat: 'Jl. Kabupaten, Duwet, Sendangadi,\nKec. Mlati, Kabupaten Sleman,\nDaerah Istimewa Yogyakarta 55285',
+    stat_kualitas: 95,
+    stat_waktu: 90,
+    stat_finishing: 95,
+    stat_kepuasan: 95
+  };
+
   const state = {
     token: '',
     loggingIn: false,
@@ -1021,14 +1032,15 @@
       });
     }
 
+    const withDefault = (apiValue, fallback) => (String(apiValue == null ? '' : apiValue).trim() !== '' ? apiValue : String(fallback));
     const settings = {
-      jam_buka: pickMerged(merged, ['jam_buka', 'jamBuka', 'jam_operasional', 'jam']),
-      whatsapp: pickMerged(merged, ['whatsapp', 'wa', 'no_wa', 'nomor_whatsapp', 'nomor_wa', 'telepon', 'phone']),
-      alamat: pickMerged(merged, ['alamat', 'address']),
-      stat_kualitas: pickMerged(merged, ['stat_kualitas', 'statKualitas']),
-      stat_waktu: pickMerged(merged, ['stat_waktu', 'statWaktu']),
-      stat_finishing: pickMerged(merged, ['stat_finishing', 'statFinishing']),
-      stat_kepuasan: pickMerged(merged, ['stat_kepuasan', 'statKepuasan'])
+      jam_buka: withDefault(pickMerged(merged, ['jam_buka', 'jamBuka', 'jam_operasional', 'jam']), DEFAULT_SETTINGS.jam_buka),
+      whatsapp: withDefault(pickMerged(merged, ['whatsapp', 'wa', 'no_wa', 'nomor_whatsapp', 'nomor_wa', 'telepon', 'phone']), DEFAULT_SETTINGS.whatsapp),
+      alamat: withDefault(pickMerged(merged, ['alamat', 'address']), DEFAULT_SETTINGS.alamat),
+      stat_kualitas: withDefault(pickMerged(merged, ['stat_kualitas', 'statKualitas']), DEFAULT_SETTINGS.stat_kualitas),
+      stat_waktu: withDefault(pickMerged(merged, ['stat_waktu', 'statWaktu']), DEFAULT_SETTINGS.stat_waktu),
+      stat_finishing: withDefault(pickMerged(merged, ['stat_finishing', 'statFinishing']), DEFAULT_SETTINGS.stat_finishing),
+      stat_kepuasan: withDefault(pickMerged(merged, ['stat_kepuasan', 'statKepuasan']), DEFAULT_SETTINGS.stat_kepuasan)
     };
 
     const managedSettingKeys = new Set([
