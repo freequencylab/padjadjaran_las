@@ -133,7 +133,7 @@
   .input-wrap > input { width: 100%; padding-left: 42px; }
   .input-wrap > input.has-toggle { padding-right: 46px; }
 
-  input[type="text"], input[type="password"], textarea {
+  input[type="text"], input[type="password"], input[type="number"], textarea {
     width: 100%; padding: 11px 14px;
     color: #f8fafc; background: rgba(8, 15, 30, .72);
     border: 1px solid rgba(148, 163, 184, .22); border-radius: 12px;
@@ -143,6 +143,12 @@
   .input-wrap > input[type="text"],
   .input-wrap > input[type="password"] { padding-left: 42px; }
   .input-wrap > input.has-toggle { padding-right: 46px; }
+  .input-wrap > input[type="number"] { padding-left: 12px; padding-right: 34px; }
+  .input-suffix { position: absolute; right: 13px; font-size: 12px; font-weight: 600; color: var(--slate-500); pointer-events: none; transition: color .18s ease; }
+  .input-wrap:focus-within .input-suffix { color: var(--gold-400); }
+  .stat-field input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  .stat-field input[type="number"]::-webkit-outer-spin-button,
+  .stat-field input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   textarea { resize: vertical; min-height: 96px; }
   input::placeholder, textarea::placeholder { color: #5b6b82; }
   input:hover, textarea:hover { border-color: rgba(148, 163, 184, .36); }
@@ -279,6 +285,16 @@
   }
 
   #settingsForm { display: flex; flex-direction: column; gap: 16px; }
+  .stats-section { display: flex; flex-direction: column; gap: 13px; margin-top: 2px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .stats-section-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: var(--gold-400); }
+  .stats-section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(245, 158, 11, .38), transparent); }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 14px; }
+  .stat-field { gap: 6px; min-width: 0; }
+  .stat-field > label { font-size: 11.5px; font-weight: 500; color: var(--slate-400); }
+  .stat-field .input-wrap > input[type="number"] { padding: 10px 34px 10px 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 520px) {
+    .stats-grid { grid-template-columns: 1fr; }
+  }
   .panel-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
 
   /* ===== Layanan editor ===== */
@@ -575,6 +591,40 @@
             <textarea id="alamat" name="alamat" rows="3" placeholder="Alamat lengkap bengkel..."></textarea>
           </div>
 
+          <div class="stats-section">
+            <h3 class="stats-section-title">Statistik Keunggulan (%)</h3>
+            <div class="stats-grid">
+              <div class="form-field stat-field">
+                <label for="statKualitas">Kualitas Pengelasan</label>
+                <div class="input-wrap">
+                  <input id="statKualitas" name="stat_kualitas" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="95">
+                  <span class="input-suffix" aria-hidden="true">%</span>
+                </div>
+              </div>
+              <div class="form-field stat-field">
+                <label for="statWaktu">Ketepatan Waktu</label>
+                <div class="input-wrap">
+                  <input id="statWaktu" name="stat_waktu" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="90">
+                  <span class="input-suffix" aria-hidden="true">%</span>
+                </div>
+              </div>
+              <div class="form-field stat-field">
+                <label for="statFinishing">Kerapian Finishing</label>
+                <div class="input-wrap">
+                  <input id="statFinishing" name="stat_finishing" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="95">
+                  <span class="input-suffix" aria-hidden="true">%</span>
+                </div>
+              </div>
+              <div class="form-field stat-field">
+                <label for="statKepuasan">Kepuasan Pelanggan</label>
+                <div class="input-wrap">
+                  <input id="statKepuasan" name="stat_kepuasan" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="95">
+                  <span class="input-suffix" aria-hidden="true">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="panel-actions">
             <button id="saveSettingsBtn" type="submit" class="btn btn-primary">
               <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Simpan Pengaturan</span>
@@ -641,7 +691,8 @@
     savingSettings: false,
     savingLayanan: false,
     rowSeq: 0,
-    layanan: []
+    layanan: [],
+    settingsExtra: {}
   };
 
   function readStoredToken() {
@@ -675,6 +726,10 @@
     jamBuka: $('jamBuka'),
     whatsapp: $('whatsapp'),
     alamat: $('alamat'),
+    statKualitas: $('statKualitas'),
+    statWaktu: $('statWaktu'),
+    statFinishing: $('statFinishing'),
+    statKepuasan: $('statKepuasan'),
     saveSettingsBtn: $('saveSettingsBtn'),
     layananCount: $('layananCount'),
     addRowBtn: $('addRowBtn'),
@@ -969,8 +1024,41 @@
     const settings = {
       jam_buka: pickMerged(merged, ['jam_buka', 'jamBuka', 'jam_operasional', 'jam']),
       whatsapp: pickMerged(merged, ['whatsapp', 'wa', 'no_wa', 'nomor_whatsapp', 'nomor_wa', 'telepon', 'phone']),
-      alamat: pickMerged(merged, ['alamat', 'address'])
+      alamat: pickMerged(merged, ['alamat', 'address']),
+      stat_kualitas: pickMerged(merged, ['stat_kualitas', 'statKualitas']),
+      stat_waktu: pickMerged(merged, ['stat_waktu', 'statWaktu']),
+      stat_finishing: pickMerged(merged, ['stat_finishing', 'statFinishing']),
+      stat_kepuasan: pickMerged(merged, ['stat_kepuasan', 'statKepuasan'])
     };
+
+    const managedSettingKeys = new Set([
+      'jam_buka', 'jamBuka', 'jam_operasional', 'jam',
+      'whatsapp', 'wa', 'no_wa', 'nomor_whatsapp', 'nomor_wa', 'telepon', 'phone',
+      'alamat', 'address',
+      'stat_kualitas', 'statKualitas', 'stat_waktu', 'statWaktu',
+      'stat_finishing', 'statFinishing', 'stat_kepuasan', 'statKepuasan',
+      'settings', 'pengaturan', 'pengaturan_umum'
+    ]);
+    const ignoredExtraKeys = new Set([
+      'success', 'message', 'status', 'action', 'token', 'role', 'username',
+      'layanan', 'services', 'daftar_layanan', 'data'
+    ]);
+    const extraSources = [
+      dataObj,
+      root.settings, dataObj.settings,
+      root.pengaturan, dataObj.pengaturan,
+      root.pengaturan_umum, dataObj.pengaturan_umum
+    ];
+    const extraSettings = {};
+    for (const src of extraSources) {
+      if (!src || typeof src !== 'object' || Array.isArray(src)) continue;
+      Object.keys(src).forEach((key) => {
+        const value = src[key];
+        if (managedSettingKeys.has(key) || ignoredExtraKeys.has(key)) return;
+        if (value === undefined || value === null || typeof value === 'object') return;
+        extraSettings[key] = value;
+      });
+    }
 
     const candidates = [
       root.layanan, root.services, root.daftar_layanan,
@@ -985,7 +1073,7 @@
     }
 
     const rows = (list || []).map(normalizeRow).filter(Boolean);
-    return { settings, rows };
+    return { settings, rows, extraSettings };
   }
 
   function serializeRow(row) {
@@ -1003,6 +1091,13 @@
     els.jamBuka.value = settings.jam_buka || '';
     els.whatsapp.value = settings.whatsapp || '';
     els.alamat.value = settings.alamat || '';
+    els.statKualitas.value = settings.stat_kualitas || '';
+    els.statWaktu.value = settings.stat_waktu || '';
+    els.statFinishing.value = settings.stat_finishing || '';
+    els.statKepuasan.value = settings.stat_kepuasan || '';
+    [els.statKualitas, els.statWaktu, els.statFinishing, els.statKepuasan].forEach((field) => {
+      field.classList.remove('is-invalid');
+    });
   }
 
   /* ===== Layanan editor rendering ===== */
@@ -1126,6 +1221,11 @@
     els.jamBuka.value = '';
     els.whatsapp.value = '';
     els.alamat.value = '';
+    els.statKualitas.value = '';
+    els.statWaktu.value = '';
+    els.statFinishing.value = '';
+    els.statKepuasan.value = '';
+    state.settingsExtra = {};
   }
 
   function clearSession(message) {
@@ -1235,7 +1335,8 @@
 
     try {
       const json = await fetchRemoteData();
-      const { settings, rows } = extractData(json);
+      const { settings, rows, extraSettings } = extractData(json);
+      state.settingsExtra = extraSettings || {};
       fillSettings(settings);
       state.layanan = rows;
       renderLayanan();
@@ -1269,13 +1370,49 @@
       return;
     }
 
-    const payload = {
+    const statFields = [
+      { key: 'stat_kualitas', input: els.statKualitas, label: 'Kualitas Pengelasan' },
+      { key: 'stat_waktu', input: els.statWaktu, label: 'Ketepatan Waktu' },
+      { key: 'stat_finishing', input: els.statFinishing, label: 'Kerapian Finishing' },
+      { key: 'stat_kepuasan', input: els.statKepuasan, label: 'Kepuasan Pelanggan' }
+    ];
+    const statPayload = {};
+    let firstInvalid = null;
+    let invalidLabel = '';
+
+    statFields.forEach(({ key, input, label }) => {
+      const raw = input.value.trim();
+      let valid = true;
+      let value = '';
+      if (raw !== '') {
+        const num = Number(raw);
+        if (!isFinite(num) || num < 0 || num > 100) {
+          valid = false;
+        } else {
+          value = num;
+        }
+      }
+      input.classList.toggle('is-invalid', !valid);
+      if (!valid && !firstInvalid) {
+        firstInvalid = input;
+        invalidLabel = label;
+      }
+      statPayload[key] = value;
+    });
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      showToast(`Nilai ${invalidLabel} harus berupa angka antara 0 sampai 100.`, 'error');
+      return;
+    }
+
+    const payload = Object.assign({}, state.settingsExtra, {
       action: 'update_settings',
       token: state.token,
       jam_buka: els.jamBuka.value.trim(),
       whatsapp: els.whatsapp.value.trim(),
       alamat: els.alamat.value.trim()
-    };
+    }, statPayload);
 
     state.savingSettings = true;
     setButtonLoading(els.saveSettingsBtn, true);
@@ -1389,7 +1526,7 @@
   });
 
   els.settingsForm.addEventListener('submit', handleSaveSettings);
-  [els.jamBuka, els.whatsapp, els.alamat].forEach((field) => {
+  [els.jamBuka, els.whatsapp, els.alamat, els.statKualitas, els.statWaktu, els.statFinishing, els.statKepuasan].forEach((field) => {
     field.addEventListener('input', () => field.classList.remove('is-invalid'));
   });
 
