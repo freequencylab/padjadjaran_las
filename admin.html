@@ -344,6 +344,12 @@
   .hr-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; margin-bottom: 16px; }
   .hr-toolbar .form-field { flex: 1 1 190px; min-width: 0; }
   .hr-toolbar .form-field > label { font-size: 11.5px; }
+  .absensi-range-toolbar { align-items: stretch; }
+  .absensi-range-fieldset { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+  .absensi-range-title { font-size: 11.5px; font-weight: 600; color: var(--slate-300); letter-spacing: .15px; }
+  .absensi-range-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 14px; }
+  .absensi-range-inputs .form-field { flex: 1 1 auto; min-width: 0; gap: 6px; }
+  .absensi-range-inputs .form-field > label { font-size: 11.5px; }
   .hr-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .hr-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 12px; }
   .hr-table--pegawai { min-width: 900px; }
@@ -984,16 +990,25 @@
           <p class="hr-note" id="absensiNote">Pilih pegawai untuk melihat atau mengoreksi absensi tersimpan.</p>
 
           <h3 class="hr-section-title">Rekap Kehadiran per Pegawai</h3>
-          <div class="hr-toolbar">
-            <div class="form-field">
+          <div class="hr-toolbar absensi-range-toolbar">
+            <div class="absensi-range-fieldset">
               <div class="field-label-row">
-                <label for="absensiBulan">Filter Bulan</label>
-                <button id="absensiSemuaBulanBtn" type="button" class="field-mini-btn">Semua Bulan</button>
+                <span class="absensi-range-title">Filter Rentang Tanggal</span>
+                <button id="absensiSemuaTanggalBtn" type="button" class="field-mini-btn">Semua Tanggal</button>
               </div>
-              <input id="absensiBulan" type="month" aria-label="Filter bulan absensi">
+              <div class="absensi-range-inputs">
+                <div class="form-field">
+                  <label for="absensiDariTanggal">Dari Tanggal</label>
+                  <input id="absensiDariTanggal" type="date" aria-label="Dari tanggal absensi">
+                </div>
+                <div class="form-field">
+                  <label for="absensiSampaiTanggal">Sampai Tanggal</label>
+                  <input id="absensiSampaiTanggal" type="date" aria-label="Sampai tanggal absensi">
+                </div>
+              </div>
             </div>
           </div>
-          <p class="hr-note" id="absensiRekapNote">Rekap absensi bulan berjalan.</p>
+          <p class="hr-note" id="absensiRekapNote">Rekap absensi sesuai rentang tanggal.</p>
           <div class="hr-table-wrap">
             <table class="hr-table hr-table--rekap">
               <thead>
@@ -1235,8 +1250,9 @@
     absensiPegawai: $('absensiPegawai'),
     absensiStatus: $('absensiStatus'),
     absensiCatatan: $('absensiCatatan'),
-    absensiBulan: $('absensiBulan'),
-    absensiSemuaBulanBtn: $('absensiSemuaBulanBtn'),
+    absensiDariTanggal: $('absensiDariTanggal'),
+    absensiSampaiTanggal: $('absensiSampaiTanggal'),
+    absensiSemuaTanggalBtn: $('absensiSemuaTanggalBtn'),
     absensiNote: $('absensiNote'),
     absensiRekapRows: $('absensiRekapRows'),
     absensiRekapFoot: $('absensiRekapFoot'),
@@ -2741,11 +2757,14 @@
     const tfoot = els.absensiRekapFoot;
     if (!tbody || !tfoot) return;
 
-    const bulan = els.absensiBulan ? String(els.absensiBulan.value || '').trim() : '';
+    const dariTanggal = normalizeDateKey(els.absensiDariTanggal ? els.absensiDariTanggal.value : '');
+    const sampaiTanggal = normalizeDateKey(els.absensiSampaiTanggal ? els.absensiSampaiTanggal.value : '');
     const aktif = state.hr.pegawai.filter((p) => p.status);
     const periode = state.hr.absensi.filter((a) => {
-      if (!bulan) return true;
-      return normalizeDateKey(a.tanggal).slice(0, 7) === bulan;
+      const tanggal = normalizeDateKey(a.tanggal);
+      if (dariTanggal && tanggal < dariTanggal) return false;
+      if (sampaiTanggal && tanggal > sampaiTanggal) return false;
+      return true;
     });
 
     tbody.innerHTML = '';
@@ -2811,13 +2830,12 @@
 
     if (els.absensiRekapEmpty) els.absensiRekapEmpty.hidden = aktif.length !== 0;
     if (els.absensiRekapNote) {
-      if (bulan) {
-        const parts = bulan.split('-');
-        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
-        const label = isNaN(d.getTime()) ? bulan : d.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-        els.absensiRekapNote.textContent = `Periode ${label} (${aktif.length} pegawai aktif).`;
+      if (dariTanggal || sampaiTanggal) {
+        const labelDari = dariTanggal ? formatTanggal(dariTanggal) : '...';
+        const labelSampai = sampaiTanggal ? formatTanggal(sampaiTanggal) : '...';
+        els.absensiRekapNote.textContent = `Periode ${labelDari} – ${labelSampai} (${aktif.length} pegawai aktif).`;
       } else {
-        els.absensiRekapNote.textContent = `Semua Bulan (${aktif.length} pegawai aktif).`;
+        els.absensiRekapNote.textContent = `Semua periode (${aktif.length} pegawai aktif).`;
       }
     }
   }
@@ -3378,10 +3396,13 @@
     syncAbsensiFormFromSaved();
   });
   els.absensiPegawai.addEventListener('change', syncAbsensiFormFromSaved);
-  if (els.absensiBulan) els.absensiBulan.addEventListener('change', renderAbsensiRekap);
-  if (els.absensiSemuaBulanBtn) {
-    els.absensiSemuaBulanBtn.addEventListener('click', () => {
-      if (els.absensiBulan) els.absensiBulan.value = '';
+  [els.absensiDariTanggal, els.absensiSampaiTanggal].forEach((input) => {
+    if (input) input.addEventListener('change', renderAbsensiRekap);
+  });
+  if (els.absensiSemuaTanggalBtn) {
+    els.absensiSemuaTanggalBtn.addEventListener('click', () => {
+      if (els.absensiDariTanggal) els.absensiDariTanggal.value = '';
+      if (els.absensiSampaiTanggal) els.absensiSampaiTanggal.value = '';
       renderAbsensiRekap();
     });
   }
@@ -3412,7 +3433,8 @@
   /* ===== Init ===== */
   els.year.textContent = String(new Date().getFullYear());
   els.absensiTanggal.value = todayISO();
-  if (els.absensiBulan && !els.absensiBulan.value) els.absensiBulan.value = currentMonthISO();
+  if (els.absensiDariTanggal && !els.absensiDariTanggal.value) els.absensiDariTanggal.value = `${currentMonthISO()}-01`;
+  if (els.absensiSampaiTanggal && !els.absensiSampaiTanggal.value) els.absensiSampaiTanggal.value = todayISO();
   els.kasbonTanggal.value = todayISO();
   els.tanggalBayar.value = todayISO();
   setActiveSubTab(readStoredHrSubTab(), false);
