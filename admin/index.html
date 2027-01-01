@@ -2776,6 +2776,22 @@
     return 'Rp ' + num.toLocaleString('id-ID');
   }
 
+  function cleanNoHpQuotes(value) {
+    return String(value == null ? '' : value).trim().replace(/^'+/, '').trim();
+  }
+
+  function formatNoHp(value) {
+    const raw = cleanNoHpQuotes(value);
+    if (!raw) return '';
+    return raw.startsWith('8') ? `0${raw}` : raw;
+  }
+
+  function formatNoHpForSheet(value) {
+    const raw = cleanNoHpQuotes(value);
+    if (!raw) return '';
+    return raw.startsWith('0') ? `'${raw}` : raw;
+  }
+
   function normalizeDateKey(val) {
     if (val == null) return '';
     if (val instanceof Date) {
@@ -3027,7 +3043,7 @@
       const idText = String(p.id == null ? '' : p.id).trim();
       const namaText = String(p.nama == null ? '' : p.nama).trim();
       const posisiText = String(p.posisi == null ? '' : p.posisi).trim();
-      const hpText = String(p.no_hp == null ? '' : p.no_hp).trim();
+      const hpText = formatNoHp(p.no_hp);
       const emailText = String(p.email == null ? '' : p.email).trim();
       const labelName = namaText || idText || 'pegawai';
 
@@ -3078,7 +3094,7 @@
       nama: String(p && p.nama != null ? p.nama : '').trim(),
       posisi: String(p && p.posisi != null ? p.posisi : '').trim(),
       upah_harian: toNumber(p ? p.upah_harian : 0),
-      no_hp: String(p && p.no_hp != null ? p.no_hp : '').trim(),
+      no_hp: formatNoHpForSheet(p ? p.no_hp : ''),
       email: String(p && p.email != null ? p.email : '').trim().toLowerCase(),
       status: p && p.status ? 'Aktif' : 'Nonaktif'
     }));
@@ -3107,7 +3123,7 @@
     els.pegawaiFormNama.value = isEdit ? String(target.nama || '') : '';
     els.pegawaiFormPosisi.value = isEdit ? String(target.posisi || '') : '';
     els.pegawaiFormUpah.value = isEdit && Number(target.upah_harian) ? String(target.upah_harian) : '';
-    els.pegawaiFormHp.value = isEdit ? String(target.no_hp || '') : '';
+    els.pegawaiFormHp.value = isEdit ? formatNoHp(target.no_hp) : '';
     els.pegawaiFormEmail.value = isEdit ? String(target.email || '') : '';
     els.pegawaiFormStatus.value = isEdit && !target.status ? 'Nonaktif' : 'Aktif';
 
@@ -3162,7 +3178,7 @@
       nama,
       posisi: String(els.pegawaiFormPosisi.value || '').trim(),
       upah_harian: toNumber(els.pegawaiFormUpah.value),
-      no_hp: String(els.pegawaiFormHp.value || '').trim(),
+      no_hp: formatNoHp(els.pegawaiFormHp.value),
       email: String(els.pegawaiFormEmail.value || '').trim().toLowerCase(),
       status: els.pegawaiFormStatus.value !== 'Nonaktif'
     };
