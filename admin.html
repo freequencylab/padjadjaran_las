@@ -3240,6 +3240,17 @@
     }, 300);
   }
 
+  // Baris struk WhatsApp: label dipad 12 karakter agar titik dua (:) sejajar di blok monospace.
+  function waStrukRow(label, value) {
+    const text = String(value == null ? '' : value)
+      .replace(/[\r\n]+/g, ' ')
+      .replace(/`/g, "'")
+      .trim();
+    return `${String(label == null ? '' : label).padEnd(12, ' ')}: ${text}`;
+  }
+
+  const WA_STRUK_SEPARATOR = '--------------------------------';
+
   function kirimBuktiKasbonWa(k) {
     const pegawai = pegawaiById(k.pegawai_id);
     const nama = k.nama_pegawai || pegawaiLabel(pegawai);
@@ -3252,16 +3263,18 @@
 
     const nomor = k.id ? String(k.id).trim() : '';
     const lines = [
-      '*TANDA TERIMA KASBON - PADJADJARAN LAS*',
-      `Halo ${nama}, berikut tanda terima kasbon Anda:`,
-      ''
+      '*TANDA TERIMA KASBON — PADJADJARAN LAS*',
+      `Halo *${nama}*, berikut rincian tanda terima kasbon Anda:`,
+      '',
+      '```'
     ];
-    if (nomor) lines.push(`No. Referensi : ${nomor}`);
+    if (nomor) lines.push(waStrukRow('Referensi', nomor));
     lines.push(
-      `Tanggal       : ${formatTanggal(k.tanggal)}`,
-      `Jumlah        : ${formatRupiah(k.jumlah)}`,
-      `Keterangan    : ${k.keterangan || '-'}`,
-      `Status        : ${k.lunas ? 'Lunas' : 'Belum Lunas'}`,
+      waStrukRow('Tanggal', formatTanggal(k.tanggal)),
+      waStrukRow('Jumlah', formatRupiah(k.jumlah)),
+      waStrukRow('Keterangan', k.keterangan || '-'),
+      waStrukRow('Status', k.lunas ? 'Lunas' : 'Belum Lunas'),
+      '```',
       '',
       'Kasbon ini telah diterima dan akan diperhitungkan pada pembayaran gaji sesuai kesepakatan. Terima kasih.'
     );
@@ -3588,18 +3601,22 @@
     }
 
     const lines = [
-      `*Slip Gaji - Padjadjaran Las*`,
-      `Halo ${nama}, berikut rincian pembayaran gaji Anda:`,
-      ``,
-      `Tanggal bayar : ${formatTanggal(item.tanggal_bayar)}`,
-      `Periode       : ${formatTanggal(item.periode_awal)} - ${formatTanggal(item.periode_akhir)}`,
-      `Total hari    : ${item.total_hari} hari`,
-      `Gaji pokok    : ${formatRupiah(item.gaji_pokok)}`,
-      `Total lembur  : ${formatRupiah(item.total_lembur)}`,
-      `Potongan kasbon: ${formatRupiah(item.potongan_kasbon)}`,
-      `*Gaji bersih   : ${formatRupiah(item.gaji_bersih)}*`
+      '*SLIP GAJI — PADJADJARAN LAS*',
+      `Halo *${nama}*, berikut rincian pembayaran gaji Anda:`,
+      '',
+      '```',
+      waStrukRow('Tgl bayar', formatTanggal(item.tanggal_bayar)),
+      waStrukRow('Periode', `${formatTanggal(item.periode_awal)} - ${formatTanggal(item.periode_akhir)}`),
+      waStrukRow('Total hari', `${item.total_hari} hari`),
+      WA_STRUK_SEPARATOR,
+      waStrukRow('Gaji pokok', formatRupiah(item.gaji_pokok)),
+      waStrukRow('Total lembur', formatRupiah(item.total_lembur)),
+      waStrukRow('Pot. kasbon', formatRupiah(item.potongan_kasbon)),
+      WA_STRUK_SEPARATOR,
+      waStrukRow('Gaji bersih', formatRupiah(item.gaji_bersih)),
+      '```'
     ];
-    if (item.catatan) lines.push(``, `Catatan: ${item.catatan}`);
+    if (item.catatan) lines.push('', `Catatan: ${item.catatan}`);
 
     const url = `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener');
