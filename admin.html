@@ -253,7 +253,7 @@
 
   /* ===== Tab bar ===== */
   .tabbar {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
     padding: 6px; margin-bottom: 20px;
     background: rgba(8, 15, 30, .62);
     border: 1px solid var(--border); border-radius: 15px;
@@ -286,9 +286,82 @@
   .tab-panel { display: none; animation: tabFade .28s ease; }
   .tab-panel.is-active { display: block; }
   @keyframes tabFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-  @media (max-width: 640px) {
-    .tabbar { grid-template-columns: repeat(3, max-content); }
+  @media (max-width: 900px) {
+    .tabbar { grid-template-columns: repeat(4, max-content); }
     .tab-btn { padding: 10px 14px; }
+  }
+  @media (max-width: 640px) {
+    .tabbar { grid-template-columns: repeat(4, max-content); }
+    .tab-btn { padding: 10px 13px; font-size: 12.5px; }
+  }
+
+  /* ===== Pegawai & Gaji ===== */
+  .subtabbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; margin-bottom: 18px; background: rgba(8, 15, 30, .5); border: 1px solid rgba(148, 163, 184, .14); border-radius: 12px; }
+  .subtab-btn { flex: 1 1 auto; min-height: 36px; padding: 8px 14px; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--slate-400); background: transparent; border: 1px solid transparent; border-radius: 9px; cursor: pointer; white-space: nowrap; transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
+  .subtab-btn:hover { color: var(--slate-100); background: rgba(148, 163, 184, .08); }
+  .subtab-btn:focus-visible { outline: 2px solid rgba(245, 158, 11, .55); outline-offset: 2px; }
+  .subtab-btn.is-active { color: #fffbea; background: rgba(245, 158, 11, .14); border-color: rgba(245, 158, 11, .36); }
+  .subtab-panel { display: none; animation: tabFade .24s ease; }
+  .subtab-panel.is-active { display: block; }
+  .hr-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; margin-bottom: 16px; }
+  .hr-toolbar .form-field { flex: 1 1 190px; min-width: 0; }
+  .hr-toolbar .form-field > label { font-size: 11.5px; }
+  .hr-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .hr-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 12px; }
+  .hr-table th { padding: 9px 10px; text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; color: var(--slate-500); border-bottom: 1px solid rgba(148, 163, 184, .18); white-space: nowrap; }
+  .hr-table td { padding: 9px 10px; color: var(--slate-200); border-bottom: 1px solid rgba(148, 163, 184, .09); vertical-align: middle; }
+  .hr-table tbody tr:hover { background: rgba(148, 163, 184, .05); }
+  .hr-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hr-table .cell-actions { text-align: right; white-space: nowrap; }
+  .hr-table .muted { color: var(--slate-500); }
+  .hr-table input, .hr-table select { padding: 7px 9px; font-size: 12px; border-radius: 9px; background: rgba(15, 23, 42, .75); width: 100%; min-width: 0; }
+  .hr-table input[type="number"] { text-align: right; }
+  .hr-table .cell-id { width: 92px; }
+  .hr-table .cell-upah { width: 128px; }
+  .hr-table .cell-hp { width: 140px; }
+  .hr-table .cell-status { width: 108px; }
+  .hr-table .cell-action { width: 42px; }
+  .hr-badge { display: inline-flex; align-items: center; padding: 3px 8px; font-size: 10.5px; font-weight: 600; border-radius: 999px; white-space: nowrap; }
+  .hr-badge--aktif { color: #86efac; background: rgba(34, 197, 94, .12); border: 1px solid rgba(34, 197, 94, .3); }
+  .hr-badge--nonaktif { color: var(--slate-400); background: rgba(148, 163, 184, .1); border: 1px solid rgba(148, 163, 184, .22); }
+  .hr-badge--lunas { color: #86efac; background: rgba(34, 197, 94, .12); border: 1px solid rgba(34, 197, 94, .3); }
+  .hr-badge--belum { color: #fcd34d; background: rgba(245, 158, 11, .12); border: 1px solid rgba(245, 158, 11, .32); }
+  .hr-att-btns { display: inline-flex; gap: 5px; }
+  .hr-att-btn { padding: 6px 9px; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--slate-300); background: rgba(148, 163, 184, .08); border: 1px solid rgba(148, 163, 184, .18); border-radius: 8px; cursor: pointer; white-space: nowrap; transition: color .16s ease, background-color .16s ease, border-color .16s ease; }
+  .hr-att-btn:hover { color: #fff; border-color: rgba(148, 163, 184, .38); }
+  .hr-att-btn.is-active[data-status="hadir"] { color: #dcfce7; background: rgba(34, 197, 94, .22); border-color: rgba(34, 197, 94, .5); }
+  .hr-att-btn.is-active[data-status="setengah"] { color: #fef3c7; background: rgba(245, 158, 11, .22); border-color: rgba(245, 158, 11, .5); }
+  .hr-att-btn.is-active[data-status="absen"] { color: #fee2e2; background: rgba(248, 113, 113, .2); border-color: rgba(248, 113, 113, .45); }
+  .hr-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .hr-card { padding: 15px 16px; background: rgba(8, 15, 30, .45); border: 1px solid rgba(148, 163, 184, .14); border-radius: 14px; }
+  .hr-card-label { font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: var(--slate-500); }
+  .hr-card-value { margin-top: 6px; font-size: 19px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+  .hr-card-value--gold { color: var(--gold-300); }
+  .hr-card-sub { margin-top: 4px; font-size: 11.5px; color: var(--slate-400); }
+  .hr-section-title { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: var(--gold-400); }
+  .hr-section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(245, 158, 11, .38), transparent); }
+  .hr-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .hr-summary-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; background: rgba(8, 15, 30, .42); border: 1px solid rgba(148, 163, 184, .14); border-radius: 12px; font-size: 12px; }
+  .hr-summary-item span:first-child { color: var(--slate-400); }
+  .hr-summary-item strong { color: var(--gold-300); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hr-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 13px 14px; }
+  .hr-form-grid .form-field { min-width: 0; }
+  .hr-form-grid .form-field > label { font-size: 11.5px; }
+  .hr-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .hr-calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+  .hr-calc-item { padding: 13px 14px; background: rgba(8, 15, 30, .45); border: 1px solid rgba(148, 163, 184, .14); border-radius: 12px; }
+  .hr-calc-item span { display: block; font-size: 11px; color: var(--slate-500); margin-bottom: 5px; }
+  .hr-calc-item strong { font-size: 15px; color: #fff; font-variant-numeric: tabular-nums; }
+  .hr-calc-item--total { background: linear-gradient(180deg, rgba(245, 158, 11, .16), rgba(245, 158, 11, .06)); border-color: rgba(245, 158, 11, .38); }
+  .hr-calc-item--total strong { color: var(--gold-300); font-size: 17px; }
+  .hr-empty { padding: 22px 16px; text-align: center; font-size: 12.5px; color: var(--slate-400); background: rgba(8, 15, 30, .35); border: 1px dashed rgba(148, 163, 184, .24); border-radius: 12px; }
+  .hr-link-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--gold-300); background: rgba(245, 158, 11, .1); border: 1px solid rgba(245, 158, 11, .3); border-radius: 8px; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color .16s ease, color .16s ease; }
+  .hr-link-btn:hover { color: #fffbea; background: rgba(245, 158, 11, .22); }
+  .hr-link-btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .hr-note { margin: 0 0 14px; font-size: 12px; color: var(--slate-400); }
+  @media (max-width: 640px) {
+    .hr-actions { flex-direction: column-reverse; align-items: stretch; }
+    .hr-actions .btn { width: 100%; }
   }
 
   /* ===== Panels ===== */
@@ -616,6 +689,9 @@
         <button type="button" class="tab-btn" id="tabBtnStatistik" role="tab" aria-selected="false" aria-controls="tabStatistik" data-tab="statistik">
           <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg> Statistik Keunggulan
         </button>
+        <button type="button" class="tab-btn" id="tabBtnHr" role="tab" aria-selected="false" aria-controls="tabHr" data-tab="hr">
+          <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg> Pegawai &amp; Gaji
+        </button>
       </div>
 
       <!-- Tab 1: Pengaturan Umum -->
@@ -760,6 +836,197 @@
           </div>
         </form>
       </section>
+
+      <!-- Tab 4: Pegawai & Gaji -->
+      <section id="tabHr" class="panel tab-panel" role="tabpanel" aria-labelledby="tabBtnHr" data-panel="hr" hidden>
+        <div class="panel-head panel-head--toolbar">
+          <div class="panel-head-main">
+            <div class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-user"></use></svg></div>
+            <div class="panel-head-text">
+              <h2 id="hrTitle">Pegawai &amp; Gaji</h2>
+              <p>Kelola data pegawai, absensi harian, kasbon, serta perhitungan gaji.</p>
+            </div>
+          </div>
+          <button id="hrRefreshBtn" type="button" class="btn btn-outline-gold btn-sm">
+            <svg class="icon refresh-icon" aria-hidden="true"><use href="#i-refresh"></use></svg> Muat Data
+          </button>
+        </div>
+
+        <div class="subtabbar" role="tablist" aria-label="Navigasi Pegawai &amp; Gaji">
+          <button type="button" class="subtab-btn is-active" id="subTabBtnPegawai" role="tab" aria-selected="true" aria-controls="subTabPegawai" data-subtab="pegawai">Data Pegawai</button>
+          <button type="button" class="subtab-btn" id="subTabBtnAbsensi" role="tab" aria-selected="false" aria-controls="subTabAbsensi" data-subtab="absensi">Absensi Harian</button>
+          <button type="button" class="subtab-btn" id="subTabBtnKasbon" role="tab" aria-selected="false" aria-controls="subTabKasbon" data-subtab="kasbon">Kasbon</button>
+          <button type="button" class="subtab-btn" id="subTabBtnBayar" role="tab" aria-selected="false" aria-controls="subTabBayar" data-subtab="bayar">Hitung &amp; Dibayarkan</button>
+        </div>
+
+        <!-- Sub-tab: Data Pegawai -->
+        <div id="subTabPegawai" class="subtab-panel is-active" role="tabpanel" aria-labelledby="subTabBtnPegawai" data-subpanel="pegawai">
+          <div class="hr-toolbar">
+            <button id="addPegawaiBtn" type="button" class="btn btn-outline-gold btn-sm">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Tambah Pegawai
+            </button>
+          </div>
+          <div class="hr-table-wrap">
+            <table class="hr-table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Nama</th><th>Posisi</th><th>Upah Harian</th><th>No. HP</th><th>Status</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="pegawaiRows"></tbody>
+            </table>
+          </div>
+          <div id="pegawaiEmpty" class="hr-empty" hidden>Belum ada data pegawai. Klik <strong>Tambah Pegawai</strong> untuk menambahkan.</div>
+          <div class="hr-actions">
+            <button id="savePegawaiBtn" type="button" class="btn btn-primary">
+              <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Simpan Pegawai</span>
+              <span class="btn-loading"><span class="spinner spinner-sm" aria-hidden="true"></span> Menyimpan...</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-tab: Absensi Harian -->
+        <div id="subTabAbsensi" class="subtab-panel" role="tabpanel" aria-labelledby="subTabBtnAbsensi" data-subpanel="absensi" hidden>
+          <div class="hr-toolbar">
+            <div class="form-field">
+              <label for="absensiTanggal">Tanggal Absensi</label>
+              <div class="input-wrap">
+                <svg class="icon input-icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+                <input id="absensiTanggal" type="date">
+              </div>
+            </div>
+          </div>
+          <p class="hr-note" id="absensiNote">Pilih status kehadiran untuk setiap pegawai aktif.</p>
+          <div class="hr-table-wrap">
+            <table class="hr-table">
+              <thead>
+                <tr>
+                  <th>Nama</th><th>Status Kehadiran</th><th>Lembur (Rp)</th><th>Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="absensiRows"></tbody>
+            </table>
+          </div>
+          <div id="absensiEmpty" class="hr-empty" hidden>Belum ada pegawai aktif. Tambahkan atau aktifkan pegawai terlebih dahulu.</div>
+          <div class="hr-actions">
+            <button id="saveAbsensiBtn" type="button" class="btn btn-primary">
+              <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Simpan Absensi</span>
+              <span class="btn-loading"><span class="spinner spinner-sm" aria-hidden="true"></span> Menyimpan...</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-tab: Kasbon -->
+        <div id="subTabKasbon" class="subtab-panel" role="tabpanel" aria-labelledby="subTabBtnKasbon" data-subpanel="kasbon" hidden>
+          <form id="kasbonForm" novalidate>
+            <div class="hr-form-grid">
+              <div class="form-field">
+                <label for="kasbonPegawai">Pegawai</label>
+                <select id="kasbonPegawai"></select>
+              </div>
+              <div class="form-field">
+                <label for="kasbonTanggal">Tanggal</label>
+                <input id="kasbonTanggal" type="date">
+              </div>
+              <div class="form-field">
+                <label for="kasbonJumlah">Jumlah (Rp)</label>
+                <div class="input-wrap">
+                  <input id="kasbonJumlah" type="number" min="0" step="1000" inputmode="numeric" placeholder="Contoh: 100000">
+                  <span class="input-suffix" aria-hidden="true">Rp</span>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="kasbonKeterangan">Keterangan</label>
+                <input id="kasbonKeterangan" type="text" autocomplete="off" placeholder="Contoh: Kebutuhan keluarga">
+              </div>
+            </div>
+            <div class="hr-actions">
+              <button id="addKasbonBtn" type="submit" class="btn btn-primary">
+                <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Catat Kasbon</span>
+                <span class="btn-loading"><span class="spinner spinner-sm" aria-hidden="true"></span> Menyimpan...</span>
+              </button>
+            </div>
+          </form>
+
+          <h3 class="hr-section-title">Sisa Kasbon Belum Lunas per Pegawai</h3>
+          <div id="kasbonSummary" class="hr-summary"></div>
+
+          <h3 class="hr-section-title">Daftar Kasbon</h3>
+          <div class="hr-table-wrap">
+            <table class="hr-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th><th>Pegawai</th><th>Keterangan</th><th>Jumlah</th><th>Status</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="kasbonRows"></tbody>
+            </table>
+          </div>
+          <div id="kasbonEmpty" class="hr-empty" hidden>Belum ada data kasbon.</div>
+        </div>
+
+        <!-- Sub-tab: Hitung & Dibayarkan -->
+        <div id="subTabBayar" class="subtab-panel" role="tabpanel" aria-labelledby="subTabBtnBayar" data-subpanel="bayar" hidden>
+          <div class="hr-toolbar">
+            <div class="form-field">
+              <label for="bayarPegawai">Pegawai</label>
+              <select id="bayarPegawai"></select>
+            </div>
+            <div class="form-field">
+              <label for="periodeAwal">Periode Awal</label>
+              <input id="periodeAwal" type="date">
+            </div>
+            <div class="form-field">
+              <label for="periodeAkhir">Periode Akhir</label>
+              <input id="periodeAkhir" type="date">
+            </div>
+          </div>
+
+          <div class="hr-calc" id="bayarCalc">
+            <div class="hr-calc-item"><span>Total Hari</span><strong id="calcTotalHari">0</strong></div>
+            <div class="hr-calc-item"><span>Gaji Pokok</span><strong id="calcGajiPokok">Rp 0</strong></div>
+            <div class="hr-calc-item"><span>Total Lembur</span><strong id="calcTotalLembur">Rp 0</strong></div>
+            <div class="hr-calc-item"><span>Sisa Kasbon</span><strong id="calcSisaKasbon">Rp 0</strong></div>
+            <div class="hr-calc-item hr-calc-item--total"><span>Gaji Bersih</span><strong id="calcGajiBersih">Rp 0</strong></div>
+          </div>
+
+          <form id="bayarForm" novalidate>
+            <div class="hr-form-grid">
+              <div class="form-field">
+                <label for="potonganKasbon">Potongan Kasbon (Rp)</label>
+                <input id="potonganKasbon" type="number" min="0" step="1000" inputmode="numeric" placeholder="0">
+              </div>
+              <div class="form-field">
+                <label for="tanggalBayar">Tanggal Bayar</label>
+                <input id="tanggalBayar" type="date">
+              </div>
+              <div class="form-field">
+                <label for="bayarCatatan">Catatan</label>
+                <input id="bayarCatatan" type="text" autocomplete="off" placeholder="Opsional">
+              </div>
+            </div>
+            <div class="hr-actions">
+              <button id="bayarSekarangBtn" type="submit" class="btn btn-primary">
+                <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Bayar Sekarang</span>
+                <span class="btn-loading"><span class="spinner spinner-sm" aria-hidden="true"></span> Memproses...</span>
+              </button>
+            </div>
+          </form>
+
+          <h3 class="hr-section-title">Riwayat Pembayaran</h3>
+          <div class="hr-table-wrap">
+            <table class="hr-table">
+              <thead>
+                <tr>
+                  <th>Tanggal Bayar</th><th>Pegawai</th><th>Periode</th><th>Hari</th><th>Gaji Bersih</th><th>Potongan</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="pembayaranRows"></tbody>
+            </table>
+          </div>
+          <div id="pembayaranEmpty" class="hr-empty" hidden>Belum ada riwayat pembayaran.</div>
+        </div>
+      </section>
     </div>
   </main>
 </div>
@@ -772,7 +1039,8 @@
   const TOKEN_KEY = 'padjadjaran_las_admin_token';
   const TAB_KEY = 'padjadjaran_las_admin_tab';
   const REQUEST_TIMEOUT = 25000;
-  const VALID_TABS = ['umum', 'layanan', 'statistik'];
+  const VALID_TABS = ['umum', 'layanan', 'statistik', 'hr'];
+  const VALID_SUBTABS = ['pegawai', 'absensi', 'kasbon', 'bayar'];
 
   // Nilai bawaan yang tampil di index.html (fallback bila key kosong/tidak ada di data.settings)
   const DEFAULT_SETTINGS = {
@@ -797,7 +1065,17 @@
     savingLayanan: false,
     rowSeq: 0,
     layanan: [],
-    settingsExtra: {}
+    settingsExtra: {},
+    activeTab: 'umum',
+    savingHr: false,
+    hrLoading: false,
+    hrLoaded: false,
+    hr: {
+      pegawai: [],
+      absensi: [],
+      kasbon: [],
+      pembayaran: []
+    }
   };
 
   function readStoredToken() {
@@ -845,7 +1123,43 @@
     addRowBtn: $('addRowBtn'),
     layananRows: $('layananRows'),
     layananEmpty: $('layananEmpty'),
-    saveLayananBtn: $('saveLayananBtn')
+    saveLayananBtn: $('saveLayananBtn'),
+    hrRefreshBtn: $('hrRefreshBtn'),
+    subTabButtons: Array.from(document.querySelectorAll('.subtab-btn')),
+    subTabPanels: Array.from(document.querySelectorAll('.subtab-panel')),
+    addPegawaiBtn: $('addPegawaiBtn'),
+    pegawaiRows: $('pegawaiRows'),
+    pegawaiEmpty: $('pegawaiEmpty'),
+    savePegawaiBtn: $('savePegawaiBtn'),
+    absensiTanggal: $('absensiTanggal'),
+    absensiRows: $('absensiRows'),
+    absensiEmpty: $('absensiEmpty'),
+    absensiNote: $('absensiNote'),
+    saveAbsensiBtn: $('saveAbsensiBtn'),
+    kasbonForm: $('kasbonForm'),
+    kasbonPegawai: $('kasbonPegawai'),
+    kasbonTanggal: $('kasbonTanggal'),
+    kasbonJumlah: $('kasbonJumlah'),
+    kasbonKeterangan: $('kasbonKeterangan'),
+    addKasbonBtn: $('addKasbonBtn'),
+    kasbonSummary: $('kasbonSummary'),
+    kasbonRows: $('kasbonRows'),
+    kasbonEmpty: $('kasbonEmpty'),
+    bayarForm: $('bayarForm'),
+    bayarPegawai: $('bayarPegawai'),
+    periodeAwal: $('periodeAwal'),
+    periodeAkhir: $('periodeAkhir'),
+    potonganKasbon: $('potonganKasbon'),
+    tanggalBayar: $('tanggalBayar'),
+    bayarCatatan: $('bayarCatatan'),
+    bayarSekarangBtn: $('bayarSekarangBtn'),
+    calcTotalHari: $('calcTotalHari'),
+    calcGajiPokok: $('calcGajiPokok'),
+    calcTotalLembur: $('calcTotalLembur'),
+    calcSisaKasbon: $('calcSisaKasbon'),
+    calcGajiBersih: $('calcGajiBersih'),
+    pembayaranRows: $('pembayaranRows'),
+    pembayaranEmpty: $('pembayaranEmpty')
   };
 
   /* ===== Utilities ===== */
@@ -1377,9 +1691,32 @@
       panel.hidden = !active;
     });
 
+    state.activeTab = tab;
+
     if (persist) {
       try { sessionStorage.setItem(TAB_KEY, tab); } catch (_) { /* abaikan */ }
     }
+
+    if (tab === 'hr' && state.token) {
+      loadHrData(false);
+    }
+  }
+
+  function setActiveSubTab(subtab) {
+    if (!VALID_SUBTABS.includes(subtab)) subtab = 'pegawai';
+
+    els.subTabButtons.forEach((btn) => {
+      const active = btn.dataset.subtab === subtab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    els.subTabPanels.forEach((panel) => {
+      const active = panel.dataset.subpanel === subtab;
+      panel.classList.toggle('is-active', active);
+      panel.hidden = !active;
+    });
+
+    if (subtab === 'bayar') recalcGaji();
   }
 
   function statsPreviewWidth(input) {
@@ -1429,6 +1766,7 @@
     els.statKepuasan.value = '';
     syncAllStatsPreviews();
     state.settingsExtra = {};
+    resetHrUI();
   }
 
   function clearSession(message) {
@@ -1740,6 +2078,783 @@
     }
   }
 
+  /* ===================================================================
+     Pegawai & Gaji (HR)
+     =================================================================== */
+
+  function todayISO() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  function toNumber(value) {
+    const num = Number(String(value == null ? '' : value).replace(/[^\d.-]/g, ''));
+    return isFinite(num) ? num : 0;
+  }
+
+  function formatRupiah(value) {
+    const num = Math.round(toNumber(value));
+    return 'Rp ' + num.toLocaleString('id-ID');
+  }
+
+  function formatTanggal(value) {
+    const raw = String(value == null ? '' : value).trim();
+    if (!raw) return '-';
+    const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (isoMatch) return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]}`;
+    return raw;
+  }
+
+  function normalizeDateISO(value) {
+    const raw = String(value == null ? '' : value).trim();
+    if (!raw) return '';
+    const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+    const dmy = raw.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})/);
+    if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+    return '';
+  }
+
+  function collectArray(source, keys) {
+    if (Array.isArray(source)) return source;
+    if (!source || typeof source !== 'object') return [];
+    for (const key of keys) {
+      if (Array.isArray(source[key])) return source[key];
+    }
+    return [];
+  }
+
+  function normalizeStatusPegawai(value) {
+    const text = String(value == null ? '' : value).trim().toLowerCase();
+    if (['nonaktif', 'non aktif', 'tidak aktif', 'inactive', 'off', '0', 'false'].includes(text)) return 'Nonaktif';
+    return 'Aktif';
+  }
+
+  function normalizeStatusAbsensi(value) {
+    const text = String(value == null ? '' : value).trim().toLowerCase();
+    if (!text) return '';
+    if (['hadir', 'masuk', 'h', '1', 'full', 'penuh'].includes(text)) return 'Hadir';
+    if (['setengah', 'setengah hari', '1/2', '0.5', 'half', 'setengah_hari'].includes(text)) return 'Setengah';
+    if (['absen', 'tidak hadir', 'alpa', '0', 'off'].includes(text)) return 'Absen';
+    return '';
+  }
+
+  function statusToHari(status) {
+    if (status === 'Hadir') return 1;
+    if (status === 'Setengah') return 0.5;
+    return 0;
+  }
+
+  function normalizePegawaiItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const id = firstString(raw, ['id', 'ID', 'pegawai_id', 'pegawaiId', '_id', 'kode']);
+    return {
+      id,
+      nama: firstString(raw, ['nama', 'nama_pegawai', 'name']),
+      posisi: firstString(raw, ['posisi', 'jabatan', 'role', 'bagian']),
+      upah_harian: toNumber(firstString(raw, ['upah_harian', 'upahHarian', 'upah', 'gaji_harian', 'upah_per_hari'])),
+      no_hp: firstString(raw, ['no_hp', 'noHp', 'hp', 'telepon', 'phone', 'whatsapp']),
+      status: normalizeStatusPegawai(firstString(raw, ['status', 'aktif', 'status_pegawai'])) === 'Aktif'
+    };
+  }
+
+  function normalizeAbsensiItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    return {
+      tanggal: normalizeDateISO(firstString(raw, ['tanggal', 'date', 'tgl'])),
+      pegawai_id: firstString(raw, ['pegawai_id', 'pegawaiId', 'id_pegawai', 'idPegawai', 'id']),
+      nama_pegawai: firstString(raw, ['nama_pegawai', 'nama', 'name_pegawai', 'name']),
+      status: normalizeStatusAbsensi(firstString(raw, ['status', 'kehadiran', 'status_kehadiran'])),
+      lembur_nominal: toNumber(firstString(raw, ['lembur_nominal', 'lemburNominal', 'lembur', 'upah_lembur'])),
+      catatan: firstString(raw, ['catatan', 'keterangan', 'note', 'notes'])
+    };
+  }
+
+  function normalizeKasbonItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const lunasRaw = String(firstString(raw, ['status', 'lunas', 'status_kasbon'])).trim().toLowerCase();
+    const lunas = ['lunas', 'sudah', 'paid', '1', 'true', 'dibayar'].includes(lunasRaw);
+    return {
+      id: firstString(raw, ['id', 'ID', 'kasbon_id', '_id']),
+      pegawai_id: firstString(raw, ['pegawai_id', 'pegawaiId', 'id_pegawai', 'idPegawai']),
+      nama_pegawai: firstString(raw, ['nama_pegawai', 'nama', 'name_pegawai', 'name']),
+      tanggal: normalizeDateISO(firstString(raw, ['tanggal', 'date', 'tgl'])),
+      jumlah: toNumber(firstString(raw, ['jumlah', 'nominal', 'amount', 'total'])),
+      keterangan: firstString(raw, ['keterangan', 'catatan', 'note', 'notes']),
+      lunas
+    };
+  }
+
+  function normalizePembayaranItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    return {
+      id: firstString(raw, ['id', 'ID', 'pembayaran_id', '_id']),
+      pegawai_id: firstString(raw, ['pegawai_id', 'pegawaiId', 'id_pegawai', 'idPegawai']),
+      nama_pegawai: firstString(raw, ['nama_pegawai', 'nama', 'name_pegawai', 'name']),
+      tanggal_bayar: normalizeDateISO(firstString(raw, ['tanggal_bayar', 'tanggalBayar', 'tanggal', 'date'])),
+      periode_awal: normalizeDateISO(firstString(raw, ['periode_awal', 'periodeAwal'])),
+      periode_akhir: normalizeDateISO(firstString(raw, ['periode_akhir', 'periodeAkhir'])),
+      total_hari: toNumber(firstString(raw, ['total_hari', 'totalHari', 'hari'])),
+      gaji_pokok: toNumber(firstString(raw, ['gaji_pokok', 'gajiPokok'])),
+      total_lembur: toNumber(firstString(raw, ['total_lembur', 'totalLembur'])),
+      potongan_kasbon: toNumber(firstString(raw, ['potongan_kasbon', 'potonganKasbon', 'potongan'])),
+      gaji_bersih: toNumber(firstString(raw, ['gaji_bersih', 'gajiBersih', 'total'])),
+      catatan: firstString(raw, ['catatan', 'keterangan', 'note'])
+    };
+  }
+
+  function applyHrData(json) {
+    const root = json && typeof json === 'object' && !Array.isArray(json) ? json : {};
+    const data = root.data && typeof root.data === 'object' && !Array.isArray(root.data) ? root.data : {};
+    const result = root.result && typeof root.result === 'object' ? root.result : {};
+
+    const pickList = (keys) => {
+      const sources = [data, root, result];
+      for (const src of sources) {
+        if (!src || typeof src !== 'object') continue;
+        const arr = collectArray(src, keys);
+        if (arr.length) return arr;
+        for (const key of keys) {
+          if (src[key] && typeof src[key] === 'object') {
+            const nested = collectArray(src[key], ['items', 'rows', 'list', 'data']);
+            if (nested.length) return nested;
+          }
+        }
+      }
+      return [];
+    };
+
+    state.hr.pegawai = pickList(['pegawai', 'employees', 'data_pegawai', 'daftar_pegawai'])
+      .map(normalizePegawaiItem).filter(Boolean);
+    state.hr.absensi = pickList(['absensi', 'attendance', 'data_absensi', 'kehadiran', 'absensi_harian'])
+      .map(normalizeAbsensiItem).filter(Boolean);
+    state.hr.kasbon = pickList(['kasbon', 'kasbon_list', 'data_kasbon', 'daftar_kasbon', 'loans'])
+      .map(normalizeKasbonItem).filter(Boolean);
+    state.hr.pembayaran = pickList(['pembayaran', 'payments', 'data_pembayaran', 'riwayat_pembayaran', 'gaji'])
+      .map(normalizePembayaranItem).filter(Boolean);
+
+    state.hrLoaded = true;
+  }
+
+  function pegawaiById(id) {
+    const key = String(id == null ? '' : id).trim();
+    return state.hr.pegawai.find((p) => String(p.id).trim() === key) || null;
+  }
+
+  function pegawaiLabel(p) {
+    return p && p.nama ? p.nama : (p && p.id ? `Pegawai ${p.id}` : '-');
+  }
+
+  function resetHrUI() {
+    state.hr = { pegawai: [], absensi: [], kasbon: [], pembayaran: [] };
+    state.hrLoaded = false;
+    if (els.pegawaiRows) els.pegawaiRows.innerHTML = '';
+    if (els.absensiRows) els.absensiRows.innerHTML = '';
+    if (els.kasbonRows) els.kasbonRows.innerHTML = '';
+    if (els.pembayaranRows) els.pembayaranRows.innerHTML = '';
+    if (els.kasbonSummary) els.kasbonSummary.innerHTML = '';
+    if (els.pegawaiEmpty) els.pegawaiEmpty.hidden = false;
+    if (els.absensiEmpty) els.absensiEmpty.hidden = false;
+    if (els.kasbonEmpty) els.kasbonEmpty.hidden = false;
+    if (els.pembayaranEmpty) els.pembayaranEmpty.hidden = false;
+    if (els.kasbonPegawai) els.kasbonPegawai.innerHTML = '';
+    if (els.bayarPegawai) els.bayarPegawai.innerHTML = '';
+    if (els.absensiNote) els.absensiNote.textContent = 'Pilih status kehadiran untuk setiap pegawai aktif.';
+  }
+
+  async function loadHrData(showSuccessToast) {
+    if (!state.token) {
+      clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
+      return;
+    }
+    if (state.hrLoading) return;
+
+    state.hrLoading = true;
+    setButtonLoading(els.hrRefreshBtn, true);
+
+    try {
+      const json = await postAction({ action: 'get_hr_data', token: state.token });
+      applyHrData(json);
+      renderHrAll();
+      if (showSuccessToast) showToast('Data pegawai & gaji berhasil dimuat.', 'success');
+    } catch (err) {
+      if (isAuthError(err)) {
+        clearSession(err.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
+        return;
+      }
+      showToast(`Gagal memuat data pegawai & gaji: ${err.message || 'Kesalahan tidak diketahui.'}`, 'error');
+    } finally {
+      state.hrLoading = false;
+      setButtonLoading(els.hrRefreshBtn, false);
+    }
+  }
+
+  function renderHrAll() {
+    renderPegawaiTable();
+    renderAbsensiTable();
+    renderKasbonAll();
+    renderBayarPanel();
+    renderPembayaranTable();
+  }
+
+  /* ----- Data Pegawai ----- */
+  function renderPegawaiTable() {
+    const tbody = els.pegawaiRows;
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    state.hr.pegawai.forEach((p, index) => {
+      const tr = document.createElement('tr');
+      tr.dataset.index = String(index);
+
+      const cells = [
+        { cls: 'cell-id', html: `<input data-field="id" type="text" value="${escapeAttr(p.id)}" placeholder="ID" aria-label="ID pegawai">` },
+        { html: `<input data-field="nama" type="text" value="${escapeAttr(p.nama)}" placeholder="Nama pegawai" aria-label="Nama pegawai">` },
+        { html: `<input data-field="posisi" type="text" value="${escapeAttr(p.posisi)}" placeholder="Posisi" aria-label="Posisi pegawai">` },
+        { cls: 'cell-upah', html: `<input data-field="upah_harian" type="number" min="0" step="1000" value="${p.upah_harian || ''}" placeholder="0" aria-label="Upah harian">` },
+        { cls: 'cell-hp', html: `<input data-field="no_hp" type="text" value="${escapeAttr(p.no_hp)}" placeholder="08xxxxxxxxxx" aria-label="Nomor HP">` },
+        { cls: 'cell-status', html: `<select data-field="status" aria-label="Status pegawai"><option value="Aktif"${p.status ? ' selected' : ''}>Aktif</option><option value="Nonaktif"${p.status ? '' : ' selected'}>Nonaktif</option></select>` },
+        { cls: 'cell-actions', html: `<button type="button" class="row-delete" data-action="delete-pegawai" aria-label="Hapus pegawai"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>` }
+      ];
+
+      cells.forEach((cell) => {
+        const td = document.createElement('td');
+        if (cell.cls) td.className = cell.cls;
+        td.innerHTML = cell.html;
+        tr.appendChild(td);
+      });
+
+      tbody.appendChild(tr);
+    });
+
+    els.pegawaiEmpty.hidden = state.hr.pegawai.length !== 0;
+  }
+
+  function escapeAttr(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function collectPegawaiFromTable() {
+    const rows = Array.from(els.pegawaiRows.querySelectorAll('tr'));
+    return rows.map((tr) => {
+      const get = (field) => {
+        const input = tr.querySelector(`[data-field="${field}"]`);
+        return input ? String(input.value || '').trim() : '';
+      };
+      return {
+        id: get('id'),
+        nama: get('nama'),
+        posisi: get('posisi'),
+        upah_harian: toNumber(get('upah_harian')),
+        no_hp: get('no_hp'),
+        status: get('status') === 'Nonaktif' ? 'Nonaktif' : 'Aktif'
+      };
+    });
+  }
+
+  function addPegawaiRow() {
+    state.hr.pegawai.push({ id: '', nama: '', posisi: '', upah_harian: 0, no_hp: '', status: true });
+    renderPegawaiTable();
+    const rows = els.pegawaiRows.querySelectorAll('tr');
+    const last = rows[rows.length - 1];
+    if (last) {
+      const input = last.querySelector('[data-field="id"]');
+      if (input) input.focus();
+    }
+  }
+
+  async function handleSavePegawai() {
+    if (state.savingHr) return;
+    if (!state.token) {
+      clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
+      return;
+    }
+
+    const pegawai = collectPegawaiFromTable();
+    const invalidIndex = pegawai.findIndex((p) => !p.nama);
+    if (invalidIndex !== -1) {
+      const row = els.pegawaiRows.querySelector(`tr[data-index="${invalidIndex}"] [data-field="nama"]`);
+      if (row) row.focus();
+      showToast('Nama pegawai wajib diisi.', 'error');
+      return;
+    }
+
+    state.savingHr = true;
+    setButtonLoading(els.savePegawaiBtn, true);
+    try {
+      await postAction({ action: 'save_pegawai', token: state.token, pegawai });
+      showToast('Data pegawai berhasil disimpan.', 'success');
+      await loadHrData(false);
+    } catch (err) {
+      if (isAuthError(err)) {
+        clearSession(err.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
+        return;
+      }
+      showToast(`Gagal menyimpan data pegawai: ${err.message || 'Kesalahan tidak diketahui.'}`, 'error');
+    } finally {
+      state.savingHr = false;
+      setButtonLoading(els.savePegawaiBtn, false);
+    }
+  }
+
+  function handlePegawaiTableClick(event) {
+    const btn = event.target.closest('[data-action="delete-pegawai"]');
+    if (!btn) return;
+    const tr = btn.closest('tr');
+    if (!tr) return;
+    const index = Number(tr.dataset.index);
+    state.hr.pegawai.splice(index, 1);
+    renderPegawaiTable();
+  }
+
+  /* ----- Absensi Harian ----- */
+  function absensiFor(tanggal, pegawaiId) {
+    return state.hr.absensi.find((a) => a.tanggal === tanggal && String(a.pegawai_id).trim() === String(pegawaiId).trim()) || null;
+  }
+
+  function renderAbsensiTable() {
+    const tbody = els.absensiRows;
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    if (!els.absensiTanggal.value) els.absensiTanggal.value = todayISO();
+    const tanggal = els.absensiTanggal.value;
+    const aktif = state.hr.pegawai.filter((p) => p.status);
+
+    aktif.forEach((p) => {
+      const saved = absensiFor(tanggal, p.id);
+      const status = saved ? saved.status : '';
+      const lembur = saved ? saved.lembur_nominal : '';
+      const catatan = saved ? saved.catatan : '';
+
+      const tr = document.createElement('tr');
+      tr.dataset.pegawaiId = p.id;
+
+      const tdNama = document.createElement('td');
+      tdNama.textContent = pegawaiLabel(p);
+      tr.appendChild(tdNama);
+
+      const tdStatus = document.createElement('td');
+      tdStatus.innerHTML = `
+        <div class="hr-att-btns" role="group" aria-label="Status kehadiran ${escapeAttr(pegawaiLabel(p))}">
+          <button type="button" class="hr-att-btn${status === 'Hadir' ? ' is-active' : ''}" data-status="hadir" aria-pressed="${status === 'Hadir'}">Hadir</button>
+          <button type="button" class="hr-att-btn${status === 'Setengah' ? ' is-active' : ''}" data-status="setengah" aria-pressed="${status === 'Setengah'}">½ Hari</button>
+          <button type="button" class="hr-att-btn${status === 'Absen' ? ' is-active' : ''}" data-status="absen" aria-pressed="${status === 'Absen'}">Absen</button>
+        </div>`;
+      tr.appendChild(tdStatus);
+
+      const tdLembur = document.createElement('td');
+      tdLembur.className = 'cell-upah';
+      tdLembur.innerHTML = `<input data-field="lembur" type="number" min="0" step="1000" value="${lembur === '' ? '' : lembur}" placeholder="0" aria-label="Lembur ${escapeAttr(pegawaiLabel(p))}">`;
+      tr.appendChild(tdLembur);
+
+      const tdCatatan = document.createElement('td');
+      tdCatatan.innerHTML = `<input data-field="catatan" type="text" value="${escapeAttr(catatan)}" placeholder="Catatan (opsional)" aria-label="Catatan ${escapeAttr(pegawaiLabel(p))}">`;
+      tr.appendChild(tdCatatan);
+
+      tr.dataset.status = status;
+      tbody.appendChild(tr);
+    });
+
+    els.absensiEmpty.hidden = aktif.length !== 0;
+    const jumlahTersimpan = aktif.filter((p) => absensiFor(tanggal, p.id)).length;
+    if (els.absensiNote) {
+      els.absensiNote.textContent = jumlahTersimpan > 0
+        ? `Menampilkan ${jumlahTersimpan} absensi tersimpan untuk ${formatTanggal(tanggal)}.`
+        : `Belum ada absensi tersimpan untuk ${formatTanggal(tanggal)}.`;
+    }
+  }
+
+  function handleAbsensiClick(event) {
+    const btn = event.target.closest('.hr-att-btn');
+    if (!btn) return;
+    const group = btn.closest('.hr-att-btns');
+    if (!group) return;
+    group.querySelectorAll('.hr-att-btn').forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    const tr = btn.closest('tr');
+    if (tr) {
+      const map = { hadir: 'Hadir', setengah: 'Setengah', absen: 'Absen' };
+      tr.dataset.status = map[btn.dataset.status] || '';
+    }
+  }
+
+  async function handleSaveAbsensi() {
+    if (state.savingHr) return;
+    if (!state.token) {
+      clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
+      return;
+    }
+
+    const tanggal = els.absensiTanggal.value || todayISO();
+    const rows = Array.from(els.absensiRows.querySelectorAll('tr'));
+
+    const records = rows.map((tr) => {
+      const lemburInput = tr.querySelector('[data-field="lembur"]');
+      const catatanInput = tr.querySelector('[data-field="catatan"]');
+      return {
+        pegawai_id: tr.dataset.pegawaiId,
+        status: tr.dataset.status || '',
+        lembur_nominal: toNumber(lemburInput ? lemburInput.value : ''),
+        catatan: catatanInput ? String(catatanInput.value || '').trim() : ''
+      };
+    }).filter((r) => r.status !== '');
+
+    if (!records.length) {
+      showToast('Pilih status kehadiran minimal untuk satu pegawai.', 'error');
+      return;
+    }
+
+    state.savingHr = true;
+    setButtonLoading(els.saveAbsensiBtn, true);
+    try {
+      await postAction({ action: 'save_absensi', token: state.token, tanggal, records });
+      showToast('Absensi berhasil disimpan.', 'success');
+      await loadHrData(false);
+    } catch (err) {
+      if (isAuthError(err)) {
+        clearSession(err.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
+        return;
+      }
+      showToast(`Gagal menyimpan absensi: ${err.message || 'Kesalahan tidak diketahui.'}`, 'error');
+    } finally {
+      state.savingHr = false;
+      setButtonLoading(els.saveAbsensiBtn, false);
+    }
+  }
+
+  /* ----- Kasbon ----- */
+  function sisaKasbonPegawai(pegawaiId) {
+    return state.hr.kasbon
+      .filter((k) => !k.lunas && String(k.pegawai_id).trim() === String(pegawaiId).trim())
+      .reduce((sum, k) => sum + toNumber(k.jumlah), 0);
+  }
+
+  function renderKasbonAll() {
+    fillPegawaiSelect(els.kasbonPegawai, true);
+    renderKasbonSummary();
+    renderKasbonTable();
+  }
+
+  function fillPegawaiSelect(select, includeAll) {
+    if (!select) return;
+    const prev = select.value;
+    select.innerHTML = '';
+    if (includeAll) {
+      const optAll = document.createElement('option');
+      optAll.value = '';
+      optAll.textContent = '-- Pilih Pegawai --';
+      select.appendChild(optAll);
+    }
+    state.hr.pegawai.forEach((p) => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${pegawaiLabel(p)}${p.status ? '' : ' (Nonaktif)'}`;
+      select.appendChild(opt);
+    });
+    if (prev && Array.from(select.options).some((o) => o.value === prev)) select.value = prev;
+  }
+
+  function renderKasbonSummary() {
+    const wrap = els.kasbonSummary;
+    if (!wrap) return;
+    wrap.innerHTML = '';
+
+    const rows = state.hr.pegawai
+      .map((p) => ({ pegawai: p, sisa: sisaKasbonPegawai(p.id) }))
+      .filter((r) => r.sisa > 0);
+
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="hr-empty" style="grid-column:1/-1">Tidak ada kasbon yang belum lunas.</div>';
+      return;
+    }
+
+    rows.forEach(({ pegawai, sisa }) => {
+      const item = document.createElement('div');
+      item.className = 'hr-summary-item';
+      const name = document.createElement('span');
+      name.textContent = pegawaiLabel(pegawai);
+      const amount = document.createElement('strong');
+      amount.textContent = formatRupiah(sisa);
+      item.append(name, amount);
+      wrap.appendChild(item);
+    });
+  }
+
+  function renderKasbonTable() {
+    const tbody = els.kasbonRows;
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    const list = state.hr.kasbon.slice().sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+
+    list.forEach((k) => {
+      const tr = document.createElement('tr');
+      const pegawai = pegawaiById(k.pegawai_id);
+      const nama = k.nama_pegawai || pegawaiLabel(pegawai);
+
+      const cells = [
+        { text: formatTanggal(k.tanggal) },
+        { text: nama },
+        { text: k.keterangan || '-' },
+        { text: formatRupiah(k.jumlah), cls: 'num' },
+        { html: `<span class="hr-badge ${k.lunas ? 'hr-badge--lunas' : 'hr-badge--belum'}">${k.lunas ? 'Lunas' : 'Belum Lunas'}</span>` }
+      ];
+
+      cells.forEach((cell) => {
+        const td = document.createElement('td');
+        if (cell.cls) td.className = cell.cls;
+        if (cell.html !== undefined) td.innerHTML = cell.html;
+        else td.textContent = cell.text;
+        tr.appendChild(td);
+      });
+
+      tbody.appendChild(tr);
+    });
+
+    els.kasbonEmpty.hidden = list.length !== 0;
+  }
+
+  async function handleAddKasbon(event) {
+    event.preventDefault();
+    if (state.savingHr) return;
+    if (!state.token) {
+      clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
+      return;
+    }
+
+    const pegawai_id = els.kasbonPegawai.value;
+    const tanggal = els.kasbonTanggal.value || todayISO();
+    const jumlah = toNumber(els.kasbonJumlah.value);
+    const keterangan = els.kasbonKeterangan.value.trim();
+
+    if (!pegawai_id) {
+      els.kasbonPegawai.focus();
+      showToast('Pilih pegawai untuk kasbon.', 'error');
+      return;
+    }
+    if (jumlah <= 0) {
+      els.kasbonJumlah.focus();
+      showToast('Jumlah kasbon harus lebih dari 0.', 'error');
+      return;
+    }
+
+    state.savingHr = true;
+    setButtonLoading(els.addKasbonBtn, true);
+    try {
+      await postAction({
+        action: 'add_kasbon',
+        token: state.token,
+        pegawai_id,
+        tanggal,
+        jumlah,
+        keterangan
+      });
+      showToast('Kasbon berhasil dicatat.', 'success');
+      els.kasbonJumlah.value = '';
+      els.kasbonKeterangan.value = '';
+      await loadHrData(false);
+    } catch (err) {
+      if (isAuthError(err)) {
+        clearSession(err.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
+        return;
+      }
+      showToast(`Gagal mencatat kasbon: ${err.message || 'Kesalahan tidak diketahui.'}`, 'error');
+    } finally {
+      state.savingHr = false;
+      setButtonLoading(els.addKasbonBtn, false);
+    }
+  }
+
+  /* ----- Hitung & Dibayarkan ----- */
+  function renderBayarPanel() {
+    fillPegawaiSelect(els.bayarPegawai, true);
+    if (!els.periodeAwal.value) {
+      const d = new Date();
+      els.periodeAwal.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+    }
+    if (!els.periodeAkhir.value) els.periodeAkhir.value = todayISO();
+    if (!els.tanggalBayar.value) els.tanggalBayar.value = todayISO();
+    recalcGaji();
+  }
+
+  function hitungGaji() {
+    const pegawai = pegawaiById(els.bayarPegawai.value);
+    const awal = els.periodeAwal.value;
+    const akhir = els.periodeAkhir.value;
+
+    let totalHari = 0;
+    let totalLembur = 0;
+
+    if (pegawai && awal && akhir) {
+      state.hr.absensi.forEach((a) => {
+        if (String(a.pegawai_id).trim() !== String(pegawai.id).trim()) return;
+        if (!a.tanggal) return;
+        if (a.tanggal < awal || a.tanggal > akhir) return;
+        totalHari += statusToHari(a.status);
+        totalLembur += toNumber(a.lembur_nominal);
+      });
+    }
+
+    const upah = pegawai ? toNumber(pegawai.upah_harian) : 0;
+    const gajiPokok = Math.round(totalHari * upah);
+    const sisaKasbon = pegawai ? sisaKasbonPegawai(pegawai.id) : 0;
+    const potongan = toNumber(els.potonganKasbon.value);
+    const gajiBersih = gajiPokok + totalLembur - potongan;
+
+    return { pegawai, totalHari, gajiPokok, totalLembur, sisaKasbon, potongan, gajiBersih, awal, akhir };
+  }
+
+  function recalcGaji() {
+    const h = hitungGaji();
+    if (els.calcTotalHari) els.calcTotalHari.textContent = String(h.totalHari);
+    if (els.calcGajiPokok) els.calcGajiPokok.textContent = formatRupiah(h.gajiPokok);
+    if (els.calcTotalLembur) els.calcTotalLembur.textContent = formatRupiah(h.totalLembur);
+    if (els.calcSisaKasbon) els.calcSisaKasbon.textContent = formatRupiah(h.sisaKasbon);
+    if (els.calcGajiBersih) els.calcGajiBersih.textContent = formatRupiah(h.gajiBersih);
+  }
+
+  function renderPembayaranTable() {
+    const tbody = els.pembayaranRows;
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    const list = state.hr.pembayaran.slice().sort((a, b) => String(b.tanggal_bayar).localeCompare(String(a.tanggal_bayar)));
+
+    list.forEach((item) => {
+      const pegawai = pegawaiById(item.pegawai_id);
+      const nama = item.nama_pegawai || pegawaiLabel(pegawai);
+      const noHp = (pegawai && pegawai.no_hp) ? pegawai.no_hp : '';
+
+      const tr = document.createElement('tr');
+      const cells = [
+        { text: formatTanggal(item.tanggal_bayar) },
+        { text: nama },
+        { text: `${formatTanggal(item.periode_awal)} - ${formatTanggal(item.periode_akhir)}` },
+        { text: String(item.total_hari), cls: 'num' },
+        { text: formatRupiah(item.gaji_bersih), cls: 'num' },
+        { text: formatRupiah(item.potongan_kasbon), cls: 'num' }
+      ];
+
+      cells.forEach((cell) => {
+        const td = document.createElement('td');
+        if (cell.cls) td.className = cell.cls;
+        td.textContent = cell.text;
+        tr.appendChild(td);
+      });
+
+      const tdAction = document.createElement('td');
+      tdAction.className = 'cell-actions';
+      const slipBtn = document.createElement('button');
+      slipBtn.type = 'button';
+      slipBtn.className = 'hr-link-btn';
+      slipBtn.innerHTML = '<svg class="icon" style="font-size:12px" aria-hidden="true"><use href="#i-chat"></use></svg> Kirim Slip WA';
+      if (!noHp) {
+        slipBtn.disabled = true;
+        slipBtn.title = 'Nomor HP pegawai belum tersedia.';
+      } else {
+        slipBtn.addEventListener('click', () => kirimSlipWa(item, nama, noHp));
+      }
+      tdAction.appendChild(slipBtn);
+      tr.appendChild(tdAction);
+
+      tbody.appendChild(tr);
+    });
+
+    els.pembayaranEmpty.hidden = list.length !== 0;
+  }
+
+  function kirimSlipWa(item, nama, noHp) {
+    let digits = String(noHp || '').replace(/\D+/g, '');
+    if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+    else if (digits.startsWith('8')) digits = '62' + digits;
+    if (!digits) {
+      showToast('Nomor HP pegawai tidak valid.', 'error');
+      return;
+    }
+
+    const lines = [
+      `*Slip Gaji - Padjadjaran Las*`,
+      `Halo ${nama}, berikut rincian pembayaran gaji Anda:`,
+      ``,
+      `Tanggal bayar : ${formatTanggal(item.tanggal_bayar)}`,
+      `Periode       : ${formatTanggal(item.periode_awal)} - ${formatTanggal(item.periode_akhir)}`,
+      `Total hari    : ${item.total_hari} hari`,
+      `Gaji pokok    : ${formatRupiah(item.gaji_pokok)}`,
+      `Total lembur  : ${formatRupiah(item.total_lembur)}`,
+      `Potongan kasbon: ${formatRupiah(item.potongan_kasbon)}`,
+      `*Gaji bersih   : ${formatRupiah(item.gaji_bersih)}*`
+    ];
+    if (item.catatan) lines.push(``, `Catatan: ${item.catatan}`);
+
+    const url = `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  async function handleBayarSekarang(event) {
+    event.preventDefault();
+    if (state.savingHr) return;
+    if (!state.token) {
+      clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
+      return;
+    }
+
+    const h = hitungGaji();
+    if (!h.pegawai) {
+      els.bayarPegawai.focus();
+      showToast('Pilih pegawai terlebih dahulu.', 'error');
+      return;
+    }
+    if (!h.awal || !h.akhir) {
+      showToast('Lengkapi periode awal dan periode akhir.', 'error');
+      return;
+    }
+    if (h.awal > h.akhir) {
+      showToast('Periode awal tidak boleh melebihi periode akhir.', 'error');
+      return;
+    }
+
+    state.savingHr = true;
+    setButtonLoading(els.bayarSekarangBtn, true);
+    try {
+      await postAction({
+        action: 'add_pembayaran',
+        token: state.token,
+        tanggal_bayar: els.tanggalBayar.value || todayISO(),
+        pegawai_id: h.pegawai.id,
+        periode_awal: h.awal,
+        periode_akhir: h.akhir,
+        total_hari: h.totalHari,
+        gaji_pokok: h.gajiPokok,
+        total_lembur: h.totalLembur,
+        potongan_kasbon: h.potongan,
+        gaji_bersih: h.gajiBersih,
+        catatan: els.bayarCatatan.value.trim()
+      });
+      showToast(`Pembayaran ${formatRupiah(h.gajiBersih)} berhasil dicatat.`, 'success');
+      els.bayarCatatan.value = '';
+      els.potonganKasbon.value = '';
+      await loadHrData(false);
+    } catch (err) {
+      if (isAuthError(err)) {
+        clearSession(err.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
+        return;
+      }
+      showToast(`Gagal mencatat pembayaran: ${err.message || 'Kesalahan tidak diketahui.'}`, 'error');
+    } finally {
+      state.savingHr = false;
+      setButtonLoading(els.bayarSekarangBtn, false);
+    }
+  }
+
   /* ===== Event bindings ===== */
   els.loginForm.addEventListener('submit', handleLogin);
 
@@ -1780,8 +2895,42 @@
   els.saveLayananBtn.addEventListener('click', handleSaveLayanan);
 
   els.logoutBtn.addEventListener('click', handleLogout);
-  els.refreshBtn.addEventListener('click', () => loadData());
+  els.refreshBtn.addEventListener('click', () => {
+    loadData();
+    if (state.activeTab === 'hr') loadHrData(false);
+  });
   els.retryBtn.addEventListener('click', () => loadData());
+
+  /* ----- Event bindings: Pegawai & Gaji ----- */
+  els.subTabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setActiveSubTab(btn.dataset.subtab));
+  });
+
+  els.hrRefreshBtn.addEventListener('click', () => loadHrData(true));
+  els.addPegawaiBtn.addEventListener('click', addPegawaiRow);
+  els.pegawaiRows.addEventListener('click', handlePegawaiTableClick);
+  els.savePegawaiBtn.addEventListener('click', handleSavePegawai);
+
+  els.absensiTanggal.addEventListener('change', () => {
+    if (!els.absensiTanggal.value) els.absensiTanggal.value = todayISO();
+    renderAbsensiTable();
+  });
+  els.absensiRows.addEventListener('click', handleAbsensiClick);
+  els.saveAbsensiBtn.addEventListener('click', handleSaveAbsensi);
+
+  if (els.kasbonForm) {
+    els.kasbonForm.addEventListener('submit', handleAddKasbon);
+  }
+
+  els.bayarForm.addEventListener('submit', handleBayarSekarang);
+  [els.bayarPegawai, els.periodeAwal, els.periodeAkhir].forEach((field) => {
+    field.addEventListener('change', recalcGaji);
+  });
+  els.bayarPegawai.addEventListener('change', () => {
+    // Isi otomatis potongan kasbon sesuai sisa kasbon pegawai (masih bisa diubah manual).
+    if (els.potonganKasbon.value.trim() === '') recalcGaji();
+  });
+  els.potonganKasbon.addEventListener('input', recalcGaji);
 
   document.querySelectorAll('.brand-logo').forEach((img) => {
     const hideBroken = () => { img.style.display = 'none'; };
@@ -1791,6 +2940,10 @@
 
   /* ===== Init ===== */
   els.year.textContent = String(new Date().getFullYear());
+  els.absensiTanggal.value = todayISO();
+  els.kasbonTanggal.value = todayISO();
+  els.tanggalBayar.value = todayISO();
+  setActiveSubTab('pegawai');
   setActiveTab(readStoredTab(), false);
   syncAllStatsPreviews();
 
