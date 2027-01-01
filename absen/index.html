@@ -445,15 +445,15 @@
             <label class="status-card status-card--tidak" data-status="Tidak Hadir">
               <input class="status-input" type="radio" name="status" value="Tidak Hadir" required>
               <span class="status-icon" aria-hidden="true"><svg class="icon"><use href="#i-x-circle"></use></svg></span>
-              <span class="status-label">Tidak Hadir</span>
+              <span class="status-label">Izin / Sakit</span>
               <span class="status-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
             </label>
           </div>
         </fieldset>
 
         <div class="field">
-          <label for="catatan">Catatan <span class="optional">(Opsional)</span></label>
-          <textarea id="catatan" name="catatan" rows="3" maxlength="500" placeholder="Izin / sakit / keterangan lembur..."></textarea>
+          <label for="catatan"><span id="catatanLabelText">Catatan</span> <span id="catatanLabelHint" class="optional">(Opsional)</span></label>
+          <textarea id="catatan" name="catatan" rows="3" maxlength="500" placeholder="Keterangan tambahan / lembur..."></textarea>
         </div>
 
         <button id="submitBtn" class="btn-submit" type="submit">
@@ -497,6 +497,7 @@
   const API_URL = 'https://script.google.com/macros/s/AKfycbwlPYN34y-EkSqN6Agk0E_bZBYWA10rnsjms4MT9PuoqnCwgV20-PLHUY-2it4jFhLP/exec';
   const EMAIL_STORAGE_KEY = 'padjadjaran_absen_email';
   const REQUEST_TIMEOUT = 25000;
+  const STATUS_IZIN_VALUE = 'Tidak Hadir';
   const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
@@ -511,6 +512,8 @@
     formAlertText: $('formAlertText'),
     email: $('email'),
     catatan: $('catatan'),
+    catatanLabelText: $('catatanLabelText'),
+    catatanLabelHint: $('catatanLabelHint'),
     statusGrid: $('statusGrid'),
     statusCards: Array.from(document.querySelectorAll('.status-card')),
     statusInputs: Array.from(document.querySelectorAll('input[name="status"]')),
@@ -831,6 +834,28 @@
     return checked ? checked.value : '';
   }
 
+  function updateCatatanField() {
+    const isIzin = getSelectedStatus() === STATUS_IZIN_VALUE;
+    els.catatanLabelText.textContent = isIzin ? 'Alasan Izin / Sakit' : 'Catatan';
+    els.catatanLabelHint.className = isIzin ? 'req' : 'optional';
+    els.catatanLabelHint.textContent = isIzin ? '*' : '(Opsional)';
+    if (isIzin) {
+      els.catatanLabelHint.setAttribute('aria-hidden', 'true');
+    } else {
+      els.catatanLabelHint.removeAttribute('aria-hidden');
+    }
+    els.catatan.placeholder = isIzin
+      ? 'Contoh: Sakit demam / izin urusan keluarga...'
+      : 'Keterangan tambahan / lembur...';
+    els.catatan.required = isIzin;
+    if (isIzin) {
+      els.catatan.setAttribute('aria-required', 'true');
+    } else {
+      els.catatan.removeAttribute('aria-required');
+    }
+    els.catatan.classList.remove('is-invalid');
+  }
+
   function setSelectedStatus(value) {
     const target = String(value || '').trim();
     els.statusInputs.forEach((input) => {
@@ -839,6 +864,7 @@
       const card = input.closest('.status-card');
       if (card) card.classList.toggle('is-active', isChecked);
     });
+    updateCatatanField();
   }
 
   function renderToday() {
@@ -884,6 +910,7 @@
     const catatan = els.catatan.value.trim();
 
     els.email.classList.remove('is-invalid');
+    els.catatan.classList.remove('is-invalid');
     els.statusGrid.classList.remove('has-error');
 
     if (!emailRaw) {
@@ -901,6 +928,12 @@
     if (!status) {
       els.statusGrid.classList.add('has-error');
       showFormError('Pilih status kehadiran terlebih dahulu.');
+      return;
+    }
+    if (status === STATUS_IZIN_VALUE && !catatan) {
+      els.catatan.classList.add('is-invalid');
+      showFormError('Alasan Izin / Sakit wajib diisi.');
+      els.catatan.focus({ preventScroll: true });
       return;
     }
 
@@ -955,6 +988,10 @@
     hideFormError();
   });
   els.email.addEventListener('blur', persistEmail);
+  els.catatan.addEventListener('input', () => {
+    els.catatan.classList.remove('is-invalid');
+    hideFormError();
+  });
 
   els.statusInputs.forEach((input) => {
     input.addEventListener('change', () => {
@@ -965,6 +1002,7 @@
     });
   });
 
+  updateCatatanField();
   renderToday();
 })();
 </script>
