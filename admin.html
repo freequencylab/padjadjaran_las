@@ -285,6 +285,10 @@
   }
 
   #settingsForm { display: flex; flex-direction: column; gap: 16px; }
+  .jam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 14px; }
+  @media (max-width: 520px) {
+    .jam-grid { grid-template-columns: 1fr; }
+  }
   .stats-section { display: flex; flex-direction: column; gap: 13px; margin-top: 2px; padding-top: 16px; border-top: 1px solid var(--border); }
   .stats-section-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: var(--gold-400); }
   .stats-section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(245, 158, 11, .38), transparent); }
@@ -569,11 +573,20 @@
         </div>
 
         <form id="settingsForm" novalidate>
-          <div class="form-field">
-            <label for="jamBuka">Jam Buka</label>
-            <div class="input-wrap">
-              <svg class="icon input-icon" aria-hidden="true"><use href="#i-clock"></use></svg>
-              <input id="jamBuka" name="jam_buka" type="text" autocomplete="off" placeholder="Contoh: Senin&ndash;Sabtu 08.00&ndash;17.00">
+          <div class="jam-grid">
+            <div class="form-field">
+              <label for="hariBuka">Hari Operasional</label>
+              <div class="input-wrap">
+                <svg class="icon input-icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+                <input id="hariBuka" name="hari_buka" type="text" autocomplete="off" placeholder="Senin - Minggu">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="jamOperasional">Jam Operasional</label>
+              <div class="input-wrap">
+                <svg class="icon input-icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+                <input id="jamOperasional" name="jam_operasional" type="text" autocomplete="off" placeholder="08.00 - 17.00 WIB">
+              </div>
             </div>
           </div>
 
@@ -684,6 +697,8 @@
 
   // Nilai bawaan yang tampil di index.html (fallback bila key kosong/tidak ada di data.settings)
   const DEFAULT_SETTINGS = {
+    hari_buka: 'Senin - Minggu',
+    jam_operasional: '08.00 - 17.00 WIB',
     jam_buka: 'Senin - Minggu\n08.00 - 17.00 WIB',
     whatsapp: '628175463906',
     alamat: 'Jl. Kabupaten, Duwet, Sendangadi,\nKec. Mlati, Kabupaten Sleman,\nDaerah Istimewa Yogyakarta 55285',
@@ -734,7 +749,8 @@
     retryBtn: $('retryBtn'),
     editorPanels: $('editorPanels'),
     settingsForm: $('settingsForm'),
-    jamBuka: $('jamBuka'),
+    hariBuka: $('hariBuka'),
+    jamOperasional: $('jamOperasional'),
     whatsapp: $('whatsapp'),
     alamat: $('alamat'),
     statKualitas: $('statKualitas'),
@@ -1033,8 +1049,44 @@
     }
 
     const withDefault = (apiValue, fallback) => (String(apiValue == null ? '' : apiValue).trim() !== '' ? apiValue : String(fallback));
+    const splitJamBuka = (rawValue) => {
+      const parts = String(rawValue == null ? '' : rawValue)
+        .replace(/\r\n?/g, '\n')
+        .split(/[\n|]+/)
+        .map((part) => part.replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+      return parts;
+    };
+    const rawJamBuka = pickMerged(merged, ['jam_buka', 'jamBuka', 'jam']);
+    const jamParts = splitJamBuka(rawJamBuka);
+    const rawHari = pickMerged(merged, ['hari_buka', 'hariBuka', 'hari_operasional']);
+    const rawJamOperasional = pickMerged(merged, ['jam_operasional', 'jamOperasional', 'jam_buka_operasional']);
+
+    let hariBuka;
+    let jamOperasional;
+    if (jamParts.length >= 2) {
+      hariBuka = jamParts[0];
+      jamOperasional = jamParts.slice(1).join(' ');
+    } else if (jamParts.length === 1) {
+      // Nilai tunggal tidak bisa dipecah: cek apakah mirip rentang jam
+      if (/\d/.test(jamParts[0]) && /[-–—]/.test(jamParts[0])) {
+        hariBuka = withDefault(rawHari, DEFAULT_SETTINGS.hari_buka);
+        jamOperasional = jamParts[0];
+      } else {
+        hariBuka = jamParts[0];
+        jamOperasional = withDefault(rawJamOperasional, DEFAULT_SETTINGS.jam_operasional);
+      }
+    } else {
+      hariBuka = withDefault(rawHari, DEFAULT_SETTINGS.hari_buka);
+      jamOperasional = withDefault(rawJamOperasional, DEFAULT_SETTINGS.jam_operasional);
+    }
+    if (rawHari.trim() !== '') hariBuka = rawHari;
+    if (rawJamOperasional.trim() !== '') jamOperasional = rawJamOperasional;
+
     const settings = {
-      jam_buka: withDefault(pickMerged(merged, ['jam_buka', 'jamBuka', 'jam_operasional', 'jam']), DEFAULT_SETTINGS.jam_buka),
+      hari_buka: hariBuka,
+      jam_operasional: jamOperasional,
+      jam_buka: withDefault(rawJamBuka, `${DEFAULT_SETTINGS.hari_buka}\n${DEFAULT_SETTINGS.jam_operasional}`),
       whatsapp: withDefault(pickMerged(merged, ['whatsapp', 'wa', 'no_wa', 'nomor_whatsapp', 'nomor_wa', 'telepon', 'phone']), DEFAULT_SETTINGS.whatsapp),
       alamat: withDefault(pickMerged(merged, ['alamat', 'address']), DEFAULT_SETTINGS.alamat),
       stat_kualitas: withDefault(pickMerged(merged, ['stat_kualitas', 'statKualitas']), DEFAULT_SETTINGS.stat_kualitas),
@@ -1044,7 +1096,7 @@
     };
 
     const managedSettingKeys = new Set([
-      'jam_buka', 'jamBuka', 'jam_operasional', 'jam',
+      'jam_buka', 'jamBuka', 'jam_operasional', 'jamOperasional', 'hari_buka', 'hariBuka', 'jam',
       'whatsapp', 'wa', 'no_wa', 'nomor_whatsapp', 'nomor_wa', 'telepon', 'phone',
       'alamat', 'address',
       'stat_kualitas', 'statKualitas', 'stat_waktu', 'statWaktu',
@@ -1100,7 +1152,8 @@
   }
 
   function fillSettings(settings) {
-    els.jamBuka.value = settings.jam_buka || '';
+    els.hariBuka.value = settings.hari_buka || '';
+    els.jamOperasional.value = settings.jam_operasional || '';
     els.whatsapp.value = settings.whatsapp || '';
     els.alamat.value = settings.alamat || '';
     els.statKualitas.value = settings.stat_kualitas || '';
@@ -1230,7 +1283,8 @@
     els.layananRows.innerHTML = '';
     els.layananCount.textContent = '0 layanan';
     els.layananEmpty.hidden = true;
-    els.jamBuka.value = '';
+    els.hariBuka.value = '';
+    els.jamOperasional.value = '';
     els.whatsapp.value = '';
     els.alamat.value = '';
     els.statKualitas.value = '';
@@ -1421,7 +1475,7 @@
     const payload = Object.assign({}, state.settingsExtra, {
       action: 'update_settings',
       token: state.token,
-      jam_buka: els.jamBuka.value.trim(),
+      jam_buka: [els.hariBuka.value.trim(), els.jamOperasional.value.trim()].filter(Boolean).join('\n'),
       whatsapp: els.whatsapp.value.trim(),
       alamat: els.alamat.value.trim()
     }, statPayload);
@@ -1538,7 +1592,7 @@
   });
 
   els.settingsForm.addEventListener('submit', handleSaveSettings);
-  [els.jamBuka, els.whatsapp, els.alamat, els.statKualitas, els.statWaktu, els.statFinishing, els.statKepuasan].forEach((field) => {
+  [els.hariBuka, els.jamOperasional, els.whatsapp, els.alamat, els.statKualitas, els.statWaktu, els.statFinishing, els.statKepuasan].forEach((field) => {
     field.addEventListener('input', () => field.classList.remove('is-invalid'));
   });
 

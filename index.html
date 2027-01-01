@@ -1350,26 +1350,30 @@
         }
     }
 
-    function updateJamBuka(text) {
-        var container = document.getElementById('site-jam-buka');
-        var value = String(text == null ? '' : text).replace(/\r\n?/g, '\n').trim();
-        var rawLines;
+    function splitJamBukaLines(text) {
+        var normalized = String(text == null ? '' : text).replace(/\r\n?/g, '\n');
         var lines = [];
+        var parts = normalized.split(/[\n|]+/);
         var i;
-        var paragraph;
+        var part;
 
-        if (!container || !value) {
-            return;
-        }
-
-        rawLines = value.split('\n');
-        for (i = 0; i < rawLines.length; i++) {
-            if (rawLines[i].trim() !== '') {
-                lines.push(rawLines[i].trim());
+        for (i = 0; i < parts.length; i++) {
+            part = parts[i].replace(/\s+/g, ' ').trim();
+            if (part) {
+                lines.push(part);
             }
         }
 
-        if (lines.length === 0) {
+        return lines;
+    }
+
+    function updateJamBuka(text) {
+        var container = document.getElementById('site-jam-buka');
+        var lines = splitJamBukaLines(text);
+        var i;
+        var paragraph;
+
+        if (!container || lines.length === 0) {
             return;
         }
 
