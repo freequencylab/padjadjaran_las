@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absensi Harian Pegawai — Padjadjaran Las</title>
+<meta name="description" content="Formulir absensi harian pegawai Padjadjaran Las.">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="assets/images/favicon/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-950: #070d19;
+    --navy-900: #0b1324;
+    --navy-850: #0f172a;
+    --navy-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --gold-300: #fcd34d;
+    --gold-400: #fbbf24;
+    --gold-500: #f59e0b;
+    --gold-600: #d97706;
+    --danger-400: #f87171;
+    --danger-500: #ef4444;
+    --success-400: #34d399;
+    --success-500: #10b981;
+    --border: rgba(148, 163, 184, .16);
+    --border-strong: rgba(148, 163, 184, .28);
+    --shadow-card: 0 24px 60px rgba(0, 0, 0, .36), inset 0 1px 0 rgba(255, 255, 255, .04);
+    --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--slate-200);
+    background-color: var(--navy-950);
+    background-image:
+      radial-gradient(ellipse 80% 52% at 12% 0%, rgba(245, 158, 11, .17), transparent 62%),
+      radial-gradient(ellipse 60% 46% at 95% 8%, rgba(59, 130, 246, .09), transparent 64%),
+      linear-gradient(165deg, #070d19 0%, #0b1324 46%, #0f172a 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, textarea { font: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+
+  svg.icon {
+    width: 1.15em; height: 1.15em; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.9;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  ::selection { background: rgba(245, 158, 11, .35); color: #fff; }
+
+  .page-shell {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: calc(20px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* ===== Header Brand ===== */
+  .brand-header { margin-bottom: 16px; }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 2px 2px 0; }
+  .brand-mark { display: inline-block; width: 32px; height: 34px; flex: 0 0 32px; overflow: hidden; }
+  .brand-mark img { display: block; width: auto; max-width: none; height: 34px; }
+  .brand-title {
+    margin: 0;
+    font-size: 19px; font-weight: 800; line-height: 1.1;
+    letter-spacing: .6px; color: #ffffff; text-transform: uppercase; white-space: nowrap;
+  }
+  .brand-title span { color: var(--gold-400); }
+  .brand-subtitle {
+    margin: 4px 0 0;
+    font-size: 10.5px; font-weight: 600; line-height: 1.4;
+    letter-spacing: 1px; text-transform: uppercase; color: var(--slate-400);
+  }
+
+  .date-card {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 14px; padding: 11px 13px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, .13), rgba(245, 158, 11, .04));
+    border: 1px solid rgba(245, 158, 11, .25);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+  .date-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; flex: 0 0 36px;
+    color: var(--gold-300); background: rgba(245, 158, 11, .13);
+    border: 1px solid rgba(245, 158, 11, .18); border-radius: 11px;
+  }
+  .date-icon .icon { font-size: 18px; }
+  .date-label {
+    margin: 0;
+    font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--gold-400);
+  }
+  .date-value { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.4; color: #fffbea; }
+
+  /* ===== Card & Heading ===== */
+  .absen-card {
+    padding: 19px 16px 18px;
+    background: linear-gradient(180deg, rgba(15, 23, 42, .92) 0%, rgba(11, 19, 36, .95) 100%);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+  }
+  .card-heading { margin-bottom: 18px; }
+  .eyebrow {
+    margin: 0 0 5px;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gold-400);
+  }
+  .card-heading h1 {
+    margin: 0 0 7px;
+    font-size: 22px; font-weight: 700; line-height: 1.25;
+    letter-spacing: -.3px; color: #ffffff;
+  }
+  .card-desc { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--slate-400); }
+
+  /* ===== Form ===== */
+  .field { margin-bottom: 16px; }
+  .field > label, .status-field > legend {
+    display: block; margin: 0 0 7px; padding: 0;
+    font-size: 12.5px; font-weight: 600; line-height: 1.4;
+    letter-spacing: .1px; color: var(--slate-200);
+  }
+  .req { color: var(--gold-400); }
+  .optional { font-weight: 400; color: var(--slate-500); }
+
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .input-icon {
+    position: absolute; left: 14px; font-size: 18px;
+    color: var(--slate-500); pointer-events: none;
+    transition: color .18s ease;
+  }
+  .input-wrap:focus-within .input-icon { color: var(--gold-400); }
+
+  input[type="email"], textarea {
+    width: 100%; padding: 13px 14px;
+    color: #f8fafc; background: rgba(8, 15, 30, .72);
+    border: 1px solid rgba(148, 163, 184, .24); border-radius: 13px;
+    font-size: 16px; line-height: 1.5;
+    -webkit-appearance: none;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+  }
+  .input-wrap input { padding-left: 43px; min-height: 50px; }
+  textarea { min-height: 96px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--slate-500); opacity: 1; }
+  input:hover, textarea:hover { border-color: rgba(148, 163, 184, .38); }
+  input:focus, textarea:focus {
+    outline: none; border-color: var(--gold-500);
+    background: rgba(8, 15, 30, .9);
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, .14);
+  }
+  input.is-invalid, textarea.is-invalid {
+    border-color: var(--danger-400) !important;
+    box-shadow: 0 0 0 4px rgba(248, 113, 113, .13) !important;
+  }
+  .field-hint { margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: var(--slate-500); }
+
+  /* ===== Status Cards ===== */
+  .status-field { margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+  .status-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .status-card {
+    --card-accent: var(--slate-300);
+    --card-accent-soft: rgba(148, 163, 184, .09);
+    --card-active-bg: rgba(148, 163, 184, .16);
+    --card-active-border: rgba(148, 163, 184, .55);
+    --card-active-text: #ffffff;
+    position: relative; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+    min-height: 108px; padding: 12px 6px 11px;
+    text-align: center; cursor: pointer; user-select: none;
+    color: var(--slate-300); background: rgba(15, 23, 42, .58);
+    border: 1px solid rgba(148, 163, 184, .2); border-radius: 14px;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .14s ease;
+  }
+  .status-card:hover { border-color: rgba(148, 163, 184, .4); background: rgba(30, 41, 59, .72); }
+  .status-card:active { transform: scale(.985); }
+  .status-card:has(.status-input:focus-visible) { outline: 3px solid rgba(251, 191, 36, .55); outline-offset: 2px; }
+  .status-card--hadir {
+    --card-accent: #34d399; --card-accent-soft: rgba(52, 211, 153, .12);
+    --card-active-bg: rgba(34, 197, 94, .2); --card-active-border: rgba(52, 211, 153, .7);
+    --card-active-text: #dcfce7;
+  }
+  .status-card--setengah {
+    --card-accent: #fbbf24; --card-accent-soft: rgba(245, 158, 11, .13);
+    --card-active-bg: rgba(245, 158, 11, .2); --card-active-border: rgba(251, 191, 36, .7);
+    --card-active-text: #fef3c7;
+  }
+  .status-card--tidak {
+    --card-accent: #f87171; --card-accent-soft: rgba(248, 113, 113, .12);
+    --card-active-bg: rgba(248, 113, 113, .19); --card-active-border: rgba(248, 113, 113, .65);
+    --card-active-text: #fee2e2;
+  }
+  .status-input {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .status-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 11px;
+    color: var(--card-accent); background: var(--card-accent-soft);
+    transition: background-color .18s ease, transform .18s ease;
+  }
+  .status-icon .icon { font-size: 19px; }
+  .status-label {
+    font-size: 12px; font-weight: 600; line-height: 1.25;
+    letter-spacing: .1px; color: var(--slate-200);
+    transition: color .18s ease;
+  }
+  .status-check {
+    position: absolute; top: 7px; right: 7px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    color: #0f172a; background: var(--card-accent);
+    opacity: 0; transform: scale(.55);
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .status-check .icon { width: 11px; height: 11px; stroke-width: 3; }
+  .status-card.is-active {
+    border-color: var(--card-active-border); background: var(--card-active-bg);
+    box-shadow: 0 0 0 1px var(--card-active-border), 0 10px 24px rgba(0, 0, 0, .22);
+  }
+  .status-card.is-active .status-icon { background: rgba(255, 255, 255, .09); transform: scale(1.04); }
+  .status-card.is-active .status-label { color: var(--card-active-text); font-weight: 700; }
+  .status-card.is-active .status-check { opacity: 1; transform: scale(1); }
+  .status-grid.has-error .status-card { border-color: rgba(248, 113, 113, .48); }
+
+  /* ===== Alert & Submit ===== */
+  .form-alert {
+    display: flex; align-items: flex-start; gap: 9px;
+    margin: 0 0 16px; padding: 11px 12px;
+    font-size: 12.5px; line-height: 1.55; color: #fecaca;
+    background: rgba(248, 113, 113, .1);
+    border: 1px solid rgba(248, 113, 113, .3); border-radius: 12px;
+  }
+  .form-alert .icon { margin-top: 2px; font-size: 16px; color: var(--danger-400); }
+  .form-alert p { margin: 0; }
+
+  .btn-submit {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 54px; margin-top: 4px; padding: 14px 18px;
+    color: #0f172a; background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-400) 45%, var(--gold-500) 100%);
+    border: 1px solid transparent; border-radius: 14px;
+    font-family: inherit; font-size: 13.5px; font-weight: 700;
+    line-height: 1.2; letter-spacing: .8px; text-transform: uppercase;
+    box-shadow: 0 12px 28px rgba(245, 158, 11, .26), inset 0 1px 0 rgba(255, 255, 255, .35);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, opacity .18s ease;
+  }
+  .btn-submit:hover:not(:disabled) {
+    transform: translateY(-1px); filter: brightness(1.03);
+    box-shadow: 0 16px 32px rgba(245, 158, 11, .34), inset 0 1px 0 rgba(255, 255, 255, .4);
+  }
+  .btn-submit:active:not(:disabled) { transform: translateY(0); }
+  .btn-submit:focus-visible { outline: 3px solid rgba(251, 191, 36, .58); outline-offset: 3px; }
+  .btn-submit:disabled { cursor: not-allowed; opacity: .72; transform: none; }
+  .btn-label, .btn-loading { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+  .btn-loading { display: none; }
+  .btn-submit.is-loading .btn-label { display: none; }
+  .btn-submit.is-loading .btn-loading { display: inline-flex; }
+  .btn-label .icon { font-size: 18px; }
+  .spinner {
+    display: inline-block; width: 18px; height: 18px; border-radius: 50%;
+    border: 2.5px solid rgba(15, 23, 42, .35); border-right-color: transparent;
+    animation: spin .7s linear infinite; flex: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .form-footnote { margin: 12px 0 0; text-align: center; font-size: 11px; line-height: 1.55; color: var(--slate-500); }
+
+  /* ===== Success State ===== */
+  .success-panel { padding: 6px 0 2px; text-align: center; outline: none; }
+  .success-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 62px; height: 62px; margin-bottom: 14px;
+    color: var(--success-400); background: rgba(52, 211, 153, .1);
+    border: 1px solid rgba(52, 211, 153, .3); border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(16, 185, 129, .12);
+  }
+  .success-icon .icon { font-size: 30px; stroke-width: 2.2; }
+  .success-eyebrow {
+    margin: 0 0 5px;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.4px;
+    text-transform: uppercase; color: var(--success-400);
+  }
+  .success-title {
+    margin: 0 0 6px;
+    font-size: 21px; font-weight: 700; line-height: 1.3;
+    letter-spacing: -.3px; color: #ffffff;
+  }
+  .success-title span { color: var(--gold-300); }
+  .success-sub { margin: 0 0 18px; font-size: 12.5px; color: var(--slate-400); }
+  .result-list {
+    margin: 0 0 16px; padding: 4px 14px; text-align: left;
+    background: rgba(8, 15, 30, .45); border: 1px solid var(--border); border-radius: 15px;
+  }
+  .result-row {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+    padding: 11px 0; border-bottom: 1px solid rgba(148, 163, 184, .1);
+  }
+  .result-row:last-child { border-bottom: 0; }
+  .result-row dt {
+    flex: 0 0 auto; margin: 0; padding-top: 1px;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .35px;
+    text-transform: uppercase; color: var(--slate-500);
+  }
+  .result-row dd {
+    flex: 1 1 auto; margin: 0; text-align: right;
+    font-size: 12.5px; font-weight: 600; line-height: 1.5;
+    color: #f8fafc; overflow-wrap: anywhere;
+  }
+  .result-highlight { color: var(--gold-300) !important; }
+  .status-pill {
+    display: inline-flex; align-items: center; padding: 3px 9px;
+    font-size: 11.5px; font-weight: 700; line-height: 1.4;
+    border-radius: 999px; white-space: nowrap;
+  }
+  .status-pill--hadir { color: #dcfce7; background: rgba(34, 197, 94, .2); border: 1px solid rgba(52, 211, 153, .45); }
+  .status-pill--setengah { color: #fef3c7; background: rgba(245, 158, 11, .18); border: 1px solid rgba(251, 191, 36, .45); }
+  .status-pill--tidak { color: #fee2e2; background: rgba(248, 113, 113, .16); border: 1px solid rgba(248, 113, 113, .42); }
+  .success-message {
+    margin: 0 0 16px; padding: 10px 12px; text-align: left;
+    font-size: 12px; line-height: 1.55; color: var(--slate-300);
+    background: rgba(52, 211, 153, .06); border: 1px solid rgba(52, 211, 153, .18); border-radius: 11px;
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 46px; padding: 11px 16px;
+    font-family: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.2;
+    color: var(--slate-200); background: rgba(148, 163, 184, .07);
+    border: 1px solid var(--border); border-radius: 12px;
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+  }
+  .btn-secondary:hover { color: #ffffff; background: rgba(148, 163, 184, .14); border-color: var(--border-strong); }
+  .btn-secondary:focus-visible { outline: 3px solid rgba(251, 191, 36, .55); outline-offset: 2px; }
+
+  .page-footer { margin-top: 16px; text-align: center; font-size: 10.5px; letter-spacing: .4px; color: var(--slate-500); }
+  .page-footer p { margin: 0; }
+  .page-footer span { margin: 0 4px; color: var(--gold-600); }
+
+  @media only screen and (min-width: 420px) {
+    .absen-card { padding: 24px 22px 22px; }
+  }
+  @media only screen and (max-width: 359px) {
+    .page-shell { padding-left: 10px; padding-right: 10px; }
+    .brand-title { font-size: 17px; }
+    .status-grid { gap: 7px; }
+    .status-card { min-height: 102px; padding: 10px 4px; }
+    .status-label { font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="M3 9.5h18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16.5h.01"/></symbol>
+</svg>
+
+<main class="page-shell">
+  <header class="brand-header">
+    <div class="brand">
+      <span class="brand-mark"><img src="assets/images/logo/logo-light.png" alt="" width="107" height="36"></span>
+      <div>
+        <p class="brand-title">PADJADJARAN <span>LAS</span></p>
+        <p class="brand-subtitle">Absensi Harian Pegawai</p>
+      </div>
+    </div>
+    <div class="date-card" aria-label="Tanggal hari ini">
+      <span class="date-icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"></use></svg></span>
+      <div>
+        <p class="date-label">Hari Ini</p>
+        <p class="date-value" id="todayDate"></p>
+      </div>
+    </div>
+  </header>
+
+  <section class="absen-card" aria-label="Formulir absensi pegawai">
+    <div id="formPanel">
+      <div class="card-heading">
+        <p class="eyebrow">Formulir Kehadiran</p>
+        <h1>Isi Absensi Hari Ini</h1>
+        <p class="card-desc">Pilih status kehadiran Anda, lalu kirim sebelum memulai aktivitas kerja.</p>
+      </div>
+
+      <div id="formAlert" class="form-alert" role="alert" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+        <p id="formAlertText"></p>
+      </div>
+
+      <form id="absenForm" novalidate>
+        <div class="field">
+          <label for="email">Email Terdaftar <span class="req" aria-hidden="true">*</span></label>
+          <div class="input-wrap">
+            <svg class="input-icon icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nama@email.com" required aria-describedby="emailHint">
+          </div>
+          <p class="field-hint" id="emailHint">Gunakan email yang terdaftar di data pegawai.</p>
+        </div>
+
+        <fieldset class="status-field">
+          <legend>Status Kehadiran <span class="req" aria-hidden="true">*</span></legend>
+          <div class="status-grid" id="statusGrid">
+            <label class="status-card status-card--hadir" data-status="Hadir">
+              <input class="status-input" type="radio" name="status" value="Hadir" required>
+              <span class="status-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <span class="status-label">Hadir</span>
+              <span class="status-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            </label>
+            <label class="status-card status-card--setengah" data-status="Setengah Hari">
+              <input class="status-input" type="radio" name="status" value="Setengah Hari" required>
+              <span class="status-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"></use></svg></span>
+              <span class="status-label">Setengah Hari</span>
+              <span class="status-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            </label>
+            <label class="status-card status-card--tidak" data-status="Tidak Hadir">
+              <input class="status-input" type="radio" name="status" value="Tidak Hadir" required>
+              <span class="status-icon" aria-hidden="true"><svg class="icon"><use href="#i-x-circle"></use></svg></span>
+              <span class="status-label">Tidak Hadir</span>
+              <span class="status-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="catatan">Catatan <span class="optional">(Opsional)</span></label>
+          <textarea id="catatan" name="catatan" rows="3" maxlength="500" placeholder="Izin / sakit / keterangan lembur..."></textarea>
+        </div>
+
+        <button id="submitBtn" class="btn-submit" type="submit">
+          <span class="btn-label">
+            <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+            <span>KIRIM ABSENSI</span>
+          </span>
+          <span class="btn-loading" aria-hidden="true">
+            <span class="spinner"></span>
+            <span>MENGIRIM...</span>
+          </span>
+        </button>
+        <p class="form-footnote">Pastikan email dan status kehadiran sudah benar sebelum mengirim.</p>
+      </form>
+    </div>
+
+    <div id="successPanel" class="success-panel" tabindex="-1" hidden>
+      <div class="success-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></div>
+      <p class="success-eyebrow">Absensi Terkirim</p>
+      <h1 class="success-title">Terima kasih, <span id="successName"></span>!</h1>
+      <p class="success-sub">Data absensi Anda telah berhasil dicatat.</p>
+      <dl class="result-list">
+        <div class="result-row"><dt>Nama Pegawai</dt><dd id="successNameDetail"></dd></div>
+        <div class="result-row"><dt>Tanggal</dt><dd id="successTanggal"></dd></div>
+        <div class="result-row"><dt>Status Kehadiran</dt><dd><span id="successStatus" class="status-pill"></span></dd></div>
+        <div class="result-row"><dt>Keterangan</dt><dd id="successKeterangan" class="result-highlight"></dd></div>
+      </dl>
+      <p id="successMessage" class="success-message" hidden></p>
+      <button id="resetBtn" class="btn-secondary" type="button">Isi Absensi Lagi</button>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <p>Padjadjaran Las <span aria-hidden="true">•</span> Absensi Harian Pegawai</p>
+  </footer>
+</main>
+<script>
+(() => {
+  'use strict';
+
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwlPYN34y-EkSqN6Agk0E_bZBYWA10rnsjms4MT9PuoqnCwgV20-PLHUY-2it4jFhLP/exec';
+  const EMAIL_STORAGE_KEY = 'padjadjaran_absen_email';
+  const REQUEST_TIMEOUT = 25000;
+  const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+  const $ = (id) => document.getElementById(id);
+  const state = { submitting: false };
+
+  const els = {
+    todayDate: $('todayDate'),
+    formPanel: $('formPanel'),
+    form: $('absenForm'),
+    formAlert: $('formAlert'),
+    formAlertText: $('formAlertText'),
+    email: $('email'),
+    catatan: $('catatan'),
+    statusGrid: $('statusGrid'),
+    statusCards: Array.from(document.querySelectorAll('.status-card')),
+    statusInputs: Array.from(document.querySelectorAll('input[name="status"]')),
+    submitBtn: $('submitBtn'),
+    successPanel: $('successPanel'),
+    successName: $('successName'),
+    successNameDetail: $('successNameDetail'),
+    successTanggal: $('successTanggal'),
+    successStatus: $('successStatus'),
+    successKeterangan: $('successKeterangan'),
+    successMessage: $('successMessage'),
+    resetBtn: $('resetBtn')
+  };
+
+  /* ===== Tanggal & format ===== */
+  function formatTanggalIndonesia(date) {
+    if (!(date instanceof Date) || isNaN(date.getTime())) return '';
+    return `${HARI[date.getDay()]}, ${date.getDate()} ${BULAN[date.getMonth()]} ${date.getFullYear()}`;
+  }
+
+  function parseTanggal(value) {
+    const raw = String(value == null ? '' : value).trim();
+    if (!raw) return null;
+
+    const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (iso) {
+      const date = new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+      return isNaN(date.getTime()) ? null : date;
+    }
+
+    const dmy = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+    if (dmy) {
+      const date = new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]));
+      return isNaN(date.getTime()) ? null : date;
+    }
+
+    const parsed = new Date(raw);
+    return isNaN(parsed.getTime()) ? null : parsed;
+  }
+
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function prefersReducedMotion() {
+    try {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function scrollToElement(element) {
+    if (!element || typeof element.scrollIntoView !== 'function') return;
+    element.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+  }
+
+  /* ===== Respons & error API ===== */
+  function parseJsonText(text) {
+    const clean = String(text == null ? '' : text).replace(/^\uFEFF/, '').trim();
+    if (!clean) return {};
+    try {
+      return JSON.parse(clean);
+    } catch (_) {
+      throw new Error('Respons server tidak valid (bukan JSON).');
+    }
+  }
+
+  function getErrorMessage(json) {
+    if (typeof json === 'string') {
+      const text = json.trim();
+      return text && text.length <= 240 ? text : '';
+    }
+    if (!json || typeof json !== 'object') return '';
+    const data = json.data && typeof json.data === 'object' && !Array.isArray(json.data) ? json.data : null;
+    const result = json.result && typeof json.result === 'object' && !Array.isArray(json.result) ? json.result : null;
+    const candidates = [
+      json.message, json.error, json.pesan, json.msg, json.error_message,
+      data && data.message, data && data.error,
+      result && result.message, result && result.error
+    ];
+    for (const candidate of candidates) {
+      if (typeof candidate === 'string' && candidate.trim()) return candidate.trim();
+      if (candidate && typeof candidate === 'object' && typeof candidate.message === 'string' && candidate.message.trim()) {
+        return candidate.message.trim();
+      }
+    }
+    return '';
+  }
+
+  function isApiSuccess(json) {
+    if (Array.isArray(json)) return true;
+    if (!json || typeof json !== 'object') return false;
+    if (json.success === false || json.ok === false) return false;
+    if (json.success === true || json.ok === true) return true;
+
+    const status = typeof json.status === 'string' ? json.status.trim().toLowerCase() : '';
+    if (['success', 'ok', 'berhasil', 'sukses'].includes(status)) return true;
+    if (['error', 'fail', 'failed', 'gagal', 'unauthorized', 'forbidden'].includes(status)) return false;
+
+    const result = typeof json.result === 'string' ? json.result.trim().toLowerCase() : '';
+    if (['success', 'ok', 'berhasil', 'sukses'].includes(result)) return true;
+    if (['error', 'fail', 'failed', 'gagal'].includes(result)) return false;
+
+    if (json.error || json.errors) return false;
+    return true;
+  }
+
+  function formatErrorMessage(message) {
+    const raw = String(message == null ? '' : message).trim();
+    if (!raw) return 'Gagal mengirim absensi. Silakan coba lagi atau hubungi admin.';
+    const looksUnregistered = /(email|pegawai)/i.test(raw) && /(tidak|belum|tak)\s+(terdaftar|ditemukan|tercatat)|tidak\s+terdaftar|tidak\s+ditemukan|not\s+found|not\s+registered|unregistered/i.test(raw);
+    if (looksUnregistered && !/pastikan email/i.test(raw)) {
+      const base = /[.!?]$/.test(raw) ? raw : `${raw}.`;
+      return `${base} Pastikan email sesuai data pegawai yang terdaftar atau hubungi admin.`;
+    }
+    return raw;
+  }
+
+  async function fetchWithTimeout(url, options = {}) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        throw new Error('Permintaan ke server melebihi batas waktu. Silakan coba lagi.');
+      }
+      throw new Error('Tidak dapat terhubung ke server. Periksa koneksi internet Anda lalu coba lagi.');
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function postAction(payload) {
+    const res = await fetchWithTimeout(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      cache: 'no-store'
+    });
+
+    const text = await res.text();
+    let json;
+    try {
+      json = parseJsonText(text);
+    } catch (err) {
+      if (!res.ok) throw new Error(`Server mengembalikan status ${res.status}.`);
+      throw err;
+    }
+
+    if (!res.ok) throw new Error(getErrorMessage(json) || `Server mengembalikan status ${res.status}.`);
+    if (!isApiSuccess(json)) throw new Error(getErrorMessage(json) || 'Permintaan gagal diproses oleh server.');
+    return json;
+  }
+
+  /* ===== Ekstraksi hasil respons ===== */
+  function getObjectLayers(json) {
+    const layers = [];
+    const add = (obj) => {
+      if (obj && typeof obj === 'object' && !Array.isArray(obj) && !layers.includes(obj)) layers.push(obj);
+    };
+    add(json);
+    if (json && typeof json === 'object' && !Array.isArray(json)) {
+      ['data', 'result', 'absensi', 'attendance', 'pegawai', 'employee', 'record'].forEach((key) => {
+        const value = json[key];
+        if (value && typeof value === 'object' && !Array.isArray(value)) {
+          add(value);
+          ['data', 'result', 'absensi', 'attendance', 'pegawai', 'employee'].forEach((inner) => add(value[inner]));
+        }
+      });
+    }
+    return layers;
+  }
+
+  function firstValue(json, keys) {
+    const layers = getObjectLayers(json);
+    for (const layer of layers) {
+      for (const key of keys) {
+        if (!Object.prototype.hasOwnProperty.call(layer, key)) continue;
+        const value = layer[key];
+        if (value === undefined || value === null) continue;
+        if (typeof value === 'string' && value.trim()) return value.trim();
+        if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+      }
+    }
+    return '';
+  }
+
+  function normalizeStatusLabel(value) {
+    const text = String(value == null ? '' : value).trim().toLowerCase().replace(/[_-]+/g, ' ');
+    if (!text) return '';
+    if (['hadir', 'masuk', 'h', '1', 'full', 'penuh'].includes(text)) return 'Hadir';
+    if (['setengah', 'setengah hari', '1/2', '0.5', 'half'].includes(text)) return 'Setengah Hari';
+    if (['absen', 'tidak hadir', 'alpa', '0', 'off'].includes(text)) return 'Tidak Hadir';
+    return '';
+  }
+
+  function statusKey(label) {
+    if (label === 'Hadir') return 'hadir';
+    if (label === 'Setengah Hari') return 'setengah';
+    return 'tidak';
+  }
+
+  function extractNama(json, email) {
+    const nama = firstValue(json, ['nama_pegawai', 'namaPegawai', 'nama', 'name_pegawai', 'name', 'employee_name', 'employeeName']);
+    if (nama) return nama;
+    if (email) return String(email).split('@')[0];
+    return 'Pegawai';
+  }
+
+  function extractStatus(json, fallback) {
+    const layers = getObjectLayers(json);
+    const keys = ['status_kehadiran', 'kehadiran', 'status_absen', 'statusHadir', 'attendance_status', 'status'];
+    for (const layer of layers) {
+      for (const key of keys) {
+        if (!Object.prototype.hasOwnProperty.call(layer, key)) continue;
+        const label = normalizeStatusLabel(layer[key]);
+        if (label) return label;
+      }
+    }
+    return normalizeStatusLabel(fallback) || fallback || '-';
+  }
+
+  function extractTanggalLabel(json) {
+    const raw = firstValue(json, ['tanggal_absen', 'tanggal', 'date', 'tgl', 'attendance_date']);
+    const date = parseTanggal(raw);
+    return formatTanggalIndonesia(date || new Date());
+  }
+
+  function isTruthyFlag(value) {
+    if (value === true || value === 1) return true;
+    return /^(true|1|ya|yes)$/i.test(String(value == null ? '' : value).trim());
+  }
+
+  function isFalsyFlag(value) {
+    if (value === false || value === 0) return true;
+    return /^(false|0|tidak|no)$/i.test(String(value == null ? '' : value).trim());
+  }
+
+  function extractRecordState(json) {
+    const layers = getObjectLayers(json);
+    const newKeys = ['is_new', 'isNew', 'baru', 'created', 'inserted', 'is_created', 'isCreated'];
+    const updateKeys = ['is_update', 'isUpdate', 'diperbarui', 'updated', 'is_updated', 'isUpdated', 'existing'];
+
+    for (const layer of layers) {
+      for (const key of newKeys) {
+        if (!Object.prototype.hasOwnProperty.call(layer, key)) continue;
+        const value = layer[key];
+        if (isTruthyFlag(value)) return 'Data baru';
+        if (isFalsyFlag(value)) return 'Data diperbarui';
+      }
+      for (const key of updateKeys) {
+        if (!Object.prototype.hasOwnProperty.call(layer, key)) continue;
+        const value = layer[key];
+        if (isTruthyFlag(value)) return 'Data diperbarui';
+        if (isFalsyFlag(value)) return 'Data baru';
+      }
+    }
+
+    const mode = firstValue(json, ['mode', 'tipe', 'type', 'record_mode', 'status_data']);
+    if (mode) {
+      const text = mode.toLowerCase();
+      if (/(diperbarui|diupdate|diubah|\bupdated?\b|\bexisting\b|\bedit\b)/.test(text)) return 'Data diperbarui';
+      if (/(^|[^a-z])(baru|new|created|create|insert|inserted|tambah|ditambahkan)([^a-z]|$)/.test(text)) return 'Data baru';
+    }
+
+    const messages = [];
+    for (const layer of layers) {
+      ['message', 'pesan', 'msg', 'info', 'status'].forEach((key) => {
+        if (typeof layer[key] === 'string' && layer[key].trim()) messages.push(layer[key].trim());
+      });
+    }
+    const joined = messages.join(' ').toLowerCase();
+    if (/(diperbarui|diupdate|diubah|\bupdated?\b|\bexisting\b)/.test(joined)) return 'Data diperbarui';
+    if (/(^|[^a-z])(baru|new|created|inserted|ditambahkan)([^a-z]|$)/.test(joined)) return 'Data baru';
+    return 'Data tersimpan';
+  }
+
+  /* ===== UI state ===== */
+  function readSavedEmail() {
+    try { return localStorage.getItem(EMAIL_STORAGE_KEY) || ''; } catch (_) { return ''; }
+  }
+
+  function persistEmail() {
+    const value = els.email.value.trim();
+    try {
+      if (value) localStorage.setItem(EMAIL_STORAGE_KEY, value);
+      else localStorage.removeItem(EMAIL_STORAGE_KEY);
+    } catch (_) { /* abaikan */ }
+  }
+
+  function showFormError(message) {
+    const text = String(message == null ? '' : message).trim();
+    if (!text) return;
+    els.formAlertText.textContent = text;
+    els.formAlert.hidden = false;
+    scrollToElement(els.formAlert);
+  }
+
+  function hideFormError() {
+    els.formAlert.hidden = true;
+    els.formAlertText.textContent = '';
+  }
+
+  function setSubmitting(loading) {
+    state.submitting = Boolean(loading);
+    els.submitBtn.classList.toggle('is-loading', state.submitting);
+    els.submitBtn.disabled = state.submitting;
+    els.submitBtn.setAttribute('aria-busy', String(state.submitting));
+    const loadingEl = els.submitBtn.querySelector('.btn-loading');
+    if (loadingEl) loadingEl.setAttribute('aria-hidden', state.submitting ? 'false' : 'true');
+  }
+
+  function getSelectedStatus() {
+    const checked = els.statusInputs.find((input) => input.checked);
+    return checked ? checked.value : '';
+  }
+
+  function setSelectedStatus(value) {
+    const target = String(value || '').trim();
+    els.statusInputs.forEach((input) => {
+      const isChecked = input.value === target;
+      input.checked = isChecked;
+      const card = input.closest('.status-card');
+      if (card) card.classList.toggle('is-active', isChecked);
+    });
+  }
+
+  function renderToday() {
+    els.todayDate.textContent = formatTanggalIndonesia(new Date());
+  }
+
+  function renderSuccess(json, submitted) {
+    const nama = extractNama(json, submitted.email);
+    const statusLabel = extractStatus(json, submitted.status);
+    const tanggalLabel = extractTanggalLabel(json);
+    const keterangan = extractRecordState(json);
+
+    els.successName.textContent = nama;
+    els.successNameDetail.textContent = nama;
+    els.successTanggal.textContent = tanggalLabel;
+    els.successStatus.textContent = statusLabel;
+    els.successStatus.className = `status-pill status-pill--${statusKey(statusLabel)}`;
+    els.successKeterangan.textContent = keterangan;
+
+    const serverMessage = getErrorMessage(json);
+    els.successMessage.textContent = serverMessage;
+    els.successMessage.hidden = !serverMessage;
+
+    els.formPanel.hidden = true;
+    els.successPanel.hidden = false;
+    els.successPanel.focus({ preventScroll: true });
+    if (typeof els.successPanel.scrollIntoView === 'function') {
+      els.successPanel.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (state.submitting) return;
+    hideFormError();
+
+    const emailRaw = els.email.value.trim();
+    const email = emailRaw.toLowerCase();
+    const status = getSelectedStatus();
+    const catatan = els.catatan.value.trim();
+
+    els.email.classList.remove('is-invalid');
+    els.statusGrid.classList.remove('has-error');
+
+    if (!emailRaw) {
+      els.email.classList.add('is-invalid');
+      showFormError('Email terdaftar wajib diisi.');
+      els.email.focus({ preventScroll: true });
+      return;
+    }
+    if (!isValidEmail(email)) {
+      els.email.classList.add('is-invalid');
+      showFormError('Format email belum benar. Contoh: nama@email.com.');
+      els.email.focus({ preventScroll: true });
+      return;
+    }
+    if (!status) {
+      els.statusGrid.classList.add('has-error');
+      showFormError('Pilih status kehadiran terlebih dahulu.');
+      return;
+    }
+
+    persistEmail();
+    setSubmitting(true);
+    try {
+      const json = await postAction({
+        action: 'submit_absen_public',
+        email,
+        status,
+        catatan
+      });
+      renderSuccess(json, { email, status });
+    } catch (err) {
+      showFormError(formatErrorMessage(err && err.message ? err.message : ''));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  function resetForm() {
+    els.form.reset();
+    setSelectedStatus('');
+    els.statusGrid.classList.remove('has-error');
+    els.email.classList.remove('is-invalid');
+    els.catatan.classList.remove('is-invalid');
+    els.email.value = readSavedEmail();
+    hideFormError();
+    els.successPanel.hidden = true;
+    els.formPanel.hidden = false;
+    state.submitting = false;
+    els.submitBtn.classList.remove('is-loading');
+    els.submitBtn.disabled = false;
+    els.submitBtn.setAttribute('aria-busy', 'false');
+    if (typeof els.formPanel.scrollIntoView === 'function') {
+      els.formPanel.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+    if (els.email.value) els.email.focus({ preventScroll: true });
+  }
+
+  /* ===== Event bindings & init ===== */
+  els.form.addEventListener('submit', handleSubmit);
+  els.resetBtn.addEventListener('click', resetForm);
+
+  els.email.value = readSavedEmail();
+  els.email.addEventListener('input', () => {
+    els.email.classList.remove('is-invalid');
+    persistEmail();
+    hideFormError();
+  });
+  els.email.addEventListener('blur', persistEmail);
+
+  els.statusInputs.forEach((input) => {
+    input.addEventListener('change', () => {
+      if (!input.checked) return;
+      setSelectedStatus(input.value);
+      els.statusGrid.classList.remove('has-error');
+      hideFormError();
+    });
+  });
+
+  renderToday();
+})();
+</script>
+</body>
+</html>
