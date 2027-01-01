@@ -423,17 +423,17 @@
   .hr-table input, .hr-table select { padding: 7px 9px; font-size: 12px; border-radius: 9px; background-color: rgba(15, 23, 42, .75); border-color: rgba(148, 163, 184, .22); width: 100%; min-width: 0; }
   .hr-table select { padding-right: 28px; background-position: right 9px center; background-size: 11px 11px; }
   .hr-table input[type="number"] { text-align: left; font-variant-numeric: tabular-nums; }
-  .hr-table .cell-id { width: 98px; }
+  .hr-table .cell-id { width: 80px; }
   .hr-table .cell-id input[readonly] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--slate-400); background: rgba(15, 23, 42, .35); border-color: rgba(148, 163, 184, .16); cursor: default; }
-  .hr-table .cell-upah { width: 128px; }
-  .hr-table .cell-hp { width: 140px; }
-  .hr-table .cell-email { width: 200px; }
+  .hr-table .cell-upah { width: 104px; }
+  .hr-table .cell-hp { width: 116px; }
+  .hr-table .cell-email { width: 250px; white-space: nowrap; }
   .absensi-form { margin-bottom: 18px; padding: 16px; background: rgba(8, 15, 30, .45); border: 1px solid rgba(148, 163, 184, .14); border-radius: 14px; }
   .absensi-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 14px; align-items: end; }
   .absensi-form-grid .form-field { min-width: 0; gap: 6px; }
   .absensi-form-grid .form-field > label { font-size: 11.5px; }
   .absensi-form-action .btn { width: 100%; min-height: 42px; }
-  .hr-table .cell-status { width: 108px; }
+  .hr-table .cell-status { width: 92px; }
   .hr-table .cell-action { width: 42px; }
   .hr-badge { display: inline-flex; align-items: center; padding: 3px 8px; font-size: 10.5px; font-weight: 600; border-radius: 999px; white-space: nowrap; }
   .hr-badge--aktif { color: #86efac; background: rgba(34, 197, 94, .12); border: 1px solid rgba(34, 197, 94, .3); }
@@ -590,7 +590,7 @@
 
   /* ===== Toasts ===== */
   .toast-container {
-    position: fixed; top: 18px; right: 18px; z-index: 1000;
+    position: fixed; top: 18px; right: 18px; z-index: 1300;
     display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
     width: min(390px, calc(100vw - 32px)); pointer-events: none;
   }
@@ -683,6 +683,152 @@
     outline-offset: 2px;
   }
 
+  /* ===== Data Pegawai (daftar read-only) ===== */
+  .pegawai-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pegawai-id {
+    display: inline-block; padding: 3px 7px; border-radius: 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px; color: var(--slate-300); white-space: nowrap;
+    background: rgba(148, 163, 184, .08); border: 1px solid rgba(148, 163, 184, .16);
+  }
+  .pegawai-nama { color: #f8fafc; font-weight: 600; }
+  .pegawai-email { color: var(--slate-300); white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+  .pegawai-dash { color: var(--slate-500); }
+  .pegawai-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .pegawai-actions .btn { min-height: 34px; padding: 7px 9px; font-size: 11.5px; border-radius: 9px; }
+  .pegawai-actions .btn .icon { font-size: 14px; }
+  .hr-table--pegawai thead th:last-child { text-align: right; padding-right: 10px; }
+  .hr-table--pegawai .cell-nama { width: auto; }
+  .hr-table--pegawai .cell-email { width: 250px; min-width: 240px; white-space: nowrap; overflow-wrap: normal; }
+  .hr-table--pegawai .cell-actions {
+    width: 1%; padding-left: 12px; padding-right: 10px;
+    text-align: right; white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .pegawai-table-wrap { overflow-x: visible; }
+    .hr-table--pegawai { display: block; min-width: 0; }
+    .hr-table--pegawai thead { display: none; }
+    .hr-table--pegawai tbody { display: flex; flex-direction: column; gap: 12px; }
+    .hr-table--pegawai tbody tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "id status"
+        "nama nama"
+        "posisi upah"
+        "hp hp"
+        "email email"
+        "actions actions";
+      gap: 11px 14px; padding: 14px;
+      background: rgba(8, 15, 30, .55);
+      border: 1px solid rgba(148, 163, 184, .16);
+      border-radius: 14px;
+    }
+    .hr-table--pegawai tbody tr:hover { background: rgba(8, 15, 30, .55); }
+    .hr-table.hr-table--pegawai tbody td {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      min-width: 0; width: auto; padding: 0; border: 0;
+      text-align: left; white-space: normal; font-size: 12.5px;
+    }
+    .hr-table.hr-table--pegawai tbody td::before {
+      content: attr(data-label);
+      font-size: 10px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase;
+      color: var(--slate-500);
+    }
+    .hr-table--pegawai .cell-id { grid-area: id; }
+    .hr-table--pegawai .cell-nama { grid-area: nama; }
+    .hr-table--pegawai .cell-posisi { grid-area: posisi; }
+    .hr-table--pegawai .cell-upah { grid-area: upah; padding-right: 0; white-space: normal; }
+    .hr-table--pegawai .cell-hp { grid-area: hp; }
+    .hr-table--pegawai .cell-email { grid-area: email; min-width: 0; white-space: normal; }
+    .hr-table--pegawai .pegawai-email { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .hr-table--pegawai .cell-status { grid-area: status; }
+    .hr-table.hr-table--pegawai .cell-actions {
+      grid-area: actions; padding-top: 11px;
+      border-top: 1px solid rgba(148, 163, 184, .12);
+    }
+    .hr-table--pegawai .pegawai-actions { width: 100%; justify-content: stretch; }
+    .hr-table--pegawai .pegawai-actions .btn { flex: 1 1 0; min-height: 40px; font-size: 12.5px; }
+  }
+  @media (max-width: 520px) {
+    .hr-table--pegawai tbody tr {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "id" "nama" "posisi" "upah" "hp" "email" "status" "actions";
+    }
+  }
+
+  /* ===== Modal Pegawai ===== */
+  body.modal-open { overflow: hidden; }
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 1050;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; overflow-y: auto;
+    background: rgba(2, 6, 23, .72);
+    backdrop-filter: blur(4px);
+    animation: modalFade .18s ease;
+  }
+  .modal-backdrop[hidden] { display: none; }
+  @keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
+  .modal-panel {
+    width: 100%; max-width: 660px; max-height: calc(100vh - 40px);
+    overflow-y: auto; padding: 24px;
+    background: linear-gradient(180deg, rgba(30, 41, 59, .97) 0%, rgba(15, 23, 42, .99) 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, .55);
+    animation: modalPop .22s cubic-bezier(.2, .8, .2, 1);
+  }
+  @keyframes modalPop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+  .modal-head-main { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+  .modal-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: 0 0 40px; width: 40px; height: 40px;
+    color: var(--gold-400); background: rgba(245, 158, 11, .1);
+    border: 1px solid rgba(245, 158, 11, .26); border-radius: 12px;
+  }
+  .modal-icon .icon { font-size: 19px; }
+  .modal-head-text { min-width: 0; }
+  .modal-head-text .eyebrow { margin-bottom: 3px; font-size: 10px; }
+  .modal-head-text h2 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 700; color: #ffffff; letter-spacing: -.2px; }
+  .modal-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: none; width: 36px; height: 36px; padding: 0;
+    color: var(--slate-400); background: rgba(148, 163, 184, .07);
+    border: 1px solid var(--border); border-radius: 10px;
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+  }
+  .modal-close:hover { color: #fff; background: rgba(148, 163, 184, .16); border-color: var(--border-strong); }
+  .modal-close:focus-visible { outline: 2px solid rgba(251, 191, 36, .55); outline-offset: 2px; }
+  .modal-close .icon { font-size: 17px; }
+  .modal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 14px; }
+  .modal-grid .form-field { min-width: 0; }
+  .modal-grid .form-field > label { font-size: 12px; }
+  .modal-field-full { grid-column: 1 / -1; }
+  .modal-form input[readonly] {
+    color: var(--slate-400); background: rgba(15, 23, 42, .45);
+    border-color: rgba(148, 163, 184, .16); cursor: default;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+  }
+  .modal-form .field-hint { margin-top: -2px; }
+  .modal-actions {
+    display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+    margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border);
+  }
+  @media (max-width: 640px) {
+    .modal-backdrop { align-items: flex-end; padding: 0; }
+    .modal-panel {
+      max-width: none; max-height: calc(100vh - 24px);
+      padding: 20px 16px 22px;
+      border-radius: 20px 20px 0 0;
+    }
+    .modal-grid { grid-template-columns: minmax(0, 1fr); }
+    .modal-actions { flex-direction: column-reverse; align-items: stretch; }
+    .modal-actions .btn { width: 100%; }
+  }
+
   /* ===== Responsive ===== */
   @media (max-width: 1100px) {
     .editor-grid { grid-template-columns: minmax(0, 1fr); }
@@ -750,6 +896,7 @@
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></symbol>
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
   <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></symbol>
@@ -1106,23 +1253,17 @@
               <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Tambah Pegawai
             </button>
           </div>
-          <div class="hr-table-wrap">
+          <div class="hr-table-wrap pegawai-table-wrap">
             <table class="hr-table hr-table--pegawai">
               <thead>
                 <tr>
-                  <th>ID</th><th>Nama</th><th>Posisi</th><th>Upah Harian</th><th>No. HP</th><th>Email</th><th>Status</th><th></th>
+                  <th>ID</th><th>Nama</th><th>Posisi</th><th>Upah Harian</th><th>No. HP</th><th>Email</th><th>Status</th><th>Aksi</th>
                 </tr>
               </thead>
               <tbody id="pegawaiRows"></tbody>
             </table>
           </div>
           <div id="pegawaiEmpty" class="hr-empty" hidden>Belum ada data pegawai. Klik <strong>Tambah Pegawai</strong> untuk menambahkan.</div>
-          <div class="hr-actions">
-            <button id="savePegawaiBtn" type="button" class="btn btn-primary">
-              <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Simpan Pegawai</span>
-              <span class="btn-loading"><span class="spinner spinner-sm" aria-hidden="true"></span> Menyimpan...</span>
-            </button>
-          </div>
         </div>
 
         <!-- Sub-tab: Absensi Harian -->
@@ -1315,6 +1456,69 @@
   </div>
 </div>
 
+<!-- ===== Modal Tambah / Edit Pegawai ===== -->
+<div id="pegawaiModal" class="modal-backdrop" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pegawaiModalTitle">
+    <div class="modal-head">
+      <div class="modal-head-main">
+        <div class="modal-icon" aria-hidden="true"><svg class="icon"><use href="#i-user"></use></svg></div>
+        <div class="modal-head-text">
+          <p class="eyebrow">Data Pegawai</p>
+          <h2 id="pegawaiModalTitle">Tambah Pegawai</h2>
+        </div>
+      </div>
+      <button id="pegawaiModalClose" type="button" class="modal-close" aria-label="Tutup modal">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+
+    <form id="pegawaiModalForm" class="modal-form" novalidate>
+      <div class="modal-grid">
+        <div class="form-field">
+          <label for="pegawaiFormId">ID Pegawai</label>
+          <input id="pegawaiFormId" name="id" type="text" readonly aria-readonly="true" placeholder="PGW-001">
+          <p class="field-hint">ID diisi otomatis oleh sistem.</p>
+        </div>
+        <div class="form-field">
+          <label for="pegawaiFormStatus">Status</label>
+          <select id="pegawaiFormStatus" name="status">
+            <option value="Aktif">Aktif</option>
+            <option value="Nonaktif">Nonaktif</option>
+          </select>
+        </div>
+        <div class="form-field modal-field-full">
+          <label for="pegawaiFormNama">Nama Pegawai <span class="req">*</span></label>
+          <input id="pegawaiFormNama" name="nama" type="text" required autocomplete="name" placeholder="Nama lengkap pegawai">
+        </div>
+        <div class="form-field">
+          <label for="pegawaiFormPosisi">Posisi</label>
+          <input id="pegawaiFormPosisi" name="posisi" type="text" placeholder="Contoh: Welder / Operator">
+        </div>
+        <div class="form-field">
+          <label for="pegawaiFormUpah">Upah Harian</label>
+          <input id="pegawaiFormUpah" name="upah_harian" type="number" min="0" step="1000" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="form-field">
+          <label for="pegawaiFormHp">No. HP</label>
+          <input id="pegawaiFormHp" name="no_hp" type="text" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">
+        </div>
+        <div class="form-field">
+          <label for="pegawaiFormEmail">Email</label>
+          <input id="pegawaiFormEmail" name="email" type="email" autocomplete="email" placeholder="nama@gmail.com">
+          <p class="field-hint">Untuk login/absen pegawai di halaman Absensi.</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="pegawaiModalCancel" type="button" class="btn btn-ghost">Batal</button>
+        <button id="pegawaiModalSave" type="submit" class="btn btn-primary">
+          <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Simpan Pegawai</span>
+          <span class="btn-loading"><span class="spinner spinner-sm" aria-hidden="true"></span> Menyimpan...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
 (() => {
   'use strict';
@@ -1369,6 +1573,7 @@
     savingHr: false,
     hrLoading: false,
     hrLoaded: false,
+    pegawaiModal: { open: false, mode: 'add', index: -1, lastFocus: null },
     hr: {
       pegawai: [],
       absensi: [],
@@ -1435,7 +1640,19 @@
     addPegawaiBtn: $('addPegawaiBtn'),
     pegawaiRows: $('pegawaiRows'),
     pegawaiEmpty: $('pegawaiEmpty'),
-    savePegawaiBtn: $('savePegawaiBtn'),
+    pegawaiModal: $('pegawaiModal'),
+    pegawaiModalTitle: $('pegawaiModalTitle'),
+    pegawaiModalClose: $('pegawaiModalClose'),
+    pegawaiModalCancel: $('pegawaiModalCancel'),
+    pegawaiModalForm: $('pegawaiModalForm'),
+    pegawaiModalSave: $('pegawaiModalSave'),
+    pegawaiFormId: $('pegawaiFormId'),
+    pegawaiFormStatus: $('pegawaiFormStatus'),
+    pegawaiFormNama: $('pegawaiFormNama'),
+    pegawaiFormPosisi: $('pegawaiFormPosisi'),
+    pegawaiFormUpah: $('pegawaiFormUpah'),
+    pegawaiFormHp: $('pegawaiFormHp'),
+    pegawaiFormEmail: $('pegawaiFormEmail'),
     absensiForm: $('absensiForm'),
     absensiTanggal: $('absensiTanggal'),
     absensiPegawai: $('absensiPegawai'),
@@ -2731,6 +2948,7 @@
   }
 
   function resetHrUI() {
+    if (state.pegawaiModal.open) closePegawaiModal(true);
     state.hr = { pegawai: [], absensi: [], kasbon: [], pembayaran: [] };
     state.hrLoaded = false;
     if (els.pegawaiRows) els.pegawaiRows.innerHTML = '';
@@ -2801,24 +3019,40 @@
     if (!tbody) return;
     tbody.innerHTML = '';
 
+    const esc = escapeAttr;
     state.hr.pegawai.forEach((p, index) => {
       const tr = document.createElement('tr');
       tr.dataset.index = String(index);
 
+      const idText = String(p.id == null ? '' : p.id).trim();
+      const namaText = String(p.nama == null ? '' : p.nama).trim();
+      const posisiText = String(p.posisi == null ? '' : p.posisi).trim();
+      const hpText = String(p.no_hp == null ? '' : p.no_hp).trim();
+      const emailText = String(p.email == null ? '' : p.email).trim();
+      const labelName = namaText || idText || 'pegawai';
+
       const cells = [
-        { cls: 'cell-id', html: `<input data-field="id" type="text" value="${escapeAttr(p.id)}" placeholder="ID" aria-label="ID pegawai" readonly title="ID diisi otomatis oleh sistem">` },
-        { html: `<input data-field="nama" type="text" value="${escapeAttr(p.nama)}" placeholder="Nama pegawai" aria-label="Nama pegawai">` },
-        { html: `<input data-field="posisi" type="text" value="${escapeAttr(p.posisi)}" placeholder="Posisi" aria-label="Posisi pegawai">` },
-        { cls: 'cell-upah', html: `<input data-field="upah_harian" type="number" min="0" step="1000" value="${p.upah_harian || ''}" placeholder="0" aria-label="Upah harian">` },
-        { cls: 'cell-hp', html: `<input data-field="no_hp" type="text" value="${escapeAttr(p.no_hp)}" placeholder="08xxxxxxxxxx" aria-label="Nomor HP">` },
-        { cls: 'cell-email', html: `<input data-field="email" type="email" value="${escapeAttr(p.email)}" placeholder="nama@gmail.com" autocomplete="email" aria-label="Email pegawai">` },
-        { cls: 'cell-status', html: `<select data-field="status" aria-label="Status pegawai"><option value="Aktif"${p.status ? ' selected' : ''}>Aktif</option><option value="Nonaktif"${p.status ? '' : ' selected'}>Nonaktif</option></select>` },
-        { cls: 'cell-actions', html: `<button type="button" class="row-delete" data-action="delete-pegawai" aria-label="Hapus pegawai"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>` }
+        { cls: 'cell-id', label: 'ID', html: idText ? `<span class="pegawai-id">${esc(idText)}</span>` : '<span class="pegawai-dash">-</span>' },
+        { cls: 'cell-nama', label: 'Nama', html: namaText ? `<span class="pegawai-nama">${esc(namaText)}</span>` : '<span class="pegawai-dash">-</span>' },
+        { cls: 'cell-posisi', label: 'Posisi', html: posisiText ? `<span>${esc(posisiText)}</span>` : '<span class="pegawai-dash">-</span>' },
+        { cls: 'cell-upah num', label: 'Upah Harian', html: `<span>${formatRupiah(p.upah_harian)}</span>` },
+        { cls: 'cell-hp', label: 'No. HP', html: hpText ? `<span>${esc(hpText)}</span>` : '<span class="pegawai-dash">-</span>' },
+        { cls: 'cell-email', label: 'Email', html: emailText ? `<span class="pegawai-email">${esc(emailText)}</span>` : '<span class="pegawai-dash">-</span>' },
+        { cls: 'cell-status', label: 'Status', html: `<span class="hr-badge ${p.status ? 'hr-badge--aktif' : 'hr-badge--nonaktif'}">${p.status ? 'Aktif' : 'Nonaktif'}</span>` },
+        {
+          cls: 'cell-actions',
+          label: 'Aksi',
+          html: `<div class="pegawai-actions">
+            <button type="button" class="btn btn-outline-gold btn-sm" data-action="edit-pegawai" aria-label="Edit pegawai ${esc(labelName)}"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg> Edit</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" data-action="delete-pegawai" aria-label="Hapus pegawai ${esc(labelName)}"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg> Hapus</button>
+          </div>`
+        }
       ];
 
       cells.forEach((cell) => {
         const td = document.createElement('td');
-        if (cell.cls) td.className = cell.cls;
+        td.className = cell.cls;
+        td.dataset.label = cell.label;
         td.innerHTML = cell.html;
         tr.appendChild(td);
       });
@@ -2837,79 +3071,142 @@
       .replace(/>/g, '&gt;');
   }
 
-  function collectPegawaiFromTable() {
-    const rows = Array.from(els.pegawaiRows.querySelectorAll('tr'));
-    return rows.map((tr) => {
-      const get = (field) => {
-        const input = tr.querySelector(`[data-field="${field}"]`);
-        return input ? String(input.value || '').trim() : '';
-      };
-      return {
-        id: get('id'),
-        nama: get('nama'),
-        posisi: get('posisi'),
-        upah_harian: toNumber(get('upah_harian')),
-        no_hp: get('no_hp'),
-        email: get('email').toLowerCase(),
-        status: get('status') === 'Nonaktif' ? 'Nonaktif' : 'Aktif'
-      };
-    });
+  function buildPegawaiPayload(list) {
+    const source = Array.isArray(list) ? list : state.hr.pegawai;
+    return source.map((p) => ({
+      id: String(p && p.id != null ? p.id : '').trim(),
+      nama: String(p && p.nama != null ? p.nama : '').trim(),
+      posisi: String(p && p.posisi != null ? p.posisi : '').trim(),
+      upah_harian: toNumber(p ? p.upah_harian : 0),
+      no_hp: String(p && p.no_hp != null ? p.no_hp : '').trim(),
+      email: String(p && p.email != null ? p.email : '').trim().toLowerCase(),
+      status: p && p.status ? 'Aktif' : 'Nonaktif'
+    }));
   }
 
-  function addPegawaiRow() {
-    state.hr.pegawai.push({ id: nextPegawaiId(), nama: '', posisi: '', upah_harian: 0, no_hp: '', email: '', status: true });
-    renderPegawaiTable();
-    const rows = els.pegawaiRows.querySelectorAll('tr');
-    const last = rows[rows.length - 1];
-    if (last) {
-      const input = last.querySelector('[data-field="nama"]');
-      if (input) input.focus();
+  function openPegawaiModal(mode, index) {
+    if (state.savingHr) return;
+    if (!els.pegawaiModal) return;
+
+    const isEdit = mode === 'edit';
+    let target = null;
+    if (isEdit) {
+      const idx = Number(index);
+      if (!Number.isInteger(idx) || idx < 0 || idx >= state.hr.pegawai.length) return;
+      target = state.hr.pegawai[idx];
+      state.pegawaiModal.index = idx;
+    } else {
+      state.pegawaiModal.index = -1;
+    }
+
+    state.pegawaiModal.mode = isEdit ? 'edit' : 'add';
+    state.pegawaiModal.lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    els.pegawaiModalTitle.textContent = isEdit ? 'Edit Pegawai' : 'Tambah Pegawai';
+    els.pegawaiFormId.value = isEdit ? String(target.id || '') : nextPegawaiId();
+    els.pegawaiFormNama.value = isEdit ? String(target.nama || '') : '';
+    els.pegawaiFormPosisi.value = isEdit ? String(target.posisi || '') : '';
+    els.pegawaiFormUpah.value = isEdit && Number(target.upah_harian) ? String(target.upah_harian) : '';
+    els.pegawaiFormHp.value = isEdit ? String(target.no_hp || '') : '';
+    els.pegawaiFormEmail.value = isEdit ? String(target.email || '') : '';
+    els.pegawaiFormStatus.value = isEdit && !target.status ? 'Nonaktif' : 'Aktif';
+
+    [els.pegawaiFormNama, els.pegawaiFormPosisi, els.pegawaiFormUpah, els.pegawaiFormHp, els.pegawaiFormEmail].forEach((input) => {
+      if (input) input.classList.remove('is-invalid');
+    });
+
+    state.pegawaiModal.open = true;
+    els.pegawaiModal.hidden = false;
+    document.body.classList.add('modal-open');
+    els.pegawaiFormNama.focus();
+  }
+
+  function closePegawaiModal(force = false) {
+    if (!els.pegawaiModal || els.pegawaiModal.hidden) return;
+    if (!force && state.savingHr) return;
+
+    els.pegawaiModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    state.pegawaiModal.open = false;
+
+    const lastFocus = state.pegawaiModal.lastFocus;
+    state.pegawaiModal.lastFocus = null;
+    if (lastFocus && typeof lastFocus.focus === 'function' && document.contains(lastFocus)) {
+      lastFocus.focus();
     }
   }
 
-  async function handleSavePegawai() {
+  async function handleSavePegawai(event) {
+    if (event) event.preventDefault();
     if (state.savingHr) return;
     if (!state.token) {
       clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
       return;
     }
 
-    const pegawai = collectPegawaiFromTable();
-    pegawai.forEach((p, index) => {
-      if (p.id) return;
-      p.id = nextPegawaiId();
-      const stateRow = state.hr.pegawai[index];
-      if (stateRow) stateRow.id = p.id;
-      const input = els.pegawaiRows.querySelector(`tr[data-index="${index}"] [data-field="id"]`);
-      if (input) input.value = p.id;
-    });
-    const invalidIndex = pegawai.findIndex((p) => !p.nama);
-    if (invalidIndex !== -1) {
-      const row = els.pegawaiRows.querySelector(`tr[data-index="${invalidIndex}"] [data-field="nama"]`);
-      if (row) row.focus();
+    const nama = String(els.pegawaiFormNama.value || '').trim();
+    els.pegawaiFormNama.classList.toggle('is-invalid', !nama);
+    if (!nama) {
+      els.pegawaiFormNama.focus();
       showToast('Nama pegawai wajib diisi.', 'error');
       return;
     }
 
+    const mode = state.pegawaiModal.mode;
+    const index = Number(state.pegawaiModal.index);
+    const existing = mode === 'edit' && Number.isInteger(index) ? state.hr.pegawai[index] : null;
+    const id = String(els.pegawaiFormId.value || '').trim() || (existing && existing.id) || nextPegawaiId();
+
+    const item = {
+      id,
+      nama,
+      posisi: String(els.pegawaiFormPosisi.value || '').trim(),
+      upah_harian: toNumber(els.pegawaiFormUpah.value),
+      no_hp: String(els.pegawaiFormHp.value || '').trim(),
+      email: String(els.pegawaiFormEmail.value || '').trim().toLowerCase(),
+      status: els.pegawaiFormStatus.value !== 'Nonaktif'
+    };
+
+    const previous = state.hr.pegawai.slice();
+    if (existing) {
+      state.hr.pegawai[index] = item;
+    } else {
+      state.hr.pegawai.push(item);
+    }
+
     state.savingHr = true;
-    setButtonLoading(els.savePegawaiBtn, true);
+    setButtonLoading(els.pegawaiModalSave, true);
     try {
-      await postAction({ action: 'save_pegawai', token: state.token, pegawai });
+      await postAction({ action: 'save_pegawai', token: state.token, pegawai: buildPegawaiPayload(state.hr.pegawai) });
+      closePegawaiModal(true);
       showToast('Data pegawai berhasil disimpan.', 'success');
+      renderPegawaiTable();
       await loadHrData(false);
     } catch (err) {
+      state.hr.pegawai = previous;
+      renderPegawaiTable();
       if (isAuthError(err)) {
+        closePegawaiModal(true);
         clearSession(err.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
         return;
       }
       showToast(`Gagal menyimpan data pegawai: ${err.message || 'Kesalahan tidak diketahui.'}`, 'error');
     } finally {
       state.savingHr = false;
-      setButtonLoading(els.savePegawaiBtn, false);
+      setButtonLoading(els.pegawaiModalSave, false);
     }
   }
 
   async function handlePegawaiTableClick(event) {
+    const editBtn = event.target.closest('[data-action="edit-pegawai"]');
+    if (editBtn) {
+      if (state.savingHr) return;
+      const editRow = editBtn.closest('tr');
+      const editIndex = Number(editRow ? editRow.dataset.index : editBtn.dataset.index);
+      if (Number.isInteger(editIndex)) openPegawaiModal('edit', editIndex);
+      return;
+    }
+
     const btn = event.target.closest('[data-action="delete-pegawai"]');
     if (!btn) return;
     const tr = btn.closest('tr');
@@ -2917,17 +3214,6 @@
     if (state.savingHr) return;
     const index = Number(tr.dataset.index);
     if (!Number.isInteger(index) || index < 0 || index >= state.hr.pegawai.length) return;
-
-    // Sinkronkan perubahan input tabel ke state sebelum menghapus.
-    state.hr.pegawai = collectPegawaiFromTable().map((p) => ({
-      id: p.id,
-      nama: p.nama,
-      posisi: p.posisi,
-      upah_harian: p.upah_harian,
-      no_hp: p.no_hp,
-      email: p.email,
-      status: p.status === 'Aktif'
-    }));
 
     const target = state.hr.pegawai[index];
     const nama = (target && (target.nama || target.id)) || 'Pegawai';
@@ -2944,26 +3230,18 @@
       return;
     }
 
+    const previous = state.hr.pegawai.slice();
     state.hr.pegawai.splice(index, 1);
     renderPegawaiTable();
 
-    const pegawai = state.hr.pegawai.map((p) => ({
-      id: p.id,
-      nama: p.nama,
-      posisi: p.posisi,
-      upah_harian: p.upah_harian,
-      no_hp: p.no_hp,
-      email: p.email,
-      status: p.status ? 'Aktif' : 'Nonaktif'
-    }));
-
     state.savingHr = true;
-    setButtonLoading(els.savePegawaiBtn, true);
     try {
-      await postAction({ action: 'save_pegawai', token: state.token, pegawai });
+      await postAction({ action: 'save_pegawai', token: state.token, pegawai: buildPegawaiPayload(state.hr.pegawai) });
       showToast('Data pegawai berhasil dihapus.', 'success');
       await loadHrData(false);
     } catch (err) {
+      state.hr.pegawai = previous;
+      renderPegawaiTable();
       if (isAuthError(err)) {
         clearSession(err.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
         return;
@@ -2972,7 +3250,6 @@
       await loadHrData(false);
     } finally {
       state.savingHr = false;
-      setButtonLoading(els.savePegawaiBtn, false);
     }
   }
 
@@ -3830,7 +4107,12 @@
     els.sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
   }
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && els.sidebar && els.sidebar.classList.contains('is-open')) {
+    if (event.key !== 'Escape') return;
+    if (state.pegawaiModal && state.pegawaiModal.open) {
+      closePegawaiModal();
+      return;
+    }
+    if (els.sidebar && els.sidebar.classList.contains('is-open')) {
       setSidebarOpen(false);
     }
   });
@@ -3882,9 +4164,26 @@
   });
 
   els.hrRefreshBtn.addEventListener('click', () => loadHrData(true));
-  els.addPegawaiBtn.addEventListener('click', addPegawaiRow);
+  els.addPegawaiBtn.addEventListener('click', () => openPegawaiModal('add'));
   els.pegawaiRows.addEventListener('click', handlePegawaiTableClick);
-  els.savePegawaiBtn.addEventListener('click', handleSavePegawai);
+  if (els.pegawaiModalForm) {
+    els.pegawaiModalForm.addEventListener('submit', handleSavePegawai);
+  }
+  if (els.pegawaiModalClose) {
+    els.pegawaiModalClose.addEventListener('click', () => closePegawaiModal());
+  }
+  if (els.pegawaiModalCancel) {
+    els.pegawaiModalCancel.addEventListener('click', () => closePegawaiModal());
+  }
+  if (els.pegawaiModal) {
+    els.pegawaiModal.addEventListener('click', (event) => {
+      if (event.target === els.pegawaiModal) closePegawaiModal();
+    });
+  }
+  [els.pegawaiFormNama, els.pegawaiFormPosisi, els.pegawaiFormUpah, els.pegawaiFormHp, els.pegawaiFormEmail].forEach((input) => {
+    if (!input) return;
+    input.addEventListener('input', () => input.classList.remove('is-invalid'));
+  });
 
   els.absensiForm.addEventListener('submit', handleSaveAbsensi);
   els.absensiTanggal.addEventListener('change', () => {
