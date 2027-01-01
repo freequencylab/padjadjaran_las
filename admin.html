@@ -2085,7 +2085,7 @@
       action: 'update_settings',
       token: state.token,
       jam_buka: [els.hariBuka.value.trim(), els.jamOperasional.value.trim()].filter(Boolean).join('\n'),
-      whatsapp: els.whatsapp.value.trim(),
+      whatsapp: formatWaNumber(els.whatsapp.value),
       alamat: els.alamat.value.trim(),
       tarif_lembur_per_jam: tarifNum
     }, statPayload);
@@ -3192,7 +3192,7 @@
       slipBtn.type = 'button';
       slipBtn.className = 'hr-link-btn';
       slipBtn.innerHTML = '<svg class="icon" style="font-size:12px" aria-hidden="true"><use href="#i-chat"></use></svg> Kirim Slip WA';
-      if (!noHp) {
+      if (!formatWaNumber(noHp)) {
         slipBtn.disabled = true;
         slipBtn.title = 'Nomor HP pegawai belum tersedia.';
       } else {
@@ -3207,10 +3207,31 @@
     els.pembayaranEmpty.hidden = list.length !== 0;
   }
 
+  /**
+   * Normalisasi nomor WhatsApp ke format internasional Indonesia tanpa "+".
+   * Semua pembuatan URL wa.me wajib memakai fungsi ini.
+   */
+  function formatWaNumber(raw) {
+    let d = String(raw == null ? '' : raw).replace(/\D/g, '');
+    if (!d) return '';
+    if (d.startsWith('62')) return d;
+    if (d.startsWith('0')) return '62' + d.slice(1);
+    if (d.startsWith('8')) return '62' + d;
+
+    // Fallback untuk awalan tak dikenal (mis. salah ketik kode negara 91):
+    // ambil bagian yang menyerupai nomor seluler Indonesia (awal 8, 9-12 digit).
+    const match = d.match(/(8\d{8,11})$/);
+    if (match) return '62' + match[1];
+
+    // Fallback terakhir: batasi panjang dan paksa awalan kode negara 62.
+    d = d.slice(-12);
+    if (d.startsWith('0')) return '62' + d.slice(1);
+    if (d.startsWith('8')) return '62' + d;
+    return '62' + d;
+  }
+
   function kirimSlipWa(item, nama, noHp) {
-    let digits = String(noHp || '').replace(/\D+/g, '');
-    if (digits.startsWith('0')) digits = '62' + digits.slice(1);
-    else if (digits.startsWith('8')) digits = '62' + digits;
+    const digits = formatWaNumber(noHp);
     if (!digits) {
       showToast('Nomor HP pegawai tidak valid.', 'error');
       return;
