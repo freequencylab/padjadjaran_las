@@ -1762,6 +1762,11 @@
       'success', 'message', 'status', 'action', 'token', 'role', 'username',
       'layanan', 'services', 'daftar_layanan', 'data'
     ]);
+    const settingsContainers = [
+      root.settings, dataObj.settings,
+      root.pengaturan, dataObj.pengaturan,
+      root.pengaturan_umum, dataObj.pengaturan_umum
+    ];
     const extraSources = [
       dataObj,
       root.settings, dataObj.settings,
@@ -1771,10 +1776,15 @@
     const extraSettings = {};
     for (const src of extraSources) {
       if (!src || typeof src !== 'object' || Array.isArray(src)) continue;
+      const isSettingsContainer = settingsContainers.includes(src);
       Object.keys(src).forEach((key) => {
         const value = src[key];
-        if (managedSettingKeys.has(key) || ignoredExtraKeys.has(key)) return;
-        if (value === undefined || value === null || typeof value === 'object') return;
+        if (ignoredExtraKeys.has(key)) return;
+        // Key terkelola dari objek settings tetap disimpan sebagai basis agar
+        // key lain tidak hilang saat payload digabung; key flat non-settings diabaikan.
+        if (!isSettingsContainer && managedSettingKeys.has(key)) return;
+        if (value === undefined || value === null) return;
+        if (typeof value === 'object' && !isSettingsContainer) return;
         extraSettings[key] = value;
       });
     }
@@ -2266,14 +2276,19 @@
       return null;
     }
 
-    return Object.assign({}, state.settingsExtra, {
-      action: 'update_settings',
-      token: state.token,
+    // Gabungkan dengan settings yang sudah dimuat agar key lain tidak tertimpa/hilang.
+    const settings = Object.assign({}, state.settingsExtra, {
       jam_buka: [els.hariBuka.value.trim(), els.jamOperasional.value.trim()].filter(Boolean).join('\n'),
       whatsapp: formatWaNumber(els.whatsapp.value),
       alamat: els.alamat.value.trim(),
       tarif_lembur_per_jam: tarifNum
     }, statPayload);
+
+    return {
+      action: 'update_settings',
+      token: state.token,
+      settings
+    };
   }
 
   async function submitSettingsUpdate(payload, button, successMessage, failPrefix) {
