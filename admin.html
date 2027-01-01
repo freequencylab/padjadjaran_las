@@ -416,6 +416,9 @@
   .hr-link-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--gold-300); background: rgba(245, 158, 11, .1); border: 1px solid rgba(245, 158, 11, .3); border-radius: 8px; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color .16s ease, color .16s ease; }
   .hr-link-btn:hover { color: #fffbea; background: rgba(245, 158, 11, .22); }
   .hr-link-btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .hr-table--kasbon { min-width: 780px; }
+  .kasbon-bukti-actions { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .kasbon-bukti-actions .hr-link-btn { padding: 5px 8px; }
   .hr-note { margin: 0 0 14px; font-size: 12px; color: var(--slate-400); }
   @media (max-width: 640px) {
     .hr-actions { flex-direction: column-reverse; align-items: stretch; }
@@ -1060,10 +1063,10 @@
 
           <h3 class="hr-section-title">Daftar Kasbon</h3>
           <div class="hr-table-wrap">
-            <table class="hr-table">
+            <table class="hr-table hr-table--kasbon">
               <thead>
                 <tr>
-                  <th>Tanggal</th><th>Pegawai</th><th>Keterangan</th><th>Jumlah</th><th>Status</th><th></th>
+                  <th>Tanggal</th><th>Pegawai</th><th>Keterangan</th><th>Jumlah</th><th>Status</th><th>Bukti</th>
                 </tr>
               </thead>
               <tbody id="kasbonRows"></tbody>
@@ -2968,6 +2971,139 @@
     });
   }
 
+  function cetakTandaTerimaKasbon(k) {
+    const pegawai = pegawaiById(k.pegawai_id);
+    const nama = k.nama_pegawai || pegawaiLabel(pegawai);
+    const nomor = k.id ? String(k.id).trim() : '';
+    const tanggal = formatTanggal(k.tanggal);
+    const keterangan = k.keterangan || '-';
+    const jumlah = formatRupiah(k.jumlah);
+    const status = k.lunas ? 'Lunas' : 'Belum Lunas';
+    const esc = escapeAttr;
+    const refRow = nomor
+      ? `<tr><th>No. Referensi</th><td>${esc(nomor)}</td></tr>`
+      : '';
+
+    const html = `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanda Terima Kasbon - ${esc(nama)}</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: #0f172a; background: #e5e7eb;
+  }
+  .receipt {
+    width: 100%; max-width: 720px; margin: 0 auto;
+    background: #ffffff; padding: 36px 40px 32px;
+    border: 1px solid #cbd5e1; border-top: 6px solid #d4a017;
+  }
+  .kop { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 14px; margin-bottom: 20px; }
+  .kop h1 { margin: 0; font-size: 26px; letter-spacing: 2px; color: #0f172a; }
+  .kop p { margin: 4px 0 0; font-size: 12px; color: #475569; letter-spacing: .4px; }
+  .judul { margin: 0 0 18px; text-align: center; font-size: 17px; letter-spacing: 1.2px; color: #0f172a; }
+  table.meta { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 13.5px; }
+  table.meta th { width: 190px; text-align: left; font-weight: 600; color: #334155; padding: 8px 0; vertical-align: top; }
+  table.meta td { padding: 8px 0; border-bottom: 1px solid #e2e8f0; color: #0f172a; }
+  .statement { font-size: 13.5px; line-height: 1.75; margin: 16px 0 26px; color: #1e293b; }
+  .status { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid #cbd5e1; color: #334155; }
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; text-align: center; font-size: 13px; }
+  .sign .role { color: #475569; margin-bottom: 4px; }
+  .sign .space { height: 74px; }
+  .sign .name { font-weight: 700; border-top: 1px solid #0f172a; padding-top: 6px; }
+  .footer-note { margin-top: 22px; text-align: center; font-size: 11px; color: #64748b; }
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .receipt { max-width: none; border: 0; padding: 0; }
+    @page { size: A4; margin: 18mm; }
+  }
+</style>
+</head>
+<body>
+  <div class="receipt">
+    <div class="kop">
+      <h1>PADJADJARAN LAS</h1>
+      <p>Bukti Transaksi Internal</p>
+    </div>
+    <h2 class="judul">TANDA TERIMA KASBON</h2>
+    <table class="meta">
+      ${refRow}
+      <tr><th>Tanggal</th><td>${esc(tanggal)}</td></tr>
+      <tr><th>Nama Pegawai</th><td>${esc(nama)}</td></tr>
+      <tr><th>Keterangan</th><td>${esc(keterangan)}</td></tr>
+      <tr><th>Jumlah</th><td><strong>${esc(jumlah)}</strong></td></tr>
+      <tr><th>Status</th><td><span class="status">${esc(status)}</span></td></tr>
+    </table>
+    <p class="statement">
+      Saya yang bertanda tangan di bawah ini menyatakan telah menerima kasbon sebesar
+      <strong>${esc(jumlah)}</strong> dari Padjadjaran Las dan bersedia agar jumlah tersebut
+      diperhitungkan pada pembayaran gaji saya sesuai kesepakatan.
+    </p>
+    <div class="sign">
+      <div>
+        <div class="role">Yang Menyerahkan (Admin)</div>
+        <div class="space"></div>
+        <div class="name">Admin Padjadjaran Las</div>
+      </div>
+      <div>
+        <div class="role">Penerima (Nama Pegawai)</div>
+        <div class="space"></div>
+        <div class="name">${esc(nama)}</div>
+      </div>
+    </div>
+    <div class="footer-note">Dokumen ini dicetak dari sistem administrasi Padjadjaran Las.</div>
+  </div>
+</body>
+</html>`;
+
+    const win = window.open('', '_blank', 'width=820,height=920');
+    if (!win) {
+      showToast('Jendela cetak diblokir. Izinkan popup untuk mencetak tanda terima.', 'error');
+      return;
+    }
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+    win.focus();
+    setTimeout(() => {
+      try { win.print(); } catch (err) { console.error(err); }
+    }, 300);
+  }
+
+  function kirimBuktiKasbonWa(k) {
+    const pegawai = pegawaiById(k.pegawai_id);
+    const nama = k.nama_pegawai || pegawaiLabel(pegawai);
+    const noHp = pegawai && pegawai.no_hp ? pegawai.no_hp : '';
+    const digits = formatWaNumber(noHp);
+    if (!digits) {
+      showToast('Nomor HP pegawai tidak valid.', 'error');
+      return;
+    }
+
+    const nomor = k.id ? String(k.id).trim() : '';
+    const lines = [
+      '*TANDA TERIMA KASBON - PADJADJARAN LAS*',
+      `Halo ${nama}, berikut tanda terima kasbon Anda:`,
+      ''
+    ];
+    if (nomor) lines.push(`No. Referensi : ${nomor}`);
+    lines.push(
+      `Tanggal       : ${formatTanggal(k.tanggal)}`,
+      `Jumlah        : ${formatRupiah(k.jumlah)}`,
+      `Keterangan    : ${k.keterangan || '-'}`,
+      `Status        : ${k.lunas ? 'Lunas' : 'Belum Lunas'}`,
+      '',
+      'Kasbon ini telah diterima dan akan diperhitungkan pada pembayaran gaji sesuai kesepakatan. Terima kasih.'
+    );
+
+    const url = `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
   function renderKasbonTable() {
     const tbody = els.kasbonRows;
     if (!tbody) return;
@@ -2979,6 +3115,7 @@
       const tr = document.createElement('tr');
       const pegawai = pegawaiById(k.pegawai_id);
       const nama = k.nama_pegawai || pegawaiLabel(pegawai);
+      const waDigits = formatWaNumber(pegawai && pegawai.no_hp ? pegawai.no_hp : '');
 
       const cells = [
         { text: formatTanggal(k.tanggal) },
@@ -2995,6 +3132,35 @@
         else td.textContent = cell.text;
         tr.appendChild(td);
       });
+
+      const tdBukti = document.createElement('td');
+      tdBukti.className = 'cell-bukti';
+      const buktiActions = document.createElement('div');
+      buktiActions.className = 'kasbon-bukti-actions';
+
+      const cetakBtn = document.createElement('button');
+      cetakBtn.type = 'button';
+      cetakBtn.className = 'hr-link-btn';
+      cetakBtn.textContent = 'Cetak';
+      cetakBtn.title = 'Cetak Tanda Terima';
+      cetakBtn.addEventListener('click', () => cetakTandaTerimaKasbon(k));
+      buktiActions.appendChild(cetakBtn);
+
+      const waBtn = document.createElement('button');
+      waBtn.type = 'button';
+      waBtn.className = 'hr-link-btn';
+      waBtn.textContent = 'WA';
+      waBtn.title = 'Kirim Bukti WA';
+      if (!waDigits) {
+        waBtn.disabled = true;
+        waBtn.title = 'Nomor HP pegawai belum tersedia atau tidak valid.';
+      } else {
+        waBtn.addEventListener('click', () => kirimBuktiKasbonWa(k));
+      }
+      buktiActions.appendChild(waBtn);
+
+      tdBukti.appendChild(buktiActions);
+      tr.appendChild(tdBukti);
 
       tbody.appendChild(tr);
     });
