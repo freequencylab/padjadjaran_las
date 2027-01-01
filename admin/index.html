@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <style>
   :root {
     --navy-950: #070d19;
@@ -622,6 +623,65 @@
   .toast--info { border-left-color: var(--gold-400); }
   @keyframes toastIn { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
   @keyframes toastOut { to { opacity: 0; transform: translateY(-6px) scale(.98); } }
+
+  /* ===== SweetAlert2 theme ===== */
+  .swal2-popup.las-swal {
+    font-family: var(--font);
+    color: var(--slate-200);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 26px 24px 22px;
+  }
+  .swal2-popup.las-swal .swal2-title {
+    color: #f8fafc;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .swal2-popup.las-swal .swal2-html-container {
+    color: var(--slate-300);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .swal2-popup.las-swal .swal2-icon {
+    margin: 4px auto 18px;
+  }
+  .swal2-popup.las-swal .swal2-icon.swal2-warning {
+    color: var(--danger-400);
+    border-color: var(--danger-400);
+  }
+  .swal2-popup.las-swal .swal2-icon.swal2-question {
+    color: var(--gold-400);
+    border-color: var(--gold-400);
+  }
+  .swal2-popup.las-swal .swal2-actions {
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .swal2-popup.las-swal .swal2-confirm,
+  .swal2-popup.las-swal .swal2-cancel {
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-family: var(--font);
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: none !important;
+    transition: transform .18s ease, filter .18s ease, background-color .18s ease;
+  }
+  .swal2-popup.las-swal .swal2-confirm:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+  .swal2-popup.las-swal .swal2-cancel:hover {
+    background-color: var(--slate-600) !important;
+  }
+  .swal2-popup.las-swal .swal2-confirm:focus-visible,
+  .swal2-popup.las-swal .swal2-cancel:focus-visible {
+    outline: 3px solid rgba(251, 191, 36, .55);
+    outline-offset: 2px;
+  }
 
   /* ===== Responsive ===== */
   @media (max-width: 1100px) {
@@ -1541,6 +1601,39 @@
     setTimeout(removeToast, delay);
   }
 
+  /* ===== Konfirmasi (SweetAlert2) ===== */
+  async function confirmAction(options = {}) {
+    if (typeof Swal === 'undefined') {
+      showToast('Komponen konfirmasi belum siap. Muat ulang halaman lalu coba lagi.', 'error');
+      return false;
+    }
+
+    const danger = Boolean(options.danger);
+    const result = await Swal.fire({
+      icon: options.icon || (danger ? 'warning' : 'question'),
+      title: options.title || 'Konfirmasi',
+      text: options.text,
+      background: '#0f172a',
+      color: '#e2e8f0',
+      confirmButtonColor: options.confirmButtonColor || (danger ? '#ef4444' : '#f59e0b'),
+      cancelButtonColor: options.cancelButtonColor || '#334155',
+      confirmButtonText: options.confirmButtonText || (danger ? 'Ya, Hapus' : 'Ya, Lanjutkan'),
+      cancelButtonText: options.cancelButtonText || 'Batal',
+      reverseButtons: true,
+      focusCancel: danger,
+      showCancelButton: true,
+      buttonsStyling: true,
+      customClass: {
+        popup: 'las-swal',
+        title: 'las-swal__title',
+        htmlContainer: 'las-swal__text',
+        confirmButton: 'las-swal__confirm',
+        cancelButton: 'las-swal__cancel'
+      }
+    });
+    return Boolean(result && result.isConfirmed);
+  }
+
   /* ===== API ===== */
   async function fetchWithTimeout(url, options = {}) {
     const controller = new AbortController();
@@ -1925,11 +2018,22 @@
     if (field === 'nama') input.classList.remove('is-invalid');
   }
 
-  function handleRowsClick(event) {
+  async function handleRowsClick(event) {
     const deleteBtn = event.target.closest('[data-action="delete"]');
     if (!deleteBtn) return;
     const rowEl = deleteBtn.closest('.layanan-row');
     if (!rowEl) return;
+    const row = state.layanan.find((item) => String(item.uid) === rowEl.dataset.uid);
+    const nama = row && row.nama ? row.nama.trim() : '';
+    const confirmed = await confirmAction({
+      title: 'Hapus Layanan?',
+      text: nama
+        ? `Layanan "${nama}" akan dihapus dari daftar.`
+        : 'Baris layanan ini akan dihapus dari daftar.',
+      confirmButtonText: 'Ya, Hapus',
+      danger: true
+    });
+    if (!confirmed) return;
     state.layanan = state.layanan.filter((item) => String(item.uid) !== rowEl.dataset.uid);
     renderLayanan();
   }
@@ -2405,6 +2509,15 @@
 
   async function handleLogout() {
     if (state.loggingOut) return;
+    const confirmed = await confirmAction({
+      title: 'Keluar dari Dashboard?',
+      text: 'Sesi admin Anda akan diakhiri dan Anda perlu login kembali untuk masuk.',
+      confirmButtonText: 'Ya, Keluar',
+      cancelButtonText: 'Batal',
+      icon: 'question'
+    });
+    if (!confirmed) return;
+    if (state.loggingOut) return;
     state.loggingOut = true;
 
     const token = state.token;
@@ -2818,7 +2931,13 @@
 
     const target = state.hr.pegawai[index];
     const nama = (target && (target.nama || target.id)) || 'Pegawai';
-    if (!window.confirm(`Hapus pegawai "${nama}"?`)) return;
+    const confirmed = await confirmAction({
+      title: 'Hapus Pegawai?',
+      text: `Data pegawai "${nama}" akan dihapus dari daftar.`,
+      confirmButtonText: 'Ya, Hapus',
+      danger: true
+    });
+    if (!confirmed) return;
 
     if (!state.token) {
       clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
@@ -3255,17 +3374,6 @@
     }, 300);
   }
 
-  // Baris struk WhatsApp: label dipad 12 karakter agar titik dua (:) sejajar di blok monospace.
-  function waStrukRow(label, value) {
-    const text = String(value == null ? '' : value)
-      .replace(/[\r\n]+/g, ' ')
-      .replace(/`/g, "'")
-      .trim();
-    return `${String(label == null ? '' : label).padEnd(12, ' ')}: ${text}`;
-  }
-
-  const WA_STRUK_SEPARATOR = '--------------------------------';
-
   function kirimBuktiKasbonWa(k) {
     const pegawai = pegawaiById(k.pegawai_id);
     const nama = k.nama_pegawai || pegawaiLabel(pegawai);
@@ -3279,20 +3387,16 @@
     const nomor = k.id ? String(k.id).trim() : '';
     const lines = [
       '*TANDA TERIMA KASBON — PADJADJARAN LAS*',
-      `Halo *${nama}*, berikut rincian tanda terima kasbon Anda:`,
+      `Halo *${nama}*, berikut tanda terima kasbon Anda:`,
       '',
-      '```'
-    ];
-    if (nomor) lines.push(waStrukRow('Referensi', nomor));
-    lines.push(
-      waStrukRow('Tanggal', formatTanggal(k.tanggal)),
-      waStrukRow('Jumlah', formatRupiah(k.jumlah)),
-      waStrukRow('Keterangan', k.keterangan || '-'),
-      waStrukRow('Status', k.lunas ? 'Lunas' : 'Belum Lunas'),
-      '```',
+      `• *Referensi:* ${nomor || '-'}`,
+      `• *Tanggal:* ${formatTanggal(k.tanggal)}`,
+      `• *Jumlah:* ${formatRupiah(k.jumlah)}`,
+      `• *Keterangan:* ${k.keterangan || '-'}`,
+      `• *Status:* ${k.lunas ? 'Lunas' : 'Belum Lunas'}`,
       '',
       'Kasbon ini telah diterima dan akan diperhitungkan pada pembayaran gaji sesuai kesepakatan. Terima kasih.'
-    );
+    ];
 
     const url = `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener');
@@ -3619,19 +3723,17 @@
       '*SLIP GAJI — PADJADJARAN LAS*',
       `Halo *${nama}*, berikut rincian pembayaran gaji Anda:`,
       '',
-      '```',
-      waStrukRow('Tgl bayar', formatTanggal(item.tanggal_bayar)),
-      waStrukRow('Periode', `${formatTanggal(item.periode_awal)} - ${formatTanggal(item.periode_akhir)}`),
-      waStrukRow('Total hari', `${item.total_hari} hari`),
-      WA_STRUK_SEPARATOR,
-      waStrukRow('Gaji pokok', formatRupiah(item.gaji_pokok)),
-      waStrukRow('Total lembur', formatRupiah(item.total_lembur)),
-      waStrukRow('Pot. kasbon', formatRupiah(item.potongan_kasbon)),
-      WA_STRUK_SEPARATOR,
-      waStrukRow('Gaji bersih', formatRupiah(item.gaji_bersih)),
-      '```'
+      `• *Tanggal bayar:* ${formatTanggal(item.tanggal_bayar)}`,
+      `• *Periode:* ${formatTanggal(item.periode_awal)} -${formatTanggal(item.periode_akhir)}`,
+      `• *Total hari:* ${item.total_hari} hari`,
+      `• *Gaji pokok:* ${formatRupiah(item.gaji_pokok)}`,
+      `• *Total lembur:* ${formatRupiah(item.total_lembur)}`,
+      `• *Potongan kasbon:* ${formatRupiah(item.potongan_kasbon)}`,
+      '──────────────',
+      `*Gaji bersih: ${formatRupiah(item.gaji_bersih)}*`,
+      '',
+      'Terima kasih atas kerja kerasnya.'
     ];
-    if (item.catatan) lines.push('', `Catatan: ${item.catatan}`);
 
     const url = `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener');
