@@ -366,8 +366,11 @@
   .hr-table .cell-upah { width: 128px; }
   .hr-table .cell-hp { width: 140px; }
   .hr-table .cell-email { width: 200px; }
-  .hr-table .cell-lembur { width: 140px; }
-  .hr-lembur-info { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 600; color: var(--gold-300); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .absensi-form { margin-bottom: 18px; padding: 16px; background: rgba(8, 15, 30, .45); border: 1px solid rgba(148, 163, 184, .14); border-radius: 14px; }
+  .absensi-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 14px; align-items: end; }
+  .absensi-form-grid .form-field { min-width: 0; gap: 6px; }
+  .absensi-form-grid .form-field > label { font-size: 11.5px; }
+  .absensi-form-action .btn { width: 100%; min-height: 42px; }
   .hr-table .cell-status { width: 108px; }
   .hr-table .cell-action { width: 42px; }
   .hr-badge { display: inline-flex; align-items: center; padding: 3px 8px; font-size: 10.5px; font-weight: 600; border-radius: 999px; white-space: nowrap; }
@@ -771,7 +774,8 @@
             </div>
           </div>
 
-          <div class="form-field">
+          <!-- Field tarif lembur disembunyikan sementara -->
+          <div class="form-field" hidden>
             <label for="tarifLembur">Tarif Lembur per Jam (Rp)</label>
             <div class="input-wrap">
               <input id="tarifLembur" name="tarif_lembur_per_jam" type="number" min="0" step="1000" inputmode="numeric" autocomplete="off" placeholder="0">
@@ -945,14 +949,42 @@
 
         <!-- Sub-tab: Absensi Harian -->
         <div id="subTabAbsensi" class="subtab-panel" role="tabpanel" aria-labelledby="subTabBtnAbsensi" data-subpanel="absensi" hidden>
-          <div class="hr-toolbar">
-            <div class="form-field">
-              <label for="absensiTanggal">Tanggal Absensi</label>
-              <div class="input-wrap">
-                <svg class="icon input-icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+          <h3 class="hr-section-title">Koreksi Absensi Manual</h3>
+          <form id="absensiForm" class="absensi-form" novalidate>
+            <div class="absensi-form-grid">
+              <div class="form-field">
+                <label for="absensiTanggal">Tanggal</label>
                 <input id="absensiTanggal" type="date">
               </div>
+              <div class="form-field">
+                <label for="absensiPegawai">Pegawai</label>
+                <select id="absensiPegawai"></select>
+              </div>
+              <div class="form-field">
+                <label for="absensiStatus">Status</label>
+                <select id="absensiStatus">
+                  <option value="">Otomatis (tersimpan)</option>
+                  <option value="Hadir">Hadir</option>
+                  <option value="Setengah">Setengah</option>
+                  <option value="Absen">Absen</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="absensiCatatan">Catatan (opsional)</label>
+                <input id="absensiCatatan" type="text" autocomplete="off" placeholder="Catatan">
+              </div>
+              <div class="form-field absensi-form-action">
+                <button id="saveAbsensiBtn" type="submit" class="btn btn-primary">
+                  <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Simpan</span>
+                  <span class="btn-loading"><span class="spinner spinner-sm" aria-hidden="true"></span> Menyimpan...</span>
+                </button>
+              </div>
             </div>
+          </form>
+          <p class="hr-note" id="absensiNote">Pilih pegawai untuk melihat atau mengoreksi absensi tersimpan.</p>
+
+          <h3 class="hr-section-title">Rekap Kehadiran per Pegawai</h3>
+          <div class="hr-toolbar">
             <div class="form-field">
               <div class="field-label-row">
                 <label for="absensiBulan">Filter Bulan</label>
@@ -961,32 +993,12 @@
               <input id="absensiBulan" type="month" aria-label="Filter bulan absensi">
             </div>
           </div>
-          <p class="hr-note" id="absensiNote">Pilih status kehadiran untuk setiap pegawai aktif.</p>
-          <div class="hr-table-wrap">
-            <table class="hr-table">
-              <thead>
-                <tr>
-                  <th>Nama</th><th>Status Kehadiran</th><th>Lembur (Jam)</th><th>Catatan</th>
-                </tr>
-              </thead>
-              <tbody id="absensiRows"></tbody>
-            </table>
-          </div>
-          <div id="absensiEmpty" class="hr-empty" hidden>Belum ada pegawai aktif. Tambahkan atau aktifkan pegawai terlebih dahulu.</div>
-          <div class="hr-actions">
-            <button id="saveAbsensiBtn" type="button" class="btn btn-primary">
-              <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Simpan Absensi</span>
-              <span class="btn-loading"><span class="spinner spinner-sm" aria-hidden="true"></span> Menyimpan...</span>
-            </button>
-          </div>
-
-          <h3 class="hr-section-title">Rekap Kehadiran per Pegawai</h3>
           <p class="hr-note" id="absensiRekapNote">Rekap absensi bulan berjalan.</p>
           <div class="hr-table-wrap">
             <table class="hr-table hr-table--rekap">
               <thead>
                 <tr>
-                  <th>Nama Pegawai</th><th>Hadir</th><th>Setengah Hari</th><th>Tidak Hadir</th><th>Total Hari Kerja</th><th>Total Lembur (Rp)</th>
+                  <th>Nama Pegawai</th><th>Hadir</th><th>Setengah Hari</th><th>Tidak Hadir</th><th>Total Hari Kerja</th><th>Estimasi Gaji (Rp)</th>
                 </tr>
               </thead>
               <tbody id="absensiRekapRows"></tbody>
@@ -1055,6 +1067,7 @@
             <div class="form-field">
               <label for="periodeAwal">Periode Awal</label>
               <input id="periodeAwal" type="date">
+              <p class="field-hint" id="periodeAwalNote">Otomatis dari tanggal hari ini</p>
             </div>
             <div class="form-field">
               <label for="periodeAkhir">Periode Akhir</label>
@@ -1120,7 +1133,8 @@
 
   const API_URL = 'https://script.google.com/macros/s/AKfycbwlPYN34y-EkSqN6Agk0E_bZBYWA10rnsjms4MT9PuoqnCwgV20-PLHUY-2it4jFhLP/exec';
   const TOKEN_KEY = 'padjadjaran_las_admin_token';
-  const TAB_KEY = 'padjadjaran_las_admin_tab';
+  const TAB_KEY = 'padjadjaran_admin_tab';
+  const HR_SUBTAB_KEY = 'padjadjaran_admin_hr_subtab';
   const REQUEST_TIMEOUT = 25000;
   const VALID_TABS = ['umum', 'layanan', 'statistik', 'hr'];
   const VALID_SUBTABS = ['pegawai', 'absensi', 'kasbon', 'bayar'];
@@ -1216,11 +1230,13 @@
     pegawaiRows: $('pegawaiRows'),
     pegawaiEmpty: $('pegawaiEmpty'),
     savePegawaiBtn: $('savePegawaiBtn'),
+    absensiForm: $('absensiForm'),
     absensiTanggal: $('absensiTanggal'),
+    absensiPegawai: $('absensiPegawai'),
+    absensiStatus: $('absensiStatus'),
+    absensiCatatan: $('absensiCatatan'),
     absensiBulan: $('absensiBulan'),
     absensiSemuaBulanBtn: $('absensiSemuaBulanBtn'),
-    absensiRows: $('absensiRows'),
-    absensiEmpty: $('absensiEmpty'),
     absensiNote: $('absensiNote'),
     absensiRekapRows: $('absensiRekapRows'),
     absensiRekapFoot: $('absensiRekapFoot'),
@@ -1239,6 +1255,7 @@
     bayarForm: $('bayarForm'),
     bayarPegawai: $('bayarPegawai'),
     periodeAwal: $('periodeAwal'),
+    periodeAwalNote: $('periodeAwalNote'),
     periodeAkhir: $('periodeAkhir'),
     potonganKasbon: $('potonganKasbon'),
     potongSemuaBtn: $('potongSemuaBtn'),
@@ -1659,6 +1676,7 @@
       field.classList.remove('is-invalid');
     });
     syncAllStatsPreviews();
+    if (state.hrLoaded) renderAbsensiForm();
   }
 
   /* ===== Layanan editor rendering ===== */
@@ -1767,10 +1785,19 @@
 
   function readStoredTab() {
     try {
-      const saved = sessionStorage.getItem(TAB_KEY);
+      const saved = localStorage.getItem(TAB_KEY);
       return VALID_TABS.includes(saved) ? saved : 'umum';
     } catch (_) {
       return 'umum';
+    }
+  }
+
+  function readStoredHrSubTab() {
+    try {
+      const saved = localStorage.getItem(HR_SUBTAB_KEY);
+      return VALID_SUBTABS.includes(saved) ? saved : 'pegawai';
+    } catch (_) {
+      return 'pegawai';
     }
   }
 
@@ -1792,7 +1819,7 @@
     state.activeTab = tab;
 
     if (persist) {
-      try { sessionStorage.setItem(TAB_KEY, tab); } catch (_) { /* abaikan */ }
+      try { localStorage.setItem(TAB_KEY, tab); } catch (_) { /* abaikan */ }
     }
 
     if (tab === 'hr' && state.token) {
@@ -1800,7 +1827,7 @@
     }
   }
 
-  function setActiveSubTab(subtab) {
+  function setActiveSubTab(subtab, persist) {
     if (!VALID_SUBTABS.includes(subtab)) subtab = 'pegawai';
 
     els.subTabButtons.forEach((btn) => {
@@ -1813,6 +1840,10 @@
       panel.classList.toggle('is-active', active);
       panel.hidden = !active;
     });
+
+    if (persist) {
+      try { localStorage.setItem(HR_SUBTAB_KEY, subtab); } catch (_) { /* abaikan */ }
+    }
 
     if (subtab === 'bayar') recalcGaji();
   }
@@ -1842,6 +1873,7 @@
   function showDashboardView() {
     els.loginView.hidden = true;
     els.dashboardView.hidden = false;
+    setActiveSubTab(readStoredHrSubTab(), false);
     setActiveTab(readStoredTab(), false);
   }
 
@@ -2098,8 +2130,7 @@
       'Gagal menyimpan pengaturan'
     );
     if (saved) {
-      if (state.hrLoaded) renderAbsensiTable();
-      refreshAbsensiLemburInfo();
+      if (state.hrLoaded) renderAbsensiForm();
       renderAbsensiRekap();
     }
   }
@@ -2215,22 +2246,44 @@
     return 'Rp ' + num.toLocaleString('id-ID');
   }
 
-  function formatTanggal(value) {
-    const raw = String(value == null ? '' : value).trim();
-    if (!raw) return '-';
-    const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (isoMatch) return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]}`;
-    return raw;
-  }
+  function normalizeDateKey(val) {
+    if (val == null) return '';
+    if (val instanceof Date) {
+      if (isNaN(val.getTime())) return '';
+      return `${val.getFullYear()}-${String(val.getMonth() + 1).padStart(2, '0')}-${String(val.getDate()).padStart(2, '0')}`;
+    }
 
-  function normalizeDateISO(value) {
-    const raw = String(value == null ? '' : value).trim();
+    const raw = String(val).trim();
     if (!raw) return '';
-    const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+
+    if (raw.includes('T')) {
+      const d = new Date(raw);
+      if (!isNaN(d.getTime())) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return iso ? `${iso[1]}-${iso[2]}-${iso[3]}` : '';
+    }
+
     const dmy = raw.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})/);
     if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+
+    const isoPrefix = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (isoPrefix) return `${isoPrefix[1]}-${isoPrefix[2]}-${isoPrefix[3]}`;
+
+    const parsed = new Date(raw);
+    if (!isNaN(parsed.getTime())) {
+      return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
+    }
     return '';
+  }
+
+  function formatTanggal(value) {
+    const key = normalizeDateKey(value);
+    if (!key) return '-';
+    return `${key.slice(8, 10)}/${key.slice(5, 7)}/${key.slice(0, 4)}`;
   }
 
   function collectArray(source, keys) {
@@ -2280,7 +2333,7 @@
   function normalizeAbsensiItem(raw) {
     if (!raw || typeof raw !== 'object') return null;
     return {
-      tanggal: normalizeDateISO(firstString(raw, ['tanggal', 'date', 'tgl'])),
+      tanggal: normalizeDateKey(firstString(raw, ['tanggal', 'date', 'tgl'])),
       pegawai_id: firstString(raw, ['pegawai_id', 'pegawaiId', 'id_pegawai', 'idPegawai', 'id']),
       nama_pegawai: firstString(raw, ['nama_pegawai', 'nama', 'name_pegawai', 'name']),
       status: normalizeStatusAbsensi(firstString(raw, ['status', 'kehadiran', 'status_kehadiran'])),
@@ -2297,7 +2350,7 @@
       id: firstString(raw, ['id', 'ID', 'kasbon_id', '_id']),
       pegawai_id: firstString(raw, ['pegawai_id', 'pegawaiId', 'id_pegawai', 'idPegawai']),
       nama_pegawai: firstString(raw, ['nama_pegawai', 'nama', 'name_pegawai', 'name']),
-      tanggal: normalizeDateISO(firstString(raw, ['tanggal', 'date', 'tgl'])),
+      tanggal: normalizeDateKey(firstString(raw, ['tanggal', 'date', 'tgl'])),
       jumlah: toNumber(firstString(raw, ['jumlah', 'nominal', 'amount', 'total'])),
       keterangan: firstString(raw, ['keterangan', 'catatan', 'note', 'notes']),
       lunas
@@ -2310,9 +2363,9 @@
       id: firstString(raw, ['id', 'ID', 'pembayaran_id', '_id']),
       pegawai_id: firstString(raw, ['pegawai_id', 'pegawaiId', 'id_pegawai', 'idPegawai']),
       nama_pegawai: firstString(raw, ['nama_pegawai', 'nama', 'name_pegawai', 'name']),
-      tanggal_bayar: normalizeDateISO(firstString(raw, ['tanggal_bayar', 'tanggalBayar', 'tanggal', 'date'])),
-      periode_awal: normalizeDateISO(firstString(raw, ['periode_awal', 'periodeAwal'])),
-      periode_akhir: normalizeDateISO(firstString(raw, ['periode_akhir', 'periodeAkhir'])),
+      tanggal_bayar: normalizeDateKey(firstString(raw, ['tanggal_bayar', 'tanggalBayar', 'tanggal', 'date'])),
+      periode_awal: normalizeDateKey(firstString(raw, ['periode_awal', 'periodeAwal'])),
+      periode_akhir: normalizeDateKey(firstString(raw, ['periode_akhir', 'periodeAkhir'])),
       total_hari: toNumber(firstString(raw, ['total_hari', 'totalHari', 'hari'])),
       gaji_pokok: toNumber(firstString(raw, ['gaji_pokok', 'gajiPokok'])),
       total_lembur: toNumber(firstString(raw, ['total_lembur', 'totalLembur'])),
@@ -2368,7 +2421,7 @@
     state.hr = { pegawai: [], absensi: [], kasbon: [], pembayaran: [] };
     state.hrLoaded = false;
     if (els.pegawaiRows) els.pegawaiRows.innerHTML = '';
-    if (els.absensiRows) els.absensiRows.innerHTML = '';
+    if (els.absensiPegawai) els.absensiPegawai.innerHTML = '';
     if (els.absensiRekapRows) els.absensiRekapRows.innerHTML = '';
     if (els.absensiRekapFoot) els.absensiRekapFoot.innerHTML = '';
     if (els.absensiRekapEmpty) els.absensiRekapEmpty.hidden = false;
@@ -2376,12 +2429,11 @@
     if (els.pembayaranRows) els.pembayaranRows.innerHTML = '';
     if (els.kasbonSummary) els.kasbonSummary.innerHTML = '';
     if (els.pegawaiEmpty) els.pegawaiEmpty.hidden = false;
-    if (els.absensiEmpty) els.absensiEmpty.hidden = false;
     if (els.kasbonEmpty) els.kasbonEmpty.hidden = false;
     if (els.pembayaranEmpty) els.pembayaranEmpty.hidden = false;
     if (els.kasbonPegawai) els.kasbonPegawai.innerHTML = '';
     if (els.bayarPegawai) els.bayarPegawai.innerHTML = '';
-    if (els.absensiNote) els.absensiNote.textContent = 'Pilih status kehadiran untuk setiap pegawai aktif.';
+    if (els.absensiNote) els.absensiNote.textContent = 'Pilih pegawai untuk melihat atau mengoreksi absensi tersimpan.';
   }
 
   async function loadHrData(showSuccessToast) {
@@ -2413,7 +2465,7 @@
 
   function renderHrAll() {
     renderPegawaiTable();
-    renderAbsensiTable();
+    renderAbsensiForm();
     renderAbsensiRekap();
     renderKasbonAll();
     renderBayarPanel();
@@ -2606,92 +2658,63 @@
   }
 
   /* ----- Absensi Harian ----- */
-  const JAM_LEMBUR_OPTIONS = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-
-  function getTarifLemburPerJam() {
-    const raw = els.tarifLembur ? String(els.tarifLembur.value || '').replace(/[^\d.-]/g, '') : '';
-    const num = Number(raw);
-    return isFinite(num) && num > 0 ? num : 0;
-  }
-
-  function buildLemburJamOptions(selected) {
-    const value = Math.min(8, Math.max(0, Math.round(toNumber(selected))));
-    return JAM_LEMBUR_OPTIONS.map((jam) => `<option value="${jam}"${jam === value ? ' selected' : ''}>${jam}</option>`).join('');
-  }
-
-  function updateLemburInfo(select) {
-    if (!select) return;
-    const td = select.closest('td');
-    const info = td ? td.querySelector('[data-lembur-info]') : null;
-    if (!info) return;
-    const jam = toNumber(select.value);
-    info.textContent = `= ${formatRupiah(jam * getTarifLemburPerJam())}`;
-  }
-
-  function refreshAbsensiLemburInfo() {
-    if (!els.absensiRows) return;
-    els.absensiRows.querySelectorAll('select[data-field="lembur_jam"]').forEach(updateLemburInfo);
-  }
-
   function absensiFor(tanggal, pegawaiId) {
-    return state.hr.absensi.find((a) => a.tanggal === tanggal && String(a.pegawai_id).trim() === String(pegawaiId).trim()) || null;
+    const keyTanggal = normalizeDateKey(tanggal);
+    const keyPegawai = String(pegawaiId == null ? '' : pegawaiId).trim();
+    return state.hr.absensi.find((a) => normalizeDateKey(a.tanggal) === keyTanggal && String(a.pegawai_id).trim() === keyPegawai) || null;
   }
 
-  function renderAbsensiTable() {
-    const tbody = els.absensiRows;
-    if (!tbody) return;
-    tbody.innerHTML = '';
-
-    if (!els.absensiTanggal.value) els.absensiTanggal.value = todayISO();
-    const tanggal = els.absensiTanggal.value;
+  function fillAbsensiPegawaiSelect() {
+    const select = els.absensiPegawai;
+    if (!select) return;
+    const prev = select.value;
+    select.innerHTML = '';
     const aktif = state.hr.pegawai.filter((p) => p.status);
-    const tarifLembur = getTarifLemburPerJam();
-
-    aktif.forEach((p) => {
-      const saved = absensiFor(tanggal, p.id);
-      const status = saved ? saved.status : '';
-      const lemburNominal = saved ? toNumber(saved.lembur_nominal) : 0;
-      let jamLembur = 0;
-      if (saved && tarifLembur > 0) jamLembur = Math.round(lemburNominal / tarifLembur);
-      jamLembur = Math.min(8, Math.max(0, jamLembur));
-      const catatan = saved ? saved.catatan : '';
-
-      const tr = document.createElement('tr');
-      tr.dataset.pegawaiId = p.id;
-
-      const tdNama = document.createElement('td');
-      tdNama.textContent = pegawaiLabel(p);
-      tr.appendChild(tdNama);
-
-      const tdStatus = document.createElement('td');
-      tdStatus.innerHTML = `
-        <div class="hr-att-btns" role="group" aria-label="Status kehadiran ${escapeAttr(pegawaiLabel(p))}">
-          <button type="button" class="hr-att-btn${status === 'Hadir' ? ' is-active' : ''}" data-status="hadir" aria-pressed="${status === 'Hadir'}">Hadir</button>
-          <button type="button" class="hr-att-btn${status === 'Setengah' ? ' is-active' : ''}" data-status="setengah" aria-pressed="${status === 'Setengah'}">½ Hari</button>
-          <button type="button" class="hr-att-btn${status === 'Absen' ? ' is-active' : ''}" data-status="absen" aria-pressed="${status === 'Absen'}">Absen</button>
-        </div>`;
-      tr.appendChild(tdStatus);
-
-      const tdLembur = document.createElement('td');
-      tdLembur.className = 'cell-lembur';
-      tdLembur.innerHTML = `<select data-field="lembur_jam" aria-label="Lembur (jam) ${escapeAttr(pegawaiLabel(p))}">${buildLemburJamOptions(jamLembur)}</select><small class="hr-lembur-info" data-lembur-info>= ${formatRupiah(jamLembur * tarifLembur)}</small>`;
-      tr.appendChild(tdLembur);
-
-      const tdCatatan = document.createElement('td');
-      tdCatatan.innerHTML = `<input data-field="catatan" type="text" value="${escapeAttr(catatan)}" placeholder="Catatan (opsional)" aria-label="Catatan ${escapeAttr(pegawaiLabel(p))}">`;
-      tr.appendChild(tdCatatan);
-
-      tr.dataset.status = status;
-      tbody.appendChild(tr);
-    });
-
-    els.absensiEmpty.hidden = aktif.length !== 0;
-    const jumlahTersimpan = aktif.filter((p) => absensiFor(tanggal, p.id)).length;
-    if (els.absensiNote) {
-      els.absensiNote.textContent = jumlahTersimpan > 0
-        ? `Menampilkan ${jumlahTersimpan} absensi tersimpan untuk ${formatTanggal(tanggal)}.`
-        : `Belum ada absensi tersimpan untuk ${formatTanggal(tanggal)}.`;
+    if (!aktif.length) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'Belum ada pegawai aktif';
+      select.appendChild(opt);
+      return;
     }
+    aktif.forEach((p) => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = pegawaiLabel(p);
+      select.appendChild(opt);
+    });
+    if (prev && Array.from(select.options).some((o) => o.value === prev)) select.value = prev;
+  }
+
+  function syncAbsensiFormFromSaved() {
+    if (!els.absensiTanggal || !els.absensiPegawai) return;
+    if (!els.absensiTanggal.value) els.absensiTanggal.value = todayISO();
+    const tanggal = normalizeDateKey(els.absensiTanggal.value) || todayISO();
+    const pegawaiId = String(els.absensiPegawai.value || '').trim();
+    const saved = pegawaiId ? absensiFor(tanggal, pegawaiId) : null;
+
+    if (els.absensiStatus) els.absensiStatus.value = saved && saved.status ? saved.status : '';
+    if (els.absensiCatatan) els.absensiCatatan.value = saved ? String(saved.catatan || '') : '';
+
+    if (els.absensiNote) {
+      if (!pegawaiId) {
+        const aktifCount = state.hr.pegawai.filter((p) => p.status).length;
+        els.absensiNote.textContent = aktifCount
+          ? 'Pilih pegawai untuk melihat atau mengoreksi absensi tersimpan.'
+          : 'Belum ada pegawai aktif. Tambahkan atau aktifkan pegawai terlebih dahulu.';
+      } else if (saved) {
+        const nama = pegawaiLabel(pegawaiById(pegawaiId));
+        els.absensiNote.textContent = `Data tersimpan ${nama} (${formatTanggal(tanggal)}): status ${saved.status || '-'}.`;
+      } else {
+        const nama = pegawaiLabel(pegawaiById(pegawaiId));
+        els.absensiNote.textContent = `Belum ada absensi tersimpan untuk ${nama} pada ${formatTanggal(tanggal)}.`;
+      }
+    }
+  }
+
+  function renderAbsensiForm() {
+    fillAbsensiPegawaiSelect();
+    syncAbsensiFormFromSaved();
   }
 
   function currentMonthISO() {
@@ -2722,20 +2745,18 @@
     const aktif = state.hr.pegawai.filter((p) => p.status);
     const periode = state.hr.absensi.filter((a) => {
       if (!bulan) return true;
-      const tanggal = normalizeDateISO(a.tanggal) || String(a.tanggal == null ? '' : a.tanggal).trim();
-      return tanggal.slice(0, 7) === bulan;
+      return normalizeDateKey(a.tanggal).slice(0, 7) === bulan;
     });
 
     tbody.innerHTML = '';
     tfoot.innerHTML = '';
-    const total = { hadir: 0, setengah: 0, absen: 0, hari: 0, lembur: 0 };
+    const total = { hadir: 0, setengah: 0, absen: 0, hari: 0, estimasi: 0 };
 
     aktif.forEach((p) => {
       const id = String(p.id == null ? '' : p.id).trim();
       let hadir = 0;
       let setengah = 0;
       let absen = 0;
-      let lembur = 0;
 
       periode.forEach((a) => {
         if (String(a.pegawai_id == null ? '' : a.pegawai_id).trim() !== id) return;
@@ -2743,15 +2764,15 @@
         if (kategori === 'Hadir') hadir += 1;
         else if (kategori === 'Setengah') setengah += 1;
         else if (kategori === 'Absen') absen += 1;
-        lembur += toNumber(a.lembur_nominal);
       });
 
       const hari = hadir + setengah * 0.5;
+      const estimasiGaji = hari * toNumber(p.upah_harian || 0);
       total.hadir += hadir;
       total.setengah += setengah;
       total.absen += absen;
       total.hari += hari;
-      total.lembur += lembur;
+      total.estimasi += estimasiGaji;
 
       const tr = document.createElement('tr');
       const cells = [
@@ -2760,7 +2781,7 @@
         { text: String(setengah), cls: 'num' },
         { text: String(absen), cls: 'num' },
         { text: formatTotalHari(hari), cls: 'num' },
-        { text: formatRupiah(lembur), cls: 'num' }
+        { text: formatRupiah(estimasiGaji), cls: 'num' }
       ];
       cells.forEach((cell) => {
         const td = document.createElement('td');
@@ -2778,7 +2799,7 @@
       { text: String(total.setengah), cls: 'num' },
       { text: String(total.absen), cls: 'num' },
       { text: formatTotalHari(total.hari), cls: 'num' },
-      { text: formatRupiah(total.lembur), cls: 'num' }
+      { text: formatRupiah(total.estimasi), cls: 'num' }
     ];
     footCells.forEach((cell) => {
       const td = document.createElement('td');
@@ -2801,50 +2822,57 @@
     }
   }
 
-  function handleAbsensiClick(event) {
-    const btn = event.target.closest('.hr-att-btn');
-    if (!btn) return;
-    const group = btn.closest('.hr-att-btns');
-    if (!group) return;
-    group.querySelectorAll('.hr-att-btn').forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-pressed', String(active));
-    });
-    const tr = btn.closest('tr');
-    if (tr) {
-      const map = { hadir: 'Hadir', setengah: 'Setengah', absen: 'Absen' };
-      tr.dataset.status = map[btn.dataset.status] || '';
-    }
-  }
-
-  async function handleSaveAbsensi() {
+  async function handleSaveAbsensi(event) {
+    if (event) event.preventDefault();
     if (state.savingHr) return;
     if (!state.token) {
       clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
       return;
     }
 
-    const tanggal = els.absensiTanggal.value || todayISO();
-    const rows = Array.from(els.absensiRows.querySelectorAll('tr'));
-    const tarifLembur = getTarifLemburPerJam();
-
-    const records = rows.map((tr) => {
-      const lemburSelect = tr.querySelector('[data-field="lembur_jam"]');
-      const catatanInput = tr.querySelector('[data-field="catatan"]');
-      const jamLembur = Number(lemburSelect ? lemburSelect.value : 0) || 0;
-      return {
-        pegawai_id: tr.dataset.pegawaiId,
-        status: tr.dataset.status || '',
-        lembur_nominal: Number(jamLembur) * Number(tarifLembur),
-        catatan: catatanInput ? String(catatanInput.value || '').trim() : ''
-      };
-    }).filter((r) => r.status !== '');
-
-    if (!records.length) {
-      showToast('Pilih status kehadiran minimal untuk satu pegawai.', 'error');
+    const tanggal = normalizeDateKey(els.absensiTanggal.value) || todayISO();
+    const pegawaiId = String(els.absensiPegawai ? els.absensiPegawai.value || '' : '').trim();
+    if (!pegawaiId) {
+      if (els.absensiPegawai) els.absensiPegawai.focus();
+      showToast('Pilih pegawai terlebih dahulu.', 'error');
       return;
     }
+    if (!pegawaiById(pegawaiId)) {
+      showToast('Data pegawai tidak ditemukan.', 'error');
+      return;
+    }
+
+    const saved = absensiFor(tanggal, pegawaiId);
+    const status = (els.absensiStatus ? els.absensiStatus.value : '') || (saved ? saved.status : '');
+    if (!status) {
+      if (els.absensiStatus) els.absensiStatus.focus();
+      showToast('Pilih status kehadiran terlebih dahulu.', 'error');
+      return;
+    }
+
+    const lemburNominal = saved ? toNumber(saved.lembur_nominal) : 0;
+    const catatan = els.absensiCatatan ? String(els.absensiCatatan.value || '').trim() : '';
+
+    // Gabungkan dengan absensi tersimpan di tanggal yang sama agar pegawai lain tidak terhapus.
+    const merged = new Map();
+    state.hr.absensi.forEach((a) => {
+      if (normalizeDateKey(a.tanggal) !== tanggal) return;
+      const key = String(a.pegawai_id == null ? '' : a.pegawai_id).trim();
+      if (!key) return;
+      merged.set(key, {
+        pegawai_id: key,
+        status: a.status || '',
+        lembur_nominal: toNumber(a.lembur_nominal),
+        catatan: String(a.catatan || '').trim()
+      });
+    });
+    merged.set(pegawaiId, {
+      pegawai_id: pegawaiId,
+      status,
+      lembur_nominal: lemburNominal,
+      catatan
+    });
+    const records = Array.from(merged.values()).filter((r) => r.status !== '');
 
     state.savingHr = true;
     setButtonLoading(els.saveAbsensiBtn, true);
@@ -3008,21 +3036,82 @@
   }
 
   /* ----- Hitung & Dibayarkan ----- */
+  function addDaysDateKey(value, days) {
+    const key = normalizeDateKey(value);
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
+    if (!match) return '';
+    const d = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    d.setDate(d.getDate() + days);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function normalizePegawaiKey(value) {
+    return String(value == null ? '' : value).trim();
+  }
+
+  function getDefaultPeriodeAwalInfo(pegawaiId) {
+    const id = normalizePegawaiKey(pegawaiId);
+    if (id) {
+      let latestPeriodeAkhir = '';
+      state.hr.pembayaran.forEach((item) => {
+        if (normalizePegawaiKey(item.pegawai_id) !== id) return;
+        const key = normalizeDateKey(item.periode_akhir);
+        if (key && (!latestPeriodeAkhir || key > latestPeriodeAkhir)) latestPeriodeAkhir = key;
+      });
+      if (latestPeriodeAkhir) {
+        return { tanggal: addDaysDateKey(latestPeriodeAkhir, 1), sumber: 'pembayaran' };
+      }
+
+      let earliestAbsensi = '';
+      state.hr.absensi.forEach((item) => {
+        if (normalizePegawaiKey(item.pegawai_id) !== id) return;
+        const key = normalizeDateKey(item.tanggal);
+        if (key && (!earliestAbsensi || key < earliestAbsensi)) earliestAbsensi = key;
+      });
+      if (earliestAbsensi) {
+        return { tanggal: earliestAbsensi, sumber: 'absensi' };
+      }
+    }
+    return { tanggal: todayISO(), sumber: 'hari_ini' };
+  }
+
+  function getDefaultPeriodeAwal(pegawaiId) {
+    return getDefaultPeriodeAwalInfo(pegawaiId).tanggal;
+  }
+
+  function updatePeriodeAwalNote(sumber) {
+    if (!els.periodeAwalNote) return;
+    const notes = {
+      pembayaran: 'Otomatis H+1 dari pembayaran terakhir',
+      absensi: 'Otomatis dari absensi pertama',
+      hari_ini: 'Otomatis dari tanggal hari ini',
+      manual: 'Diubah manual oleh admin'
+    };
+    els.periodeAwalNote.textContent = notes[sumber] || notes.hari_ini;
+  }
+
+  function applyDefaultPeriodeBayar() {
+    if (!els.periodeAwal || !els.periodeAkhir) return;
+    const pegawaiId = els.bayarPegawai ? normalizePegawaiKey(els.bayarPegawai.value) : '';
+    const info = getDefaultPeriodeAwalInfo(pegawaiId);
+    const awal = info.tanggal;
+    const hariIni = todayISO();
+    els.periodeAwal.value = awal;
+    els.periodeAkhir.value = awal > hariIni ? awal : hariIni;
+    updatePeriodeAwalNote(info.sumber);
+    fillPotonganKasbonOtomatis();
+  }
+
   function renderBayarPanel() {
     fillPegawaiSelect(els.bayarPegawai, true);
-    if (!els.periodeAwal.value) {
-      const d = new Date();
-      els.periodeAwal.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
-    }
-    if (!els.periodeAkhir.value) els.periodeAkhir.value = todayISO();
     if (!els.tanggalBayar.value) els.tanggalBayar.value = todayISO();
-    recalcGaji();
+    applyDefaultPeriodeBayar();
   }
 
   function hitungGaji() {
     const pegawai = pegawaiById(els.bayarPegawai.value);
-    const awal = els.periodeAwal.value;
-    const akhir = els.periodeAkhir.value;
+    const awal = normalizeDateKey(els.periodeAwal.value);
+    const akhir = normalizeDateKey(els.periodeAkhir.value);
 
     let totalHari = 0;
     let totalLembur = 0;
@@ -3030,8 +3119,9 @@
     if (pegawai && awal && akhir) {
       state.hr.absensi.forEach((a) => {
         if (String(a.pegawai_id).trim() !== String(pegawai.id).trim()) return;
-        if (!a.tanggal) return;
-        if (a.tanggal < awal || a.tanggal > akhir) return;
+        const tanggal = normalizeDateKey(a.tanggal);
+        if (!tanggal) return;
+        if (tanggal < awal || tanggal > akhir) return;
         totalHari += statusToHari(a.status);
         totalLembur += toNumber(a.lembur_nominal);
       });
@@ -3055,12 +3145,16 @@
     if (els.calcGajiBersih) els.calcGajiBersih.textContent = formatRupiah(h.gajiBersih);
   }
 
-  function potongSemuaKasbon() {
+  function fillPotonganKasbonOtomatis() {
     const h = hitungGaji();
-    const maksimal = Math.max(0, h.gajiPokok + h.totalLembur);
-    const nilai = Math.max(0, Math.min(h.sisaKasbon, maksimal));
-    els.potonganKasbon.value = String(Math.round(nilai));
+    const batas = h.gajiPokok + h.totalLembur;
+    const nilai = Math.min(h.sisaKasbon, batas);
+    els.potonganKasbon.value = String(Number.isFinite(nilai) ? Math.max(0, nilai) : 0);
     recalcGaji();
+  }
+
+  function potongSemuaKasbon() {
+    fillPotonganKasbonOtomatis();
   }
 
   function renderPembayaranTable() {
@@ -3249,7 +3343,7 @@
 
   /* ----- Event bindings: Pegawai & Gaji ----- */
   els.subTabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => setActiveSubTab(btn.dataset.subtab));
+    btn.addEventListener('click', () => setActiveSubTab(btn.dataset.subtab, true));
   });
 
   els.hrRefreshBtn.addEventListener('click', () => loadHrData(true));
@@ -3257,10 +3351,12 @@
   els.pegawaiRows.addEventListener('click', handlePegawaiTableClick);
   els.savePegawaiBtn.addEventListener('click', handleSavePegawai);
 
+  els.absensiForm.addEventListener('submit', handleSaveAbsensi);
   els.absensiTanggal.addEventListener('change', () => {
     if (!els.absensiTanggal.value) els.absensiTanggal.value = todayISO();
-    renderAbsensiTable();
+    syncAbsensiFormFromSaved();
   });
+  els.absensiPegawai.addEventListener('change', syncAbsensiFormFromSaved);
   if (els.absensiBulan) els.absensiBulan.addEventListener('change', renderAbsensiRekap);
   if (els.absensiSemuaBulanBtn) {
     els.absensiSemuaBulanBtn.addEventListener('click', () => {
@@ -3268,25 +3364,21 @@
       renderAbsensiRekap();
     });
   }
-  els.absensiRows.addEventListener('click', handleAbsensiClick);
-  els.absensiRows.addEventListener('change', (event) => {
-    const select = event.target.closest('select[data-field="lembur_jam"]');
-    if (select) updateLemburInfo(select);
-  });
-  els.saveAbsensiBtn.addEventListener('click', handleSaveAbsensi);
 
   if (els.kasbonForm) {
     els.kasbonForm.addEventListener('submit', handleAddKasbon);
   }
 
   els.bayarForm.addEventListener('submit', handleBayarSekarang);
-  [els.bayarPegawai, els.periodeAwal, els.periodeAkhir].forEach((field) => {
-    field.addEventListener('change', recalcGaji);
+  els.bayarPegawai.addEventListener('change', applyDefaultPeriodeBayar);
+  els.periodeAwal.addEventListener('change', () => {
+    const pegawaiId = normalizePegawaiKey(els.bayarPegawai.value);
+    const info = getDefaultPeriodeAwalInfo(pegawaiId);
+    const current = normalizeDateKey(els.periodeAwal.value);
+    updatePeriodeAwalNote(current && current === getDefaultPeriodeAwal(pegawaiId) ? info.sumber : 'manual');
+    fillPotonganKasbonOtomatis();
   });
-  els.bayarPegawai.addEventListener('change', () => {
-    // Isi otomatis potongan kasbon sesuai sisa kasbon pegawai (masih bisa diubah manual).
-    if (els.potonganKasbon.value.trim() === '') recalcGaji();
-  });
+  els.periodeAkhir.addEventListener('change', fillPotonganKasbonOtomatis);
   els.potonganKasbon.addEventListener('input', recalcGaji);
   if (els.potongSemuaBtn) els.potongSemuaBtn.addEventListener('click', potongSemuaKasbon);
 
@@ -3302,7 +3394,7 @@
   if (els.absensiBulan && !els.absensiBulan.value) els.absensiBulan.value = currentMonthISO();
   els.kasbonTanggal.value = todayISO();
   els.tanggalBayar.value = todayISO();
-  setActiveSubTab('pegawai');
+  setActiveSubTab(readStoredHrSubTab(), false);
   setActiveTab(readStoredTab(), false);
   syncAllStatsPreviews();
 
