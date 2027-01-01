@@ -316,7 +316,8 @@
   .hr-table .muted { color: var(--slate-500); }
   .hr-table input, .hr-table select { padding: 7px 9px; font-size: 12px; border-radius: 9px; background: rgba(15, 23, 42, .75); width: 100%; min-width: 0; }
   .hr-table input[type="number"] { text-align: right; }
-  .hr-table .cell-id { width: 92px; }
+  .hr-table .cell-id { width: 98px; }
+  .hr-table .cell-id input[readonly] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--slate-400); background: rgba(15, 23, 42, .35); border-color: rgba(148, 163, 184, .16); cursor: default; }
   .hr-table .cell-upah { width: 128px; }
   .hr-table .cell-hp { width: 140px; }
   .hr-table .cell-status { width: 108px; }
@@ -2299,6 +2300,16 @@
   }
 
   /* ----- Data Pegawai ----- */
+  function nextPegawaiId() {
+    let max = 0;
+    const list = state.hr && Array.isArray(state.hr.pegawai) ? state.hr.pegawai : [];
+    list.forEach((p) => {
+      const match = /(\d+)\s*$/.exec(String(p && p.id ? p.id : '').trim());
+      if (match) max = Math.max(max, parseInt(match[1], 10));
+    });
+    return `PGW-${String(max + 1).padStart(3, '0')}`;
+  }
+
   function renderPegawaiTable() {
     const tbody = els.pegawaiRows;
     if (!tbody) return;
@@ -2309,7 +2320,7 @@
       tr.dataset.index = String(index);
 
       const cells = [
-        { cls: 'cell-id', html: `<input data-field="id" type="text" value="${escapeAttr(p.id)}" placeholder="ID" aria-label="ID pegawai">` },
+        { cls: 'cell-id', html: `<input data-field="id" type="text" value="${escapeAttr(p.id)}" placeholder="ID" aria-label="ID pegawai" readonly title="ID diisi otomatis oleh sistem">` },
         { html: `<input data-field="nama" type="text" value="${escapeAttr(p.nama)}" placeholder="Nama pegawai" aria-label="Nama pegawai">` },
         { html: `<input data-field="posisi" type="text" value="${escapeAttr(p.posisi)}" placeholder="Posisi" aria-label="Posisi pegawai">` },
         { cls: 'cell-upah', html: `<input data-field="upah_harian" type="number" min="0" step="1000" value="${p.upah_harian || ''}" placeholder="0" aria-label="Upah harian">` },
@@ -2358,12 +2369,12 @@
   }
 
   function addPegawaiRow() {
-    state.hr.pegawai.push({ id: '', nama: '', posisi: '', upah_harian: 0, no_hp: '', status: true });
+    state.hr.pegawai.push({ id: nextPegawaiId(), nama: '', posisi: '', upah_harian: 0, no_hp: '', status: true });
     renderPegawaiTable();
     const rows = els.pegawaiRows.querySelectorAll('tr');
     const last = rows[rows.length - 1];
     if (last) {
-      const input = last.querySelector('[data-field="id"]');
+      const input = last.querySelector('[data-field="nama"]');
       if (input) input.focus();
     }
   }
@@ -2376,6 +2387,14 @@
     }
 
     const pegawai = collectPegawaiFromTable();
+    pegawai.forEach((p, index) => {
+      if (p.id) return;
+      p.id = nextPegawaiId();
+      const stateRow = state.hr.pegawai[index];
+      if (stateRow) stateRow.id = p.id;
+      const input = els.pegawaiRows.querySelector(`tr[data-index="${index}"] [data-field="id"]`);
+      if (input) input.value = p.id;
+    });
     const invalidIndex = pegawai.findIndex((p) => !p.nama);
     if (invalidIndex !== -1) {
       const row = els.pegawaiRows.querySelector(`tr[data-index="${invalidIndex}"] [data-field="nama"]`);
