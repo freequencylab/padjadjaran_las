@@ -110,6 +110,81 @@
     .logo-mark img { height: 32px; }
   }
 
+  /* Tautan Login Admin di Navbar */
+  .header .navbar-nav > li > a.nav-login-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: 14px;
+    padding: 7px 14px !important;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.25 !important;
+    letter-spacing: .3px;
+    text-transform: none;
+    color: #ffffff;
+    background: rgba(15, 23, 42, .18);
+    border: 1px solid rgba(255, 255, 255, .34);
+    border-radius: 999px;
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .header .navbar-nav > li > a.nav-login-link i {
+    font-size: 11px;
+    color: #f5b014;
+    transition: color .2s ease;
+  }
+  .header .navbar-nav > li > a.nav-login-link:hover,
+  .header .navbar-nav > li > a.nav-login-link:focus {
+    color: #0f172a;
+    background: #f5b014;
+    border-color: #f5b014;
+    box-shadow: 0 6px 16px rgba(245, 176, 20, .24);
+  }
+  .header .navbar-nav > li > a.nav-login-link:hover i,
+  .header .navbar-nav > li > a.nav-login-link:focus i { color: #0f172a; }
+  .header .navbar-nav > li > a.nav-login-link:focus-visible {
+    outline: 3px solid rgba(245, 176, 20, .6);
+    outline-offset: 3px;
+  }
+  .header-fixed .navbar.affix .navbar-nav > li > a.nav-login-link {
+    color: #1e293b;
+    background: transparent;
+    border-color: rgba(15, 23, 42, .22);
+  }
+  .header-fixed .navbar.affix .navbar-nav > li > a.nav-login-link i { color: #d97706; }
+  .header-fixed .navbar.affix .navbar-nav > li > a.nav-login-link:hover,
+  .header-fixed .navbar.affix .navbar-nav > li > a.nav-login-link:focus {
+    color: #0f172a;
+    background: #f5b014;
+    border-color: #f5b014;
+  }
+  .header-fixed .navbar.affix .navbar-nav > li > a.nav-login-link:hover i,
+  .header-fixed .navbar.affix .navbar-nav > li > a.nav-login-link:focus i { color: #0f172a; }
+
+  @media only screen and (max-width: 991px) {
+    .header .navbar-nav > li > a.nav-login-link,
+    .header-fixed .navbar.affix .navbar-nav > li > a.nav-login-link {
+      margin: 10px 0 4px;
+      padding: 9px 16px !important;
+      line-height: 1.2 !important;
+      color: #ffffff !important;
+      background: rgba(255, 255, 255, .07);
+      border-color: rgba(255, 255, 255, .34);
+    }
+    .header .navbar-nav > li > a.nav-login-link i,
+    .header-fixed .navbar.affix .navbar-nav > li > a.nav-login-link i { color: #f5b014; }
+    .header .navbar-nav > li > a.nav-login-link:hover,
+    .header .navbar-nav > li > a.nav-login-link:focus {
+      color: #0f172a !important;
+      background: #f5b014;
+      border-color: #f5b014;
+      box-shadow: none;
+    }
+    .header .navbar-nav > li > a.nav-login-link:hover i,
+    .header .navbar-nav > li > a.nav-login-link:focus i { color: #0f172a; }
+  }
+
   /* ===== Penyegaran Visual: Kontras, Hero, CTA, Testimoni, Peta ===== */
   .heading .heading--title { font-weight: 700; color: #0f172a; letter-spacing: -.4px; }
   .heading .heading--desc,
@@ -286,6 +361,47 @@
   #footer9 .widget--info-box p { margin-bottom: 8px; line-height: 1.7; }
   #footer9 .widget--info-box p:last-child { margin-bottom: 0; }
 
+  /* Tautan Login Admin di Footer */
+  #footer9 .footer-admin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 10px;
+    padding: 4px 11px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: .2px;
+    vertical-align: middle;
+    color: #1e293b;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, .14);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+  #footer9 .footer-admin-link i {
+    font-size: 11px;
+    color: #d97706;
+    transition: color .2s ease;
+  }
+  #footer9 .footer-admin-link:hover,
+  #footer9 .footer-admin-link:focus {
+    color: #0f172a;
+    background: #fff7e0;
+    border-color: #f5b014;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, .16);
+    transform: translateY(-1px);
+  }
+  #footer9 .footer-admin-link:focus-visible {
+    outline: 3px solid rgba(245, 158, 11, .45);
+    outline-offset: 2px;
+  }
+  @media only screen and (max-width: 767px) {
+    #footer9 .footer-admin-link { margin-left: 6px; }
+  }
+
   /* Peta Bersih Tanpa Overlay */
   #map { position: relative; background: #ffffff; padding-top: 0; padding-bottom: 0; }
   #map:before,
@@ -414,6 +530,11 @@
                     <li><a data-scroll="scrollTo" href="#skills">Keunggulan</a>
                     </li>
                     <li><a data-scroll="scrollTo" href="#map">Kontak</a>
+                    </li>
+                    <li class="nav-login-item">
+                        <a class="nav-login-link" href="admin.html" aria-label="Login Admin Padjadjaran Las">
+                            <i class="fa fa-lock" aria-hidden="true"></i><span>Login Admin</span>
+                        </a>
                     </li>
                 </ul>
             </div>
@@ -884,6 +1005,9 @@
                 <div class="col-xs-12 col-sm-6 col-md-6">
                     <div class="widget--copyright">
                         <span>&copy; 2026 Padjadjaran Las. Seluruh hak cipta dilindungi.</span>
+                        <a class="footer-admin-link" href="admin.html" aria-label="Login Admin Padjadjaran Las">
+                            <i class="fa fa-lock" aria-hidden="true"></i><span>Login Admin</span>
+                        </a>
                     </div>
                 </div>
                 <!-- .col-md-6 end -->
