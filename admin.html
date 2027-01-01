@@ -133,7 +133,7 @@
   .input-wrap > input { width: 100%; padding-left: 42px; }
   .input-wrap > input.has-toggle { padding-right: 46px; }
 
-  input[type="text"], input[type="password"], input[type="number"], input[type="date"], textarea {
+  input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], textarea {
     width: 100%; padding: 11px 14px;
     color: #f8fafc; background: rgba(8, 15, 30, .72);
     border: 1px solid rgba(148, 163, 184, .22); border-radius: 12px;
@@ -343,6 +343,7 @@
   .hr-toolbar .form-field > label { font-size: 11.5px; }
   .hr-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .hr-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 12px; }
+  .hr-table--pegawai { min-width: 900px; }
   .hr-table th { padding: 9px 10px; text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; color: var(--slate-500); border-bottom: 1px solid rgba(148, 163, 184, .18); white-space: nowrap; }
   .hr-table td { padding: 9px 10px; color: var(--slate-200); border-bottom: 1px solid rgba(148, 163, 184, .09); vertical-align: middle; }
   .hr-table tbody tr:hover { background: rgba(148, 163, 184, .05); }
@@ -357,6 +358,7 @@
   .hr-table .cell-id input[readonly] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--slate-400); background: rgba(15, 23, 42, .35); border-color: rgba(148, 163, 184, .16); cursor: default; }
   .hr-table .cell-upah { width: 128px; }
   .hr-table .cell-hp { width: 140px; }
+  .hr-table .cell-email { width: 200px; }
   .hr-table .cell-status { width: 108px; }
   .hr-table .cell-action { width: 42px; }
   .hr-badge { display: inline-flex; align-items: center; padding: 3px 8px; font-size: 10.5px; font-weight: 600; border-radius: 999px; white-space: nowrap; }
@@ -905,10 +907,10 @@
             </button>
           </div>
           <div class="hr-table-wrap">
-            <table class="hr-table">
+            <table class="hr-table hr-table--pegawai">
               <thead>
                 <tr>
-                  <th>ID</th><th>Nama</th><th>Posisi</th><th>Upah Harian</th><th>No. HP</th><th>Status</th><th></th>
+                  <th>ID</th><th>Nama</th><th>Posisi</th><th>Upah Harian</th><th>No. HP</th><th>Email</th><th>Status</th><th></th>
                 </tr>
               </thead>
               <tbody id="pegawaiRows"></tbody>
@@ -2197,6 +2199,7 @@
       posisi: firstString(raw, ['posisi', 'jabatan', 'role', 'bagian']),
       upah_harian: toNumber(firstString(raw, ['upah_harian', 'upahHarian', 'upah', 'gaji_harian', 'upah_per_hari'])),
       no_hp: firstString(raw, ['no_hp', 'noHp', 'hp', 'telepon', 'phone', 'whatsapp']),
+      email: firstString(raw, ['email', 'email_pegawai', 'e_mail', 'mail']).trim().toLowerCase(),
       status: normalizeStatusPegawai(firstString(raw, ['status', 'aktif', 'status_pegawai'])) === 'Aktif'
     };
   }
@@ -2366,6 +2369,7 @@
         { html: `<input data-field="posisi" type="text" value="${escapeAttr(p.posisi)}" placeholder="Posisi" aria-label="Posisi pegawai">` },
         { cls: 'cell-upah', html: `<input data-field="upah_harian" type="number" min="0" step="1000" value="${p.upah_harian || ''}" placeholder="0" aria-label="Upah harian">` },
         { cls: 'cell-hp', html: `<input data-field="no_hp" type="text" value="${escapeAttr(p.no_hp)}" placeholder="08xxxxxxxxxx" aria-label="Nomor HP">` },
+        { cls: 'cell-email', html: `<input data-field="email" type="email" value="${escapeAttr(p.email)}" placeholder="nama@gmail.com" autocomplete="email" aria-label="Email pegawai">` },
         { cls: 'cell-status', html: `<select data-field="status" aria-label="Status pegawai"><option value="Aktif"${p.status ? ' selected' : ''}>Aktif</option><option value="Nonaktif"${p.status ? '' : ' selected'}>Nonaktif</option></select>` },
         { cls: 'cell-actions', html: `<button type="button" class="row-delete" data-action="delete-pegawai" aria-label="Hapus pegawai"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>` }
       ];
@@ -2404,13 +2408,14 @@
         posisi: get('posisi'),
         upah_harian: toNumber(get('upah_harian')),
         no_hp: get('no_hp'),
+        email: get('email').toLowerCase(),
         status: get('status') === 'Nonaktif' ? 'Nonaktif' : 'Aktif'
       };
     });
   }
 
   function addPegawaiRow() {
-    state.hr.pegawai.push({ id: nextPegawaiId(), nama: '', posisi: '', upah_harian: 0, no_hp: '', status: true });
+    state.hr.pegawai.push({ id: nextPegawaiId(), nama: '', posisi: '', upah_harian: 0, no_hp: '', email: '', status: true });
     renderPegawaiTable();
     const rows = els.pegawaiRows.querySelectorAll('tr');
     const last = rows[rows.length - 1];
@@ -2462,14 +2467,65 @@
     }
   }
 
-  function handlePegawaiTableClick(event) {
+  async function handlePegawaiTableClick(event) {
     const btn = event.target.closest('[data-action="delete-pegawai"]');
     if (!btn) return;
     const tr = btn.closest('tr');
     if (!tr) return;
+    if (state.savingHr) return;
     const index = Number(tr.dataset.index);
+    if (!Number.isInteger(index) || index < 0 || index >= state.hr.pegawai.length) return;
+
+    // Sinkronkan perubahan input tabel ke state sebelum menghapus.
+    state.hr.pegawai = collectPegawaiFromTable().map((p) => ({
+      id: p.id,
+      nama: p.nama,
+      posisi: p.posisi,
+      upah_harian: p.upah_harian,
+      no_hp: p.no_hp,
+      email: p.email,
+      status: p.status === 'Aktif'
+    }));
+
+    const target = state.hr.pegawai[index];
+    const nama = (target && (target.nama || target.id)) || 'Pegawai';
+    if (!window.confirm(`Hapus pegawai "${nama}"?`)) return;
+
+    if (!state.token) {
+      clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
+      return;
+    }
+
     state.hr.pegawai.splice(index, 1);
     renderPegawaiTable();
+
+    const pegawai = state.hr.pegawai.map((p) => ({
+      id: p.id,
+      nama: p.nama,
+      posisi: p.posisi,
+      upah_harian: p.upah_harian,
+      no_hp: p.no_hp,
+      email: p.email,
+      status: p.status ? 'Aktif' : 'Nonaktif'
+    }));
+
+    state.savingHr = true;
+    setButtonLoading(els.savePegawaiBtn, true);
+    try {
+      await postAction({ action: 'save_pegawai', token: state.token, pegawai });
+      showToast('Data pegawai berhasil dihapus.', 'success');
+      await loadHrData(false);
+    } catch (err) {
+      if (isAuthError(err)) {
+        clearSession(err.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
+        return;
+      }
+      showToast(`Gagal menghapus pegawai: ${err.message || 'Kesalahan tidak diketahui.'}`, 'error');
+      await loadHrData(false);
+    } finally {
+      state.savingHr = false;
+      setButtonLoading(els.savePegawaiBtn, false);
+    }
   }
 
   /* ----- Absensi Harian ----- */
