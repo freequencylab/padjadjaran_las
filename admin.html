@@ -251,8 +251,48 @@
   .state-card--error .state-icon .icon { font-size: 24px; }
   .state-card--error h2 { margin-top: 18px; }
 
+  /* ===== Tab bar ===== */
+  .tabbar {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    padding: 6px; margin-bottom: 20px;
+    background: rgba(8, 15, 30, .62);
+    border: 1px solid var(--border); border-radius: 15px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+  .tabbar::-webkit-scrollbar { height: 0; }
+  .tab-btn {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 11px 14px; min-height: 44px;
+    font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: .1px; white-space: nowrap;
+    color: var(--slate-400); background: transparent;
+    border: 1px solid transparent; border-radius: 11px; cursor: pointer;
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+  .tab-btn .icon { font-size: 16px; flex: none; transition: color .2s ease; }
+  .tab-btn:hover { color: var(--slate-100); background: rgba(148, 163, 184, .08); }
+  .tab-btn:focus-visible { outline: 2px solid rgba(245, 158, 11, .55); outline-offset: 2px; }
+  .tab-btn.is-active {
+    color: #fffbea;
+    background: linear-gradient(180deg, rgba(245, 158, 11, .20) 0%, rgba(245, 158, 11, .08) 100%);
+    border-color: rgba(245, 158, 11, .42);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, .16), inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .tab-btn.is-active .icon { color: var(--gold-400); }
+  .tab-btn.is-active::after {
+    content: ""; position: absolute; left: 50%; bottom: 5px; width: 26px; height: 2px;
+    transform: translateX(-50%); border-radius: 2px; background: var(--gold-400);
+    opacity: .85;
+  }
+  .tab-panel { display: none; animation: tabFade .28s ease; }
+  .tab-panel.is-active { display: block; }
+  @keyframes tabFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 640px) {
+    .tabbar { grid-template-columns: repeat(3, max-content); }
+    .tab-btn { padding: 10px 14px; }
+  }
+
   /* ===== Panels ===== */
-  .editor-grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.35fr); gap: 24px; align-items: start; }
+  .editor-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start; }
   .panel {
     position: relative; padding: 24px;
     background: linear-gradient(180deg, rgba(30, 41, 59, .74) 0%, rgba(15, 23, 42, .88) 100%);
@@ -292,10 +332,13 @@
   .stats-section { display: flex; flex-direction: column; gap: 13px; margin-top: 2px; padding-top: 16px; border-top: 1px solid var(--border); }
   .stats-section-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: var(--gold-400); }
   .stats-section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(245, 158, 11, .38), transparent); }
-  .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 14px; }
-  .stat-field { gap: 6px; min-width: 0; }
-  .stat-field > label { font-size: 11.5px; font-weight: 500; color: var(--slate-400); }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+  .stat-field { gap: 7px; min-width: 0; padding: 15px 15px 14px; background: rgba(8, 15, 30, .42); border: 1px solid rgba(148, 163, 184, .14); border-radius: 14px; transition: border-color .18s ease, background-color .18s ease; }
+  .stat-field:focus-within { border-color: rgba(245, 158, 11, .36); background: rgba(8, 15, 30, .66); }
+  .stat-field > label { font-size: 12px; font-weight: 600; color: var(--slate-300); }
   .stat-field .input-wrap > input[type="number"] { padding: 10px 34px 10px 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .stat-preview { position: relative; height: 8px; margin-top: 3px; overflow: hidden; background: rgba(148, 163, 184, .14); border-radius: 999px; }
+  .stat-preview-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b45309 0%, #f59e0b 45%, #fcd34d 100%); box-shadow: 0 0 12px rgba(245, 158, 11, .4); transition: width .35s cubic-bezier(.22, .61, .36, 1); }
   @media (max-width: 520px) {
     .stats-grid { grid-template-columns: 1fr; }
   }
@@ -562,8 +605,21 @@
     </div>
 
     <div id="editorPanels" class="editor-grid" hidden>
-      <!-- Panel Pengaturan Umum -->
-      <section class="panel" aria-labelledby="settingsTitle">
+      <!-- Tab bar -->
+      <div class="tabbar" role="tablist" aria-label="Navigasi pengelolaan konten">
+        <button type="button" class="tab-btn is-active" id="tabBtnUmum" role="tab" aria-selected="true" aria-controls="tabUmum" data-tab="umum">
+          <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg> Pengaturan Umum
+        </button>
+        <button type="button" class="tab-btn" id="tabBtnLayanan" role="tab" aria-selected="false" aria-controls="tabLayanan" data-tab="layanan">
+          <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg> Daftar Layanan
+        </button>
+        <button type="button" class="tab-btn" id="tabBtnStatistik" role="tab" aria-selected="false" aria-controls="tabStatistik" data-tab="statistik">
+          <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg> Statistik Keunggulan
+        </button>
+      </div>
+
+      <!-- Tab 1: Pengaturan Umum -->
+      <section id="tabUmum" class="panel tab-panel is-active" role="tabpanel" aria-labelledby="tabBtnUmum" data-panel="umum">
         <div class="panel-head">
           <div class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-sliders"></use></svg></div>
           <div class="panel-head-text">
@@ -604,40 +660,6 @@
             <textarea id="alamat" name="alamat" rows="3" placeholder="Alamat lengkap bengkel..."></textarea>
           </div>
 
-          <div class="stats-section">
-            <h3 class="stats-section-title">Statistik Keunggulan (%)</h3>
-            <div class="stats-grid">
-              <div class="form-field stat-field">
-                <label for="statKualitas">Kualitas Pengelasan</label>
-                <div class="input-wrap">
-                  <input id="statKualitas" name="stat_kualitas" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="95">
-                  <span class="input-suffix" aria-hidden="true">%</span>
-                </div>
-              </div>
-              <div class="form-field stat-field">
-                <label for="statWaktu">Ketepatan Waktu</label>
-                <div class="input-wrap">
-                  <input id="statWaktu" name="stat_waktu" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="90">
-                  <span class="input-suffix" aria-hidden="true">%</span>
-                </div>
-              </div>
-              <div class="form-field stat-field">
-                <label for="statFinishing">Kerapian Finishing</label>
-                <div class="input-wrap">
-                  <input id="statFinishing" name="stat_finishing" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="95">
-                  <span class="input-suffix" aria-hidden="true">%</span>
-                </div>
-              </div>
-              <div class="form-field stat-field">
-                <label for="statKepuasan">Kepuasan Pelanggan</label>
-                <div class="input-wrap">
-                  <input id="statKepuasan" name="stat_kepuasan" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="95">
-                  <span class="input-suffix" aria-hidden="true">%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div class="panel-actions">
             <button id="saveSettingsBtn" type="submit" class="btn btn-primary">
               <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Simpan Pengaturan</span>
@@ -647,8 +669,8 @@
         </form>
       </section>
 
-      <!-- Panel Daftar Layanan -->
-      <section class="panel" aria-labelledby="layananTitle">
+      <!-- Tab 2: Daftar Layanan -->
+      <section id="tabLayanan" class="panel tab-panel" role="tabpanel" aria-labelledby="tabBtnLayanan" data-panel="layanan" hidden>
         <div class="panel-head panel-head--toolbar">
           <div class="panel-head-main">
             <div class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-list"></use></svg></div>
@@ -683,6 +705,61 @@
           </button>
         </div>
       </section>
+
+      <!-- Tab 3: Statistik Keunggulan -->
+      <section id="tabStatistik" class="panel tab-panel" role="tabpanel" aria-labelledby="tabBtnStatistik" data-panel="statistik" hidden>
+        <div class="panel-head">
+          <div class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-sliders"></use></svg></div>
+          <div class="panel-head-text">
+            <h2 id="statistikTitle">Statistik Keunggulan (%)</h2>
+            <p>Angka keunggulan yang tampil pada bagian progress bar di website.</p>
+          </div>
+        </div>
+
+        <form id="statistikForm" novalidate>
+          <div class="stats-grid">
+            <div class="form-field stat-field">
+              <label for="statKualitas">Kualitas Pengelasan</label>
+              <div class="input-wrap">
+                <input id="statKualitas" name="stat_kualitas" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="95">
+                <span class="input-suffix" aria-hidden="true">%</span>
+              </div>
+              <div class="stat-preview" aria-hidden="true"><div class="stat-preview-fill" data-preview="statKualitas"></div></div>
+            </div>
+            <div class="form-field stat-field">
+              <label for="statWaktu">Ketepatan Waktu</label>
+              <div class="input-wrap">
+                <input id="statWaktu" name="stat_waktu" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="90">
+                <span class="input-suffix" aria-hidden="true">%</span>
+              </div>
+              <div class="stat-preview" aria-hidden="true"><div class="stat-preview-fill" data-preview="statWaktu"></div></div>
+            </div>
+            <div class="form-field stat-field">
+              <label for="statFinishing">Kerapian Finishing</label>
+              <div class="input-wrap">
+                <input id="statFinishing" name="stat_finishing" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="95">
+                <span class="input-suffix" aria-hidden="true">%</span>
+              </div>
+              <div class="stat-preview" aria-hidden="true"><div class="stat-preview-fill" data-preview="statFinishing"></div></div>
+            </div>
+            <div class="form-field stat-field">
+              <label for="statKepuasan">Kepuasan Pelanggan</label>
+              <div class="input-wrap">
+                <input id="statKepuasan" name="stat_kepuasan" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" placeholder="95">
+                <span class="input-suffix" aria-hidden="true">%</span>
+              </div>
+              <div class="stat-preview" aria-hidden="true"><div class="stat-preview-fill" data-preview="statKepuasan"></div></div>
+            </div>
+          </div>
+
+          <div class="panel-actions">
+            <button id="saveStatistikBtn" type="submit" class="btn btn-primary">
+              <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Simpan Statistik</span>
+              <span class="btn-loading"><span class="spinner spinner-sm" aria-hidden="true"></span> Menyimpan...</span>
+            </button>
+          </div>
+        </form>
+      </section>
     </div>
   </main>
 </div>
@@ -693,7 +770,9 @@
 
   const API_URL = 'https://script.google.com/macros/s/AKfycbwlPYN34y-EkSqN6Agk0E_bZBYWA10rnsjms4MT9PuoqnCwgV20-PLHUY-2it4jFhLP/exec';
   const TOKEN_KEY = 'padjadjaran_las_admin_token';
+  const TAB_KEY = 'padjadjaran_las_admin_tab';
   const REQUEST_TIMEOUT = 25000;
+  const VALID_TABS = ['umum', 'layanan', 'statistik'];
 
   // Nilai bawaan yang tampil di index.html (fallback bila key kosong/tidak ada di data.settings)
   const DEFAULT_SETTINGS = {
@@ -748,7 +827,11 @@
     loadErrorText: $('loadErrorText'),
     retryBtn: $('retryBtn'),
     editorPanels: $('editorPanels'),
+    tabButtons: Array.from(document.querySelectorAll('.tab-btn')),
+    tabPanels: Array.from(document.querySelectorAll('.tab-panel')),
     settingsForm: $('settingsForm'),
+    statistikForm: $('statistikForm'),
+    saveStatistikBtn: $('saveStatistikBtn'),
     hariBuka: $('hariBuka'),
     jamOperasional: $('jamOperasional'),
     whatsapp: $('whatsapp'),
@@ -1163,6 +1246,7 @@
     [els.statKualitas, els.statWaktu, els.statFinishing, els.statKepuasan].forEach((field) => {
       field.classList.remove('is-invalid');
     });
+    syncAllStatsPreviews();
   }
 
   /* ===== Layanan editor rendering ===== */
@@ -1269,9 +1353,61 @@
     els.loginView.hidden = false;
   }
 
+  function readStoredTab() {
+    try {
+      const saved = sessionStorage.getItem(TAB_KEY);
+      return VALID_TABS.includes(saved) ? saved : 'umum';
+    } catch (_) {
+      return 'umum';
+    }
+  }
+
+  function setActiveTab(tab, persist) {
+    if (!VALID_TABS.includes(tab)) tab = 'umum';
+
+    els.tabButtons.forEach((btn) => {
+      const active = btn.dataset.tab === tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+      btn.tabIndex = active ? 0 : -1;
+    });
+    els.tabPanels.forEach((panel) => {
+      const active = panel.dataset.panel === tab;
+      panel.classList.toggle('is-active', active);
+      panel.hidden = !active;
+    });
+
+    if (persist) {
+      try { sessionStorage.setItem(TAB_KEY, tab); } catch (_) { /* abaikan */ }
+    }
+  }
+
+  function statsPreviewWidth(input) {
+    const raw = String(input.value == null ? '' : input.value).trim();
+    if (raw === '') return 0;
+    const num = Number(raw);
+    if (!isFinite(num)) return 0;
+    return Math.min(100, Math.max(0, num));
+  }
+
+  function syncStatsPreview(input) {
+    if (!input) return;
+    const fill = document.querySelector(`.stat-preview-fill[data-preview="${input.id}"]`);
+    if (!fill) return;
+    const width = statsPreviewWidth(input);
+    fill.style.width = width + '%';
+    const field = input.closest('.stat-field');
+    if (field) field.classList.toggle('is-empty', String(input.value || '').trim() === '');
+  }
+
+  function syncAllStatsPreviews() {
+    [els.statKualitas, els.statWaktu, els.statFinishing, els.statKepuasan].forEach(syncStatsPreview);
+  }
+
   function showDashboardView() {
     els.loginView.hidden = true;
     els.dashboardView.hidden = false;
+    setActiveTab(readStoredTab(), false);
   }
 
   function resetDashboardUI() {
@@ -1291,6 +1427,7 @@
     els.statWaktu.value = '';
     els.statFinishing.value = '';
     els.statKepuasan.value = '';
+    syncAllStatsPreviews();
     state.settingsExtra = {};
   }
 
@@ -1428,14 +1565,7 @@
     }
   }
 
-  async function handleSaveSettings(event) {
-    event.preventDefault();
-    if (state.savingSettings) return;
-    if (!state.token) {
-      clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
-      return;
-    }
-
+  function buildSettingsPayload() {
     const statFields = [
       { key: 'stat_kualitas', input: els.statKualitas, label: 'Kualitas Pengelasan' },
       { key: 'stat_waktu', input: els.statWaktu, label: 'Ketepatan Waktu' },
@@ -1469,33 +1599,73 @@
     if (firstInvalid) {
       firstInvalid.focus();
       showToast(`Nilai ${invalidLabel} harus berupa angka antara 0 sampai 100.`, 'error');
-      return;
+      return null;
     }
 
-    const payload = Object.assign({}, state.settingsExtra, {
+    return Object.assign({}, state.settingsExtra, {
       action: 'update_settings',
       token: state.token,
       jam_buka: [els.hariBuka.value.trim(), els.jamOperasional.value.trim()].filter(Boolean).join('\n'),
       whatsapp: els.whatsapp.value.trim(),
       alamat: els.alamat.value.trim()
     }, statPayload);
+  }
 
+  async function submitSettingsUpdate(payload, button, successMessage, failPrefix) {
     state.savingSettings = true;
-    setButtonLoading(els.saveSettingsBtn, true);
+    setButtonLoading(button, true);
 
     try {
       await postAction(payload);
-      showToast('Pengaturan umum berhasil disimpan.', 'success');
+      showToast(successMessage, 'success');
     } catch (err) {
       if (isAuthError(err)) {
         clearSession(err.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
         return;
       }
-      showToast(`Gagal menyimpan pengaturan: ${err.message || 'Kesalahan tidak diketahui.'}`, 'error');
+      showToast(`${failPrefix}: ${err.message || 'Kesalahan tidak diketahui.'}`, 'error');
     } finally {
       state.savingSettings = false;
-      setButtonLoading(els.saveSettingsBtn, false);
+      setButtonLoading(button, false);
     }
+  }
+
+  async function handleSaveSettings(event) {
+    event.preventDefault();
+    if (state.savingSettings) return;
+    if (!state.token) {
+      clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
+      return;
+    }
+
+    const payload = buildSettingsPayload();
+    if (!payload) return;
+
+    await submitSettingsUpdate(
+      payload,
+      els.saveSettingsBtn,
+      'Pengaturan umum berhasil disimpan.',
+      'Gagal menyimpan pengaturan'
+    );
+  }
+
+  async function handleSaveStatistik(event) {
+    event.preventDefault();
+    if (state.savingSettings) return;
+    if (!state.token) {
+      clearSession('Sesi Anda telah berakhir. Silakan login kembali.');
+      return;
+    }
+
+    const payload = buildSettingsPayload();
+    if (!payload) return;
+
+    await submitSettingsUpdate(
+      payload,
+      els.saveStatistikBtn,
+      'Statistik keunggulan berhasil disimpan.',
+      'Gagal menyimpan statistik'
+    );
   }
 
   async function handleSaveLayanan() {
@@ -1591,9 +1761,17 @@
     els.loginPassword.focus();
   });
 
+  els.tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setActiveTab(btn.dataset.tab, true));
+  });
+
   els.settingsForm.addEventListener('submit', handleSaveSettings);
+  els.statistikForm.addEventListener('submit', handleSaveStatistik);
   [els.hariBuka, els.jamOperasional, els.whatsapp, els.alamat, els.statKualitas, els.statWaktu, els.statFinishing, els.statKepuasan].forEach((field) => {
-    field.addEventListener('input', () => field.classList.remove('is-invalid'));
+    field.addEventListener('input', () => {
+      field.classList.remove('is-invalid');
+      if (field.type === 'number') syncStatsPreview(field);
+    });
   });
 
   els.addRowBtn.addEventListener('click', () => addLayananRow(true));
@@ -1613,6 +1791,8 @@
 
   /* ===== Init ===== */
   els.year.textContent = String(new Date().getFullYear());
+  setActiveTab(readStoredTab(), false);
+  syncAllStatsPreviews();
 
   if (state.token) {
     showDashboardView();
