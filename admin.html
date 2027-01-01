@@ -133,15 +133,50 @@
   .input-wrap > input { width: 100%; padding-left: 42px; }
   .input-wrap > input.has-toggle { padding-right: 46px; }
 
-  input[type="text"], input[type="password"], input[type="number"], textarea {
+  input[type="text"], input[type="password"], input[type="number"], input[type="date"], textarea {
     width: 100%; padding: 11px 14px;
     color: #f8fafc; background: rgba(8, 15, 30, .72);
     border: 1px solid rgba(148, 163, 184, .22); border-radius: 12px;
     font-size: 13.5px; line-height: 1.5;
     transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
   }
+  input[type="date"] { color-scheme: dark; }
+  input[type="date"]::-webkit-calendar-picker-indicator { opacity: .72; cursor: pointer; transition: opacity .18s ease; }
+  input[type="date"]:hover::-webkit-calendar-picker-indicator,
+  input[type="date"]:focus::-webkit-calendar-picker-indicator { opacity: 1; }
+
+  select {
+    width: 100%; padding: 11px 38px 11px 14px;
+    color: #f8fafc; background-color: rgba(8, 15, 30, .72);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 13px center; background-size: 12px 12px;
+    border: 1px solid rgba(148, 163, 184, .22); border-radius: 12px;
+    font-size: 13.5px; line-height: 1.5;
+    -webkit-appearance: none; -moz-appearance: none; appearance: none;
+    cursor: pointer;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+  }
+  select:hover { border-color: rgba(148, 163, 184, .36); }
+  select:focus { outline: none; border-color: var(--gold-500); background-color: rgba(8, 15, 30, .9); box-shadow: 0 0 0 4px rgba(245, 158, 11, .14); }
+  select:disabled { opacity: .65; cursor: not-allowed; }
+  select option { color: #f8fafc; background-color: #0f172a; }
+  select option:disabled { color: var(--slate-500); }
+
+  .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .field-label-row > label { font-size: 12.5px; font-weight: 600; color: var(--slate-300); letter-spacing: .15px; }
+  .field-mini-btn {
+    padding: 2px 8px; font-family: inherit; font-size: 10.5px; font-weight: 600;
+    color: var(--gold-300); background: rgba(245, 158, 11, .08);
+    border: 1px solid rgba(245, 158, 11, .32); border-radius: 7px;
+    cursor: pointer; white-space: nowrap;
+    transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+  }
+  .field-mini-btn:hover { color: #fffbea; background: rgba(245, 158, 11, .2); border-color: var(--gold-400); }
+  .field-mini-btn:focus-visible { outline: 2px solid rgba(245, 158, 11, .55); outline-offset: 1px; }
+
   .input-wrap > input[type="text"],
   .input-wrap > input[type="password"] { padding-left: 42px; }
+  .input-wrap > input[type="date"] { padding-left: 42px; }
   .input-wrap > input.has-toggle { padding-right: 46px; }
   .input-wrap > input[type="number"] { padding-left: 12px; padding-right: 34px; }
   .input-suffix { position: absolute; right: 13px; font-size: 12px; font-weight: 600; color: var(--slate-500); pointer-events: none; transition: color .18s ease; }
@@ -311,11 +346,13 @@
   .hr-table th { padding: 9px 10px; text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; color: var(--slate-500); border-bottom: 1px solid rgba(148, 163, 184, .18); white-space: nowrap; }
   .hr-table td { padding: 9px 10px; color: var(--slate-200); border-bottom: 1px solid rgba(148, 163, 184, .09); vertical-align: middle; }
   .hr-table tbody tr:hover { background: rgba(148, 163, 184, .05); }
-  .hr-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hr-table .num { text-align: left; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hr-table td.num { padding-right: 18px; }
   .hr-table .cell-actions { text-align: right; white-space: nowrap; }
   .hr-table .muted { color: var(--slate-500); }
-  .hr-table input, .hr-table select { padding: 7px 9px; font-size: 12px; border-radius: 9px; background: rgba(15, 23, 42, .75); width: 100%; min-width: 0; }
-  .hr-table input[type="number"] { text-align: right; }
+  .hr-table input, .hr-table select { padding: 7px 9px; font-size: 12px; border-radius: 9px; background-color: rgba(15, 23, 42, .75); border-color: rgba(148, 163, 184, .22); width: 100%; min-width: 0; }
+  .hr-table select { padding-right: 28px; background-position: right 9px center; background-size: 11px 11px; }
+  .hr-table input[type="number"] { text-align: left; font-variant-numeric: tabular-nums; }
   .hr-table .cell-id { width: 98px; }
   .hr-table .cell-id input[readonly] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--slate-400); background: rgba(15, 23, 42, .35); border-color: rgba(148, 163, 184, .16); cursor: default; }
   .hr-table .cell-upah { width: 128px; }
@@ -994,7 +1031,10 @@
           <form id="bayarForm" novalidate>
             <div class="hr-form-grid">
               <div class="form-field">
-                <label for="potonganKasbon">Potongan Kasbon (Rp)</label>
+                <div class="field-label-row">
+                  <label for="potonganKasbon">Potongan Kasbon (Rp)</label>
+                  <button id="potongSemuaBtn" type="button" class="field-mini-btn">Potong Semua</button>
+                </div>
                 <input id="potonganKasbon" type="number" min="0" step="1000" inputmode="numeric" placeholder="0">
               </div>
               <div class="form-field">
@@ -1151,6 +1191,7 @@
     periodeAwal: $('periodeAwal'),
     periodeAkhir: $('periodeAkhir'),
     potonganKasbon: $('potonganKasbon'),
+    potongSemuaBtn: $('potongSemuaBtn'),
     tanggalBayar: $('tanggalBayar'),
     bayarCatatan: $('bayarCatatan'),
     bayarSekarangBtn: $('bayarSekarangBtn'),
@@ -2741,6 +2782,14 @@
     if (els.calcGajiBersih) els.calcGajiBersih.textContent = formatRupiah(h.gajiBersih);
   }
 
+  function potongSemuaKasbon() {
+    const h = hitungGaji();
+    const maksimal = Math.max(0, h.gajiPokok + h.totalLembur);
+    const nilai = Math.max(0, Math.min(h.sisaKasbon, maksimal));
+    els.potonganKasbon.value = String(Math.round(nilai));
+    recalcGaji();
+  }
+
   function renderPembayaranTable() {
     const tbody = els.pembayaranRows;
     if (!tbody) return;
@@ -2950,6 +2999,7 @@
     if (els.potonganKasbon.value.trim() === '') recalcGaji();
   });
   els.potonganKasbon.addEventListener('input', recalcGaji);
+  if (els.potongSemuaBtn) els.potongSemuaBtn.addEventListener('click', potongSemuaKasbon);
 
   document.querySelectorAll('.brand-logo').forEach((img) => {
     const hideBroken = () => { img.style.display = 'none'; };
